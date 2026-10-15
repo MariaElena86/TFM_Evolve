@@ -52,11 +52,45 @@ En una segunda fase, se podría añadir un módulo de simulación de inventario 
 - **Automatización:** generar alertas e informes mediante IA generativa.
 
 El proyecto permitirá construir un prototipo basado en datos reales y evaluar su utilidad mediante métricas de predicción y simulaciones de distintas estrategias de compra.
+--------------------------------------------------------------------------------------------------------------------
 
+# Idea 2 — EnergyPilot AI: Predicción y optimización del consumo energético
+
+### Problema que resuelve
+Los hogares y las empresas consumen electricidad en diferentes horarios, pero no siempre conocen sus patrones de consumo ni cuándo se producen aumentos anómalos. Esto dificulta identificar oportunidades de ahorro y planificar el uso de la energía.
+
+### Motivación para realizar el proyecto
+Aplicar los conocimientos del máster para desarrollar una herramienta que ayude a comprender y mejorar el consumo energético, contribuyendo al ahorro económico y a la sostenibilidad.
+
+### ¿A quién impacta?
+Pequeñas empresas, responsables de edificios, gestores energéticos y organizaciones que buscan reducir su consumo eléctrico.
+
+### ¿Qué datos necesitaríamos?
+- Consumo eléctrico histórico por fecha y hora.
+- Temperatura y condiciones meteorológicas.
+- Precios de la electricidad.
+- Calendario, día de la semana y estacionalidad.
+
+### ¿Existen estos datos?
+Sí. Existen conjuntos de datos públicos y gratuitos, como *Appliances Energy Prediction* de UCI, que contiene 19.735 registros de consumo energético y variables ambientales de una vivienda. También existe Open Power System Data, con series temporales de consumo eléctrico y precios para distintos países europeos. <Cite refs={["turn250340search2","turn250340search1"]}/>
+
+Fuentes:
+- https://archive.ics.uci.edu/dataset/374/appliances+energy+prediction
+- https://data.open-power-system-data.org/time_series/
+
+### ¿Qué tipo de solución se desarrollaría?
+Una aplicación que prediga el consumo energético, detecte patrones anómalos y muestre oportunidades potenciales de ahorro. Incluiría un dashboard en Power BI y un asistente de IA generativa que explique los patrones detectados y proponga medidas de eficiencia.
+
+### ¿Por qué tiene valor?
+- **Ahorro económico:** identificar periodos de consumo elevado.
+- **Eficiencia energética:** detectar patrones que merecen revisión.
+- **Sostenibilidad:** contribuir a reducir el consumo innecesario.
+- **Mejor planificación:** anticipar la demanda energética.
+- **Automatización:** generar informes y recomendaciones mediante IA.
 
 
 ------------------------------------------------------------------------------------------------------------------
-# **IDEA 2 – Sistema de predicción del abandono universitario**
+# **IDEA 3 – Sistema de predicción del abandono universitario**
 
 **Problema que resuelve:**
 Muchas universidades detectan demasiado tarde a los estudiantes con riesgo de abandonar sus estudios. Esto dificulta actuar a tiempo y ofrecer el apoyo necesario. Mediante el análisis de datos académicos y de comportamiento, el proyecto busca identificar a estos estudiantes de forma temprana para facilitar acciones que mejoren su permanencia.
