@@ -1,4 +1,62 @@
-# **IDEA 1 – Sistema de predicción del abandono universitario**
+# Idea 1 — StockWise AI: Predicción de demanda para pequeños comercios
+
+## Problema que resuelve
+
+Muchos pequeños comercios tienen dificultades para planificar sus compras, lo que puede provocar exceso de productos o falta de existencias. StockWise AI utilizará datos históricos de ventas para predecir la demanda futura y ayudar a los negocios a tomar mejores decisiones de compra.
+
+## Motivación para realizar el proyecto
+
+El proyecto busca aplicar los conocimientos del máster a un problema real del mercado. Permitirá utilizar Python, bases de datos, estadística, Machine Learning, Power BI e IA generativa para desarrollar una herramienta que mejore la planificación comercial.
+
+## ¿A quién impacta?
+
+- Pequeños comercios y tiendas especializadas.
+- Responsables de compras y aprovisionamiento.
+- Empresas de distribución.
+- Responsables de negocio que necesitan mejorar la planificación de ventas.
+
+## ¿Qué datos necesitaríamos?
+
+- Historial de ventas por producto y fecha.
+- Cantidades vendidas y precios.
+- Información sobre productos y categorías.
+- Datos de inventario disponible para analizar roturas de stock.
+- Plazos de entrega y costes de almacenamiento para optimizar las reposiciones.
+
+## ¿Existen estos datos? Aquí aparece el principal reto
+
+Sí, existen conjuntos de datos públicos y gratuitos, como **Online Retail II**, disponible en el repositorio UCI, que contiene más de un millón de registros de transacciones minoristas.
+
+Estos datos permiten analizar las ventas históricas, identificar tendencias y desarrollar modelos de predicción de demanda.
+
+Sin embargo, no incluyen información completa sobre inventario, plazos de entrega ni costes de almacenamiento. Por ello, estas funcionalidades adicionales requerirían datos complementarios o simulaciones.
+
+Fuente: https://archive.ics.uci.edu/dataset/502/online+retail+ii
+
+## ¿Qué tipo de solución se desarrollaría?
+
+Se desarrollaría una **aplicación de análisis y predicción de ventas**, acompañada de un cuadro de mando interactivo en Power BI.
+
+La herramienta permitiría al usuario consultar las ventas históricas, visualizar las previsiones de demanda por producto y detectar referencias cuyas ventas podrían aumentar o disminuir.
+
+Además, incorporaría un asistente de IA generativa capaz de explicar los resultados en lenguaje sencillo y elaborar informes con recomendaciones para planificar las compras.
+
+En una segunda fase, se podría añadir un módulo de simulación de inventario para comparar diferentes estrategias de reposición y estimar sus posibles costes y beneficios.
+
+## ¿Por qué tiene valor?
+
+- **Mejor toma de decisiones:** anticipar qué productos pueden tener mayor demanda.
+- **Ahorro de tiempo:** automatizar el análisis de ventas y la elaboración de informes.
+- **Reducción potencial de costes:** mejorar la planificación de compras y evitar excesos de productos.
+- **Mejor planificación:** anticipar cambios en las ventas.
+- **Automatización:** generar alertas e informes mediante IA generativa.
+
+El proyecto permitirá construir un prototipo basado en datos reales y evaluar su utilidad mediante métricas de predicción y simulaciones de distintas estrategias de compra.
+
+
+
+------------------------------------------------------------------------------------------------------------------
+# **IDEA 2 – Sistema de predicción del abandono universitario**
 
 **Problema que resuelve:**
 Muchas universidades detectan demasiado tarde a los estudiantes con riesgo de abandonar sus estudios. Esto dificulta actuar a tiempo y ofrecer el apoyo necesario. Mediante el análisis de datos académicos y de comportamiento, el proyecto busca identificar a estos estudiantes de forma temprana para facilitar acciones que mejoren su permanencia.
@@ -81,57 +139,5 @@ estimar la evolución futura de las matrículas;
 ayudar a planificar recursos docentes y, en universidades privadas, apoyar la planificación económica.
 
 
-# **Idea 2 – Recomendador de eficiencia energética para hogares**
 
-**Problema que resuelve:**
-Muchas familias desconocen qué hábitos o equipos generan un mayor consumo eléctrico. Esto provoca un gasto innecesario y dificulta tomar decisiones para ahorrar energía. El proyecto analizaría los patrones de consumo para ofrecer recomendaciones personalizadas que ayuden a reducir el consumo y la factura eléctrica.
-**Motivación:**
-La eficiencia energética es un tema de gran importancia por su impacto económico y ambiental. Este proyecto permite aplicar técnicas de análisis de datos para resolver un problema cotidiano y fomentar un consumo más responsable. Además, existen datos públicos sobre consumo energético que hacen viable su desarrollo.
-**A quién impacta:**
-* Familias y propietarios de viviendas.
-* Inquilinos.
-* Empresas energéticas.
-* Administraciones públicas.
-**Por qué tiene valor:**
-* Ayuda a reducir el consumo y el coste de la energía.
-* Ofrece recomendaciones personalizadas.
-* Favorece un uso más eficiente de los recursos.
-* Contribuye a la sostenibilidad ambiental.
-
-
-# **Idea 3 – Análisis del mercado inmobiliario**
-
-**Problema que resuelve:**
-El precio de la vivienda depende de muchos factores, como el crecimiento de la población, la construcción de nuevas viviendas o la rehabilitación de las existentes. Sin embargo, esta información suele estar dispersa y dificulta conocer qué zonas tienen mayor potencial de crecimiento o inversión.
-**Motivación:**
-El mercado inmobiliario tiene un gran impacto económico y social. Este proyecto permitiría analizar cómo influyen distintos factores en la evolución de una zona, aplicando técnicas de análisis de datos para apoyar decisiones relacionadas con la compra, venta o planificación urbana.
-**A quién impacta**
-* Ayuntamientos.
-* Promotores inmobiliarios.
-* Inversores.
-* Empresas constructoras.
-* Personas interesadas en comprar una vivienda.
-**Por qué tiene valor**
-* Facilita la toma de decisiones de inversión.
-* Ayuda a identificar zonas con mayor potencial de crecimiento.
-* Mejora la planificación urbanística.
-* Genera información útil para ciudadanos y administraciones.
-
-
-## **Idea 4 – Análisis de la retención de empleados**
-
-**Problema que resuelve:**
-Muchas empresas pierden empleados sin conocer las causas reales. Factores como las ausencias, la falta de formación, las oportunidades de crecimiento o el nivel de satisfacción pueden influir en la decisión de abandonar la empresa. Analizar estos factores ayudaría a detectar situaciones de riesgo antes de que se produzca la baja.
-**Motivación:**
-La retención del talento es uno de los principales retos de las empresas. Este proyecto permite aplicar técnicas de Ciencia de Datos para identificar los factores que influyen en la permanencia de los empleados y apoyar la toma de decisiones en Recursos Humanos.
-**A quién impacta**
-* Departamentos de Recursos Humanos.
-* Directivos y responsables de equipo.
-* Empresas.
-* Empleados.
-**Por qué tiene valor**
-* Ayuda a reducir la rotación de personal.
-* Permite detectar factores que afectan a la motivación.
-* Mejora la planificación de acciones de formación y desarrollo.
-* Favorece un mejor ambiente laboral y reduce los costes de contratación y sustitución de personal.
 
