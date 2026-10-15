@@ -90,88 +90,37 @@ Una aplicación que prediga el consumo energético, detecte patrones anómalos y
 
 
 ------------------------------------------------------------------------------------------------------------------
-# **IDEA 3 – Sistema de predicción del abandono universitario**
+# Idea 3 — SafeRoad AI: Análisis y prevención de accidentes de tráfico
 
-**Problema que resuelve:**
-Muchas universidades detectan demasiado tarde a los estudiantes con riesgo de abandonar sus estudios. Esto dificulta actuar a tiempo y ofrecer el apoyo necesario. Mediante el análisis de datos académicos y de comportamiento, el proyecto busca identificar a estos estudiantes de forma temprana para facilitar acciones que mejoren su permanencia.
-**Motivación:**
-El abandono universitario tiene un impacto negativo tanto para los estudiantes como para las universidades. Este proyecto permite aplicar técnicas de Ciencia de Datos e Inteligencia Artificial a un problema real y con impacto social. Además, existen datos públicos que hacen viable su desarrollo.
+### Problema que resuelve
+Los accidentes de tráfico generan consecuencias sociales y económicas. Analizar dónde, cuándo y en qué circunstancias ocurren puede ayudar a identificar zonas de riesgo y orientar las medidas de prevención.
 
-**A quién impacta**
-* Universidades.
-* Tutores y profesores.
-* Departamentos de orientación.
-* Estudiantes con riesgo de abandono.
-**Por qué tiene valor:**
-* Ayuda a detectar estudiantes en riesgo antes de que abandonen.
-* Mejora la toma de decisiones de la universidad.
-* Permite planificar acciones de apoyo de forma más eficaz.
-* Contribuye a reducir el abandono y mejorar el éxito académico.
+### Motivación para realizar el proyecto
+Aplicar los conocimientos del máster para analizar los factores asociados a los accidentes y ayudar a mejorar la seguridad vial mediante decisiones basadas en datos.
 
-## Solucion 1. Orientador de carreras universitarias para estudiantes
-Objetivo: Desarrollar una herramienta que ayude a un estudiante a elegir la carrera universitaria más adecuada según su perfil académico, intereses y aptitudes.
+### ¿A quién impacta?
+Administraciones públicas, responsables de tráfico, ayuntamientos y organizaciones que trabajan en la prevención de accidentes.
 
-¿Qué datos necesitarías?
-Calificaciones de Bachillerato o Secundaria.
-Notas de acceso a la universidad.
-Asignaturas en las que obtiene mejores resultados.
-Tests de aptitudes o intereses vocacionales.
-Datos de estudiantes anteriores:
-carrera elegida
-rendimiento en la universidad
-abandono o finalización
-Inserción laboral por carrera.
-
-### ¿Existen estos datos? Aquí aparece el principal problema.
-Los datos completos de estudiantes no suelen ser públicos por motivos de privacidad.
-Sí existen datos abiertos sobre:
-notas de corte
-oferta de plazas
-tasas de graduación
-inserción laboral
-rendimiento por titulaciones
-pero no es fácil encontrar un conjunto de datos que relacione las notas y aptitudes de miles de estudiantes con la carrera que finalmente les fue mejor.
-### Conclusión: La idea es muy interesante, pero puede ser complicada si dependes únicamente de datos abiertos.
-
-## Solución 2. Análisis de bajas y cambios de carrera
-Objetivo: Analizar qué factores provocan que un estudiante abandone una titulación o solicite un traslado a otra carrera, permitiendo a la universidad mejorar la planificación y, en universidades privadas, estimar el impacto económico.
-
-¿Qué datos necesitarías?
-Matrículas por curso.
-Número de bajas.
-Cambios de titulación.
-Curso en el que abandonan.
-Edad.
-Sexo.
-Nota de acceso.
-Rama de conocimiento.
-Becas.
-Rendimiento académico.
-Número de créditos aprobados.
-Titulación de destino.
+### ¿Qué datos necesitaríamos?
+- Fecha, hora y localización de los accidentes.
+- Gravedad y número de personas afectadas.
+- Tipo de vía y características del accidente.
+- Condiciones meteorológicas y de circulación, cuando estén disponibles.
 
 ### ¿Existen estos datos?
-Aquí hay muchas más posibilidades.
-En España existen datos abiertos de:
-Ministerio de Ciencia, Innovación y Universidades.
-Sistema Integrado de Información Universitaria (SIIU).
-INE.
-Portales Open Data de algunas universidades.
-Aunque normalmente los datos son agregados, sí permiten estudiar:
-abandono por titulaciones
-permanencia
-rendimiento
-graduación
-movilidad
-matrícula
+Sí. La Dirección General de Tráfico publica datos abiertos de accidentes con víctimas en España, incluidos los correspondientes a 2024. Se pueden consultar en el portal oficial de datos abiertos del Gobierno. <Cite refs={["turn162610search8","turn162610search9"]}/>
 
-Con ello podrías:
-identificar las titulaciones con mayor riesgo de abandono;
-detectar en qué curso se producen más bajas;
-analizar los factores asociados al cambio de carrera;
-estimar la evolución futura de las matrículas;
-ayudar a planificar recursos docentes y, en universidades privadas, apoyar la planificación económica.
+Fuente: https://datos.gob.es/es/catalogo/e00130502-ficheros-de-microdatos-de-accidentes-con-victimas-2024
 
+### ¿Qué tipo de solución se desarrollaría?
+Una aplicación que identifique patrones de accidentalidad, detecte zonas y periodos con mayor concentración de accidentes y muestre los resultados en un dashboard de Power BI. Se podrían aplicar técnicas de Machine Learning para analizar los factores asociados a la gravedad, y utilizar IA generativa para resumir los hallazgos y proponer medidas preventivas que posteriormente deberán ser evaluadas por especialistas.
+
+### ¿Por qué tiene valor?
+- **Impacto social:** contribuir a orientar medidas de seguridad vial.
+- **Mejor toma de decisiones:** identificar zonas y circunstancias prioritarias.
+- **Prevención:** detectar patrones asociados a accidentes graves.
+- **Planificación:** ayudar a priorizar actuaciones y campañas de seguridad.
+- **Transparencia:** presentar los resultados de forma comprensible mediante mapas e informes.
 
 
 
