@@ -6,17 +6,39 @@ from pathlib import Path
 
 import pandas as pd
 
+#: Contrato Gold del caso de uso: una fila por tramo de la red de Burgos.
 GOLD_COLUMNS = {
-    "segment_id",
-    "event_datetime",
-    "weather_phenomenon",
-    "visibility_m",
-    "precipitation_mm",
-    "temperature_c",
-    "traffic_volume",
-    "accident_count",
-    "vulnerability_class",
+    "tramo_id",
+    "carretera",
+    "tipo_via",
+    "titularidad_via",
+    "total_accidentes",
+    "promedio_anual_acc",
+    "pct_nocturno",
+    "pct_cinegetico",
+    "pct_corzo",
+    "pct_jabali",
+    "pct_meses_criticos",
+    "total_victimas",
+    "pct_victimas",
+    "score_vulnerabilidad",
+    "vulnerabilidad",
 }
+
+TARGET_COLUMN = "vulnerabilidad"
+ID_COLUMN = "tramo_id"
+CLASSES = ("Alto", "Medio", "Bajo")
+#: Proporciones que, por definición, deben vivir en el intervalo [0, 1].
+RATIO_COLUMNS = (
+    "pct_nocturno",
+    "pct_cinegetico",
+    "pct_corzo",
+    "pct_jabali",
+    "pct_meses_criticos",
+    "pct_victimas",
+)
+#: Contadores que no pueden ser negativos.
+COUNT_COLUMNS = ("total_accidentes", "promedio_anual_acc", "total_victimas")
 
 
 def sha256_file(path: Path) -> str:
@@ -63,30 +85,49 @@ def transform_silver(source: str | Path, destination: str | Path) -> Path:
 
 
 def validate_gold(frame: pd.DataFrame) -> None:
+    """Valida esquema, unicidad, rangos e integridad del dataset Gold."""
     missing = GOLD_COLUMNS.difference(frame.columns)
     if missing:
         raise ValueError(f"Gold no cumple el contrato; faltan columnas: {sorted(missing)}")
     if frame.empty:
         raise ValueError("Gold no puede estar vacío")
-    if frame["vulnerability_class"].isna().any():
-        raise ValueError("vulnerability_class contiene valores nulos")
-    unexpected = set(frame["vulnerability_class"].dropna().astype(str)) - {
-        "Alto",
-        "Medio",
-        "Bajo",
-    }
+
+    if frame[ID_COLUMN].isna().any():
+        raise ValueError(f"{ID_COLUMN} contiene valores nulos")
+    duplicated = frame.loc[frame[ID_COLUMN].duplicated(), ID_COLUMN].unique()
+    if len(duplicated):
+        raise ValueError(f"{ID_COLUMN} debe ser único; duplicados: {sorted(duplicated)[:5]}")
+
+    if frame[TARGET_COLUMN].isna().any():
+        raise ValueError(f"{TARGET_COLUMN} contiene valores nulos")
+    unexpected = set(frame[TARGET_COLUMN].dropna().astype(str)) - set(CLASSES)
     if unexpected:
         raise ValueError(f"Clases de vulnerabilidad no reconocidas: {sorted(unexpected)}")
+    if set(frame[TARGET_COLUMN].astype(str)) != set(CLASSES):
+        ausentes = sorted(set(CLASSES) - set(frame[TARGET_COLUMN].astype(str)))
+        raise ValueError(f"Gold debe contener las tres clases; faltan: {ausentes}")
+
+    out_of_range = [
+        column
+        for column in RATIO_COLUMNS
+        if ((frame[column] < 0) | (frame[column] > 1)).any()
+    ]
+    if out_of_range:
+        raise ValueError(f"Proporciones fuera de [0, 1]: {sorted(out_of_range)}")
+
+    negatives = [column for column in COUNT_COLUMNS if (frame[column] < 0).any()]
+    if negatives:
+        raise ValueError(f"Contadores negativos no permitidos: {sorted(negatives)}")
 
 
 def load_gold(source: str | Path, destination: str | Path) -> Path:
-    """Valida y publica el dataset integrado; no calcula features de modelado."""
+    """Valida y publica a Gold un dataset integrado; no calcula features de modelado."""
     source_path = Path(source)
     frame = pd.read_csv(source_path)
     validate_gold(frame)
 
     target_dir = Path(destination)
     target_dir.mkdir(parents=True, exist_ok=True)
-    target = target_dir / "acciguard_training.csv"
+    target = target_dir / "accidentalidad_burgos_gold.csv"
     frame.to_csv(target, index=False)
     return target

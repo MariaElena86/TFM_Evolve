@@ -9,8 +9,8 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Entrena y compara modelos de AcciGuard.")
     parser.add_argument(
         "--data-path",
-        default="data/gold/acciguard_training.csv",
-        help="Dataset Gold integrado, con el contrato documentado en docs/.",
+        default="data/gold/accidentalidad_burgos_gold.csv",
+        help="Dataset Gold versionado; contrato en src/acciguard/data/pipeline.py.",
     )
     parser.add_argument("--tracking-uri", default=None)
     args = parser.parse_args()

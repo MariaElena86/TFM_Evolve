@@ -1,0 +1,623 @@
+tramo_id,carretera,tipo_via,titularidad_via,total_accidentes,promedio_anual_acc,pct_nocturno,pct_cinegetico,pct_corzo,pct_jabali,pct_meses_criticos,total_victimas,pct_victimas,score_vulnerabilidad,vulnerabilidad
+N234_KM460_470,N-234,Resto vías interurbanas,Estatal,123,41.0,0.626,1.0,0.602,0.333,0.439,0,0.0,0.9252,Alto
+BU120_KM000_010,BU-120,Resto vías interurbanas,Autonómica,116,38.67,0.491,0.991,0.759,0.181,0.267,0,0.0,0.8668,Alto
+N234_KM470_480,N-234,Resto vías interurbanas,Estatal,113,37.67,0.469,0.965,0.646,0.292,0.442,0,0.0,0.8423,Alto
+N234_KM450_460,N-234,Resto vías interurbanas,Estatal,97,32.33,0.598,1.0,0.577,0.351,0.371,0,0.0,0.813,Alto
+CL629_KM100_110,CL-629,Resto vías interurbanas,Autonómica,84,28.0,0.786,0.976,0.155,0.798,0.488,1,0.012,0.7902,Alto
+N234_KM440_450,N-234,Resto vías interurbanas,Estatal,92,30.67,0.554,0.967,0.478,0.413,0.554,0,0.0,0.7739,Alto
+N622_KM050_060,N-622,Resto vías interurbanas,Estatal,85,28.33,0.624,0.988,0.706,0.271,0.435,1,0.012,0.7655,Alto
+BUP1102_KM000_010,BU-P-1102,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",82,27.33,0.488,0.976,0.817,0.098,0.415,0,0.0,0.7224,Alto
+N122_KM250_260,N-122,Resto vías interurbanas,Estatal,69,23.0,0.696,0.986,0.623,0.29,0.333,1,0.014,0.7137,Alto
+N623_KM020_030,N-623,Resto vías interurbanas,Estatal,63,21.0,0.619,1.0,0.762,0.19,0.365,0,0.0,0.6779,Alto
+N627_KM030_040,N-627,Resto vías interurbanas,Estatal,60,20.0,0.667,1.0,0.667,0.233,0.367,1,0.017,0.6752,Alto
+BU910_KM000_010,BU-910,Resto vías interurbanas,Autonómica,59,19.67,0.695,0.983,0.729,0.22,0.339,1,0.017,0.6716,Alto
+BU904_KM010_020,BU-904,Resto vías interurbanas,Autonómica,71,23.67,0.437,0.986,0.93,0.056,0.408,0,0.0,0.6701,Alto
+CL619_KM060_070,CL-619,Resto vías interurbanas,Autonómica,63,21.0,0.571,1.0,0.73,0.206,0.397,1,0.016,0.6683,Alto
+BU925_KM000_010,BU-925,Resto vías interurbanas,Autonómica,57,19.0,0.702,0.982,0.719,0.211,0.368,0,0.0,0.6645,Alto
+BU904_KM000_010,BU-904,Resto vías interurbanas,Autonómica,64,21.33,0.578,0.969,0.688,0.25,0.438,0,0.0,0.6645,Alto
+N234_KM420_430,N-234,Resto vías interurbanas,Estatal,64,21.33,0.594,0.953,0.547,0.391,0.406,1,0.016,0.6629,Alto
+N1_KM300_310,N-1,Resto vías interurbanas,Estatal,58,19.33,0.672,0.983,0.276,0.69,0.534,0,0.0,0.6629,Alto
+CL117_KM000_010,CL-117,Resto vías interurbanas,Autonómica,61,20.33,0.574,0.984,0.459,0.361,0.475,0,0.0,0.6559,Alto
+BU910_KM010_020,BU-910,Resto vías interurbanas,Autonómica,62,20.67,0.548,0.968,0.742,0.161,0.306,0,0.0,0.65,Alto
+N622_KM070_080,N-622,Resto vías interurbanas,Estatal,62,20.67,0.435,1.0,0.694,0.226,0.419,1,0.016,0.637,Alto
+N234_KM410_420,N-234,Resto vías interurbanas,Estatal,52,17.33,0.635,1.0,0.769,0.154,0.269,0,0.0,0.636,Alto
+N234_KM430_440,N-234,Resto vías interurbanas,Estatal,55,18.33,0.6,0.964,0.564,0.382,0.527,0,0.0,0.6305,Alto
+N122_KM260_270,N-122,Resto vías interurbanas,Estatal,51,17.0,0.686,0.961,0.569,0.353,0.412,1,0.02,0.6304,Alto
+N232_KM500_510,N-232,Resto vías interurbanas,Estatal,45,15.0,0.667,1.0,0.756,0.222,0.467,0,0.0,0.6137,Alto
+BU750_KM000_010,BU-750,Resto vías interurbanas,Autonómica,43,14.33,0.698,0.977,0.512,0.419,0.442,0,0.0,0.6048,Alto
+N627_KM050_060,N-627,Resto vías interurbanas,Estatal,49,16.33,0.571,0.959,0.633,0.306,0.469,0,0.0,0.5986,Alto
+BU627_KM000_010,BU-627,Resto vías interurbanas,Autonómica,48,16.0,0.562,0.958,0.708,0.229,0.479,0,0.0,0.5924,Alto
+BU820_KM000_010,BU-820,Resto vías interurbanas,Autonómica,40,13.33,0.7,0.975,0.3,0.625,0.375,1,0.025,0.5923,Alto
+BU114_KM000_010,BU-114,Resto vías interurbanas,Autonómica,58,19.33,0.293,1.0,0.862,0.086,0.466,0,0.0,0.5922,Alto
+CL629_KM090_100,CL-629,Resto vías interurbanas,Autonómica,30,10.0,0.833,1.0,0.233,0.767,0.4,1,0.033,0.5855,Alto
+N623_KM030_040,N-623,Resto vías interurbanas,Estatal,45,15.0,0.556,0.978,0.756,0.178,0.356,0,0.0,0.5849,Alto
+N122_KM270_280,N-122,Resto vías interurbanas,Estatal,49,16.33,0.571,0.898,0.653,0.204,0.265,0,0.0,0.5803,Alto
+N122_KM280_290,N-122,Resto vías interurbanas,Estatal,45,15.0,0.6,0.933,0.689,0.156,0.356,0,0.0,0.5802,Alto
+N1_KM260_270,N-1,Resto vías interurbanas,Estatal,39,13.0,0.615,1.0,0.641,0.282,0.436,0,0.0,0.5787,Alto
+N1_KM310_320,N-1,Resto vías interurbanas,Estatal,37,12.33,0.73,0.946,0.568,0.351,0.459,0,0.0,0.5773,Alto
+A1_KM220_230,A-1,Autopista y autovía,Estatal,27,9.0,0.852,1.0,0.852,0.148,0.222,0,0.0,0.577,Alto
+A1_KM200_210,A-1,Autopista y autovía,Estatal,32,10.67,0.75,1.0,0.469,0.406,0.375,0,0.0,0.577,Alto
+CL117_KM010_020,CL-117,Resto vías interurbanas,Autonómica,41,13.67,0.561,1.0,0.463,0.39,0.488,0,0.0,0.5761,Alto
+BUP1007_KM000_010,BU-P-1007,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",41,13.67,0.561,1.0,0.902,0.024,0.293,0,0.0,0.5761,Alto
+CL629_KM010_020,CL-629,Resto vías interurbanas,Autonómica,36,12.0,0.639,1.0,0.472,0.444,0.583,0,0.0,0.5712,Alto
+CL117_KM020_030,CL-117,Resto vías interurbanas,Autonómica,32,10.67,0.719,1.0,0.438,0.406,0.344,0,0.0,0.5708,Alto
+BU925_KM020_030,BU-925,Resto vías interurbanas,Autonómica,42,14.0,0.524,0.976,0.786,0.143,0.429,0,0.0,0.5656,Alto
+BU800_KM000_010,BU-800,Resto vías interurbanas,Autonómica,32,10.67,0.688,1.0,0.75,0.25,0.5,1,0.031,0.5646,Alto
+BU622_KM000_010,BU-622,Resto vías interurbanas,Autonómica,28,9.33,0.75,1.0,0.75,0.25,0.357,0,0.0,0.5607,Alto
+BUP1001_KM000_010,BU-P-1001,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",43,14.33,0.442,1.0,0.953,0.0,0.372,0,0.0,0.5605,Alto
+CL629_KM020_030,CL-629,Resto vías interurbanas,Autonómica,40,13.33,0.5,1.0,0.7,0.275,0.425,0,0.0,0.5598,Alto
+N623_KM010_020,N-623,Resto vías interurbanas,Estatal,28,9.33,0.786,0.964,0.714,0.214,0.321,0,0.0,0.5571,Alto
+N1_KM270_280,N-1,Resto vías interurbanas,Estatal,23,7.67,0.826,1.0,0.696,0.304,0.435,0,0.0,0.5554,Alto
+N234_KM480_490,N-234,Resto vías interurbanas,Estatal,37,12.33,0.649,0.919,0.514,0.405,0.459,0,0.0,0.553,Alto
+A1_KM190_200,A-1,Autopista y autovía,Estatal,19,6.33,0.895,1.0,0.737,0.211,0.211,0,0.0,0.5528,Alto
+CL628_KM000_010,CL-628,Resto vías interurbanas,Autonómica,33,11.0,0.606,1.0,0.424,0.515,0.455,0,0.0,0.5523,Alto
+BU130_KM030_040,BU-130,Resto vías interurbanas,Autonómica,39,13.0,0.513,0.974,0.641,0.256,0.513,0,0.0,0.5505,Alto
+A231_KM140_150,A-231,Autopista y autovía,Autonómica,25,8.33,0.76,1.0,0.24,0.56,0.48,0,0.0,0.5504,Alto
+BU925_KM030_040,BU-925,Resto vías interurbanas,Autonómica,37,12.33,0.514,1.0,0.703,0.216,0.541,0,0.0,0.5503,Alto
+CL603_KM000_010,CL-603,Resto vías interurbanas,Autonómica,46,15.33,0.391,0.957,0.87,0.022,0.413,0,0.0,0.5497,Alto
+N627_KM040_050,N-627,Resto vías interurbanas,Estatal,36,12.0,0.611,0.944,0.5,0.333,0.361,0,0.0,0.5488,Alto
+CL127_KM010_020,CL-127,Resto vías interurbanas,Autonómica,27,9.0,0.704,1.0,0.407,0.519,0.444,1,0.037,0.5474,Alto
+N120_KM130_140,N-120,Resto vías interurbanas,Estatal,31,10.33,0.613,1.0,0.806,0.129,0.419,1,0.032,0.5456,Alto
+N120_KM090_100,N-120,Resto vías interurbanas,Estatal,22,7.33,0.864,0.955,0.455,0.364,0.545,0,0.0,0.5454,Alto
+N629_KM030_040,N-629,Resto vías interurbanas,Estatal,39,13.0,0.487,0.974,0.41,0.564,0.513,0,0.0,0.5453,Alto
+N1_KM250_260,N-1,Resto vías interurbanas,Estatal,19,6.33,0.842,1.0,0.579,0.421,0.316,0,0.0,0.5422,Alto
+A1_KM180_190,A-1,Autopista y autovía,Estatal,17,5.67,0.882,1.0,0.647,0.235,0.294,0,0.0,0.542,Alto
+AP1_KM070_080,AP-1,Autopista y autovía,Estatal,11,3.67,1.0,1.0,0.182,0.818,0.636,0,0.0,0.541,Alto
+BU100_KM000_010,BU-100,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",28,9.33,0.643,1.0,0.929,0.036,0.321,0,0.0,0.5393,Alto
+BU925_KM010_020,BU-925,Resto vías interurbanas,Autonómica,28,9.33,0.643,1.0,0.714,0.25,0.429,0,0.0,0.5393,Alto
+CL619_KM050_060,CL-619,Resto vías interurbanas,Autonómica,46,15.33,0.37,0.935,0.826,0.087,0.522,1,0.022,0.5389,Alto
+AP1_KM060_070,AP-1,Autopista y autovía,Estatal,20,6.67,0.8,1.0,0.1,0.8,0.35,0,0.0,0.5379,Alto
+N622_KM060_070,N-622,Resto vías interurbanas,Estatal,37,12.33,0.568,0.919,0.541,0.324,0.486,0,0.0,0.5368,Alto
+N232_KM470_480,N-232,Resto vías interurbanas,Estatal,24,8.0,0.708,1.0,0.375,0.625,0.708,1,0.042,0.5359,Alto
+BUV1003_KM000_010,BU-V-1003,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",21,7.0,0.81,0.952,0.905,0.048,0.286,0,0.0,0.5296,Alto
+BU900_KM000_010,BU-900,Resto vías interurbanas,Autonómica,34,11.33,0.471,1.0,0.853,0.088,0.441,0,0.0,0.5294,Alto
+BU800_KM010_020,BU-800,Resto vías interurbanas,Autonómica,33,11.0,0.576,0.939,0.667,0.182,0.333,0,0.0,0.528,Alto
+BU901_KM000_010,BU-901,Resto vías interurbanas,Autonómica,32,10.67,0.5,1.0,0.938,0.062,0.406,1,0.031,0.527,Alto
+CL629_KM070_080,CL-629,Resto vías interurbanas,Autonómica,36,12.0,0.5,0.944,0.361,0.528,0.361,1,0.028,0.5266,Alto
+BUV5021_KM000_010,BU-V-5021,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",34,11.33,0.5,0.971,0.676,0.235,0.441,0,0.0,0.5265,Alto
+BU404_KM000_010,BU-404,Resto vías interurbanas,Autonómica,26,8.67,0.731,0.923,0.885,0.038,0.346,0,0.0,0.5256,Alto
+N627_KM020_030,N-627,Resto vías interurbanas,Estatal,28,9.33,0.571,1.0,0.643,0.286,0.393,0,0.0,0.5249,Alto
+BUV9231_KM000_010,BU-V-9231,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",21,7.0,0.714,1.0,0.762,0.238,0.429,0,0.0,0.5248,Alto
+BU100_KM010_020,BU-100,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",21,7.0,0.714,1.0,0.762,0.19,0.476,0,0.0,0.5248,Alto
+AP1_KM040_050,AP-1,Autopista y autovía,Estatal,7,2.33,1.0,1.0,0.429,0.429,0.286,0,0.0,0.5246,Alto
+BU552_KM020_030,BU-552,Resto vías interurbanas,Autonómica,7,2.33,1.0,1.0,0.429,0.429,0.143,0,0.0,0.5246,Alto
+A1_KM170_180,A-1,Autopista y autovía,Estatal,17,5.67,0.882,0.941,0.529,0.412,0.235,0,0.0,0.5243,Alto
+AP1_KM020_030,AP-1,Autopista y autovía,Estatal,17,5.67,0.882,0.941,0.412,0.471,0.471,0,0.0,0.5243,Alto
+A1_KM230_240,A-1,Autopista y autovía,Estatal,32,10.67,0.625,0.906,0.656,0.188,0.156,0,0.0,0.5238,Alto
+N1_KM200_210,N-1,Resto vías interurbanas,Estatal,11,3.67,0.909,1.0,0.909,0.091,0.273,0,0.0,0.5228,Alto
+A231_KM130_140,A-231,Autopista y autovía,Autonómica,26,8.67,0.654,0.962,0.5,0.346,0.115,0,0.0,0.5219,Alto
+BUV6278_KM000_010,BU-V-6278,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",6,2.0,1.0,1.0,1.0,0.0,0.333,0,0.0,0.5205,Alto
+BUV7012_KM000_010,BU-V-7012,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",6,2.0,1.0,1.0,0.5,0.333,0.5,0,0.0,0.5205,Alto
+CL127_KM000_010,CL-127,Resto vías interurbanas,Autonómica,18,6.0,0.833,0.944,0.444,0.444,0.444,0,0.0,0.5195,Alto
+BU120_KM010_020,BU-120,Resto vías interurbanas,Autonómica,30,10.0,0.5,1.0,0.8,0.167,0.433,1,0.033,0.5189,Alto
+BU900_KM010_020,BU-900,Resto vías interurbanas,Autonómica,30,10.0,0.5,1.0,0.833,0.133,0.367,0,0.0,0.5189,Alto
+CL619_KM040_050,CL-619,Resto vías interurbanas,Autonómica,36,12.0,0.417,0.972,0.722,0.25,0.389,2,0.056,0.5184,Alto
+BUP8012_KM010_020,BU-P-8012,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",13,4.33,0.846,1.0,0.692,0.308,0.385,1,0.077,0.5184,Alto
+N122_KM290_300,N-122,Resto vías interurbanas,Estatal,29,9.67,0.517,1.0,0.862,0.103,0.586,0,0.0,0.5182,Alto
+BU627_KM010_020,BU-627,Resto vías interurbanas,Autonómica,28,9.33,0.536,1.0,0.679,0.179,0.286,1,0.036,0.5179,Alto
+BUV5021_KM020_030,BU-V-5021,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",26,8.67,0.577,1.0,0.692,0.308,0.346,0,0.0,0.5179,Alto
+N120_KM120_130,N-120,Resto vías interurbanas,Estatal,26,8.67,0.577,1.0,0.731,0.231,0.385,0,0.0,0.5179,Alto
+BUV5021_KM010_020,BU-V-5021,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",27,9.0,0.556,1.0,0.741,0.259,0.444,0,0.0,0.5178,Alto
+BU101_KM010_020,BU-101,Resto vías interurbanas,Autonómica,32,10.67,0.5,0.969,0.812,0.031,0.375,0,0.0,0.5177,Alto
+BUP7101_KM000_010,BU-P-7101,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",10,3.33,0.9,1.0,0.5,0.4,0.3,0,0.0,0.5169,Alto
+BU925_KM040_050,BU-925,Resto vías interurbanas,Autonómica,5,1.67,1.0,1.0,0.8,0.2,0.6,0,0.0,0.5164,Alto
+A73_KM000_010,A-73,Autopista y autovía,Estatal,5,1.67,1.0,1.0,0.2,0.0,0.2,0,0.0,0.5164,Alto
+N629_KM010_020,N-629,Resto vías interurbanas,Estatal,30,10.0,0.533,0.967,0.6,0.3,0.267,0,0.0,0.5156,Alto
+BU525_KM010_020,BU-525,Resto vías interurbanas,Autonómica,4,1.33,1.0,1.0,1.0,0.0,0.25,0,0.0,0.5123,Alto
+BUV8004_KM010_020,BU-V-8004,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",4,1.33,1.0,1.0,0.25,0.75,0.5,0,0.0,0.5123,Alto
+BUV5114_KM000_010,BU-V-5114,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",4,1.33,1.0,1.0,0.25,0.75,0.25,0,0.0,0.5123,Alto
+BU822_KM000_010,BU-822,Resto vías interurbanas,Autonómica,4,1.33,1.0,1.0,0.75,0.25,0.5,0,0.0,0.5123,Alto
+BU742_KM000_010,BU-742,Resto vías interurbanas,Autonómica,12,4.0,0.833,1.0,0.583,0.333,0.333,0,0.0,0.5117,Alto
+N1_KM290_300,N-1,Resto vías interurbanas,Estatal,24,8.0,0.708,0.917,0.458,0.292,0.167,0,0.0,0.511,Alto
+BU530_KM010_020,BU-530,Resto vías interurbanas,Autonómica,24,8.0,0.583,1.0,0.542,0.417,0.625,0,0.0,0.5109,Alto
+BUP1131_KM010_020,BU-P-1131,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",9,3.0,0.889,1.0,0.556,0.222,0.667,0,0.0,0.5106,Alto
+N120_KM070_080,N-120,Resto vías interurbanas,Estatal,9,3.0,0.889,1.0,0.444,0.556,0.556,0,0.0,0.5106,Alto
+A231_KM110_120,A-231,Autopista y autovía,Autonómica,14,4.67,0.786,1.0,0.143,0.643,0.571,0,0.0,0.5105,Alto
+AP1_KM000_010,AP-1,Autopista y autovía,Estatal,14,4.67,1.0,0.857,0.286,0.357,0.357,0,0.0,0.5104,Alto
+BU910_KM020_030,BU-910,Resto vías interurbanas,Autonómica,25,8.33,0.56,1.0,0.8,0.12,0.36,0,0.0,0.5104,Alto
+A1_KM240_250,A-1,Autopista y autovía,Estatal,18,6.0,0.778,0.944,0.5,0.444,0.611,0,0.0,0.5085,Alto
+BUV5741_KM010_020,BU-V-5741,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",3,1.0,1.0,1.0,0.0,1.0,0.667,0,0.0,0.5082,Alto
+A1_KM250_260,A-1,Autopista y autovía,Estatal,3,1.0,1.0,1.0,0.333,0.333,0.333,0,0.0,0.5082,Alto
+BU405_KM010_020,BU-405,Resto vías interurbanas,Autonómica,3,1.0,1.0,1.0,1.0,0.0,0.0,0,0.0,0.5082,Alto
+BUV9218_KM000_010,BU-V-9218,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",3,1.0,1.0,1.0,1.0,0.0,0.0,0,0.0,0.5082,Alto
+BUV5022_KM010_020,BU-V-5022,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",3,1.0,1.0,1.0,1.0,0.0,0.333,0,0.0,0.5082,Alto
+BUV1145_KM000_010,BU-V-1145,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",3,1.0,1.0,1.0,0.667,0.333,0.667,0,0.0,0.5082,Alto
+BUV7446_KM000_010,BU-V-7446,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",3,1.0,1.0,1.0,1.0,0.0,0.0,0,0.0,0.5082,Alto
+BUP1007_KM010_020,BU-P-1007,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",35,11.67,0.343,1.0,0.743,0.114,0.571,0,0.0,0.5079,Alto
+N623_KM060_070,N-623,Resto vías interurbanas,Estatal,17,5.67,0.706,1.0,0.765,0.176,0.529,0,0.0,0.5068,Alto
+N623_KM040_050,N-623,Resto vías interurbanas,Estatal,21,7.0,0.619,1.0,0.667,0.238,0.286,1,0.048,0.5058,Alto
+BU130_KM000_010,BU-130,Resto vías interurbanas,Autonómica,22,7.33,0.591,1.0,0.909,0.091,0.227,0,0.0,0.5043,Alto
+N629_KM000_010,N-629,Resto vías interurbanas,Estatal,22,7.33,0.591,1.0,0.591,0.227,0.273,0,0.0,0.5043,Alto
+BUV7444_KM000_010,BU-V-7444,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",2,0.67,1.0,1.0,0.5,0.5,0.5,0,0.0,0.5041,Alto
+BUV9232_KM000_010,BU-V-9232,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",2,0.67,1.0,1.0,0.5,0.0,0.0,0,0.0,0.5041,Alto
+BU550_KM040_050,BU-550,Resto vías interurbanas,Autonómica,2,0.67,1.0,1.0,0.0,1.0,0.5,0,0.0,0.5041,Alto
+BUV9331_KM000_010,BU-V-9331,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",2,0.67,1.0,1.0,1.0,0.0,0.0,0,0.0,0.5041,Alto
+BUV5113_KM000_010,BU-V-5113,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",2,0.67,1.0,1.0,1.0,0.0,0.5,0,0.0,0.5041,Alto
+BUV1141_KM000_010,BU-V-1141,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",2,0.67,1.0,1.0,1.0,0.0,0.0,0,0.0,0.5041,Alto
+BUV4014_KM000_010,BU-V-4014,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",2,0.67,1.0,1.0,1.0,0.0,0.5,0,0.0,0.5041,Alto
+BUV5003_KM000_010,BU-V-5003,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",2,0.67,1.0,1.0,0.5,0.5,0.0,0,0.0,0.5041,Alto
+BU730_KM000_010,BU-730,Resto vías interurbanas,Autonómica,2,0.67,1.0,1.0,0.5,0.5,0.5,0,0.0,0.5041,Alto
+BUV5613_KM000_010,BU-V-5613,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",2,0.67,1.0,1.0,1.0,0.0,1.0,0,0.0,0.5041,Alto
+BUV8226_KM000_010,BU-V-8226,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",2,0.67,1.0,1.0,0.0,0.5,0.0,0,0.0,0.5041,Alto
+BUV82251_KM000_010,BU-V-8225-1,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",2,0.67,1.0,1.0,1.0,0.0,0.0,0,0.0,0.5041,Alto
+BUV8002_KM000_010,BU-V-8002,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",2,0.67,1.0,1.0,0.0,1.0,0.5,0,0.0,0.5041,Alto
+BU100_KM020_030,BU-100,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",15,5.0,0.733,1.0,0.467,0.4,0.333,0,0.0,0.504,Alto
+BUV8013_KM000_010,BU-V-8013,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",8,2.67,0.875,1.0,0.625,0.375,0.25,0,0.0,0.5037,Alto
+N623_KM000_010,N-623,Resto vías interurbanas,Estatal,28,9.33,0.679,0.857,0.75,0.071,0.25,0,0.0,0.5036,Alto
+AP1_KM030_040,AP-1,Autopista y autovía,Estatal,18,6.0,0.667,1.0,0.556,0.222,0.389,0,0.0,0.5031,Alto
+BU113_KM010_020,BU-113,Resto vías interurbanas,Autonómica,13,4.33,0.769,1.0,0.923,0.077,0.385,0,0.0,0.503,Alto
+BU535_KM000_010,BU-535,Resto vías interurbanas,Autonómica,20,6.67,0.7,0.95,0.3,0.6,0.55,0,0.0,0.5029,Alto
+CL632_KM010_020,CL-632,Resto vías interurbanas,Autonómica,27,9.0,0.481,1.0,0.889,0.074,0.37,0,0.0,0.5028,Alto
+CL629_KM030_040,CL-629,Resto vías interurbanas,Autonómica,26,8.67,0.5,1.0,0.808,0.192,0.308,0,0.0,0.5025,Alto
+NOINVENTARIADA_KM000_010,NO INVENTARIADA,Resto vías interurbanas,Municipal,29,9.67,0.483,0.966,0.759,0.172,0.276,0,0.0,0.5012,Alto
+N1_KM280_290,N-1,Resto vías interurbanas,Estatal,19,6.33,0.632,1.0,0.684,0.316,0.421,0,0.0,0.5002,Alto
+2CAMINOV_KM000_010,2 CAMINO V,Resto vías interurbanas,Municipal,1,0.33,1.0,1.0,0.0,1.0,0.0,0,0.0,0.5,Medio
+VQIBL_KM000_010,VQI-BL,Resto vías interurbanas,Municipal,1,0.33,1.0,1.0,1.0,0.0,1.0,0,0.0,0.5,Alto
+PP6200_KM010_020,PP-6200,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",1,0.33,1.0,1.0,1.0,0.0,0.0,0,0.0,0.5,Alto
+3CAMINOV_KM000_010,3 CAMINO V,Resto vías interurbanas,Municipal,1,0.33,1.0,1.0,1.0,0.0,0.0,0,0.0,0.5,Medio
+CTRAURA_KM000_010,CTRA URA,Resto vías interurbanas,Municipal,1,0.33,1.0,1.0,1.0,0.0,1.0,0,0.0,0.5,Alto
+N122A_KM240_250,N-122A,Resto vías interurbanas,Estatal,1,0.33,1.0,1.0,1.0,0.0,0.0,0,0.0,0.5,Alto
+N1_KM320_330,N-1,Resto vías interurbanas,Estatal,1,0.33,1.0,1.0,0.0,1.0,1.0,0,0.0,0.5,Alto
+BU131_KM000_010,BU-131,Resto vías interurbanas,Autonómica,1,0.33,1.0,1.0,1.0,0.0,0.0,0,0.0,0.5,Medio
+N1ACV_KM000_010,N-1A C-V,Resto vías interurbanas,Otra,1,0.33,1.0,1.0,1.0,0.0,0.0,0,0.0,0.5,Alto
+N1R_KM320_330,N-1R,Resto vías interurbanas,Estatal,1,0.33,1.0,1.0,1.0,0.0,0.0,0,0.0,0.5,Alto
+A11R_KM000_010,A-11R,Resto vías interurbanas,Estatal,1,0.33,1.0,1.0,1.0,0.0,0.0,0,0.0,0.5,Medio
+BU1102_KM000_010,BU-1102,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",1,0.33,1.0,1.0,1.0,0.0,0.0,0,0.0,0.5,Medio
+A4341_KM000_010,A-4341,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",1,0.33,1.0,1.0,1.0,0.0,0.0,0,0.0,0.5,Medio
+CAMINOLA_KM000_010,CAMINO LA,Resto vías interurbanas,Municipal,1,0.33,1.0,1.0,1.0,0.0,0.0,0,0.0,0.5,Alto
+CAMINO_KM000_010,CAMINO,Resto vías interurbanas,Municipal,1,0.33,1.0,1.0,1.0,0.0,1.0,0,0.0,0.5,Alto
+CAMINOAC_KM000_010,CAMINO A C,Resto vías interurbanas,Municipal,1,0.33,1.0,1.0,1.0,0.0,1.0,0,0.0,0.5,Alto
+BU514_KM010_020,BU-514,Resto vías interurbanas,Autonómica,1,0.33,1.0,1.0,1.0,0.0,0.0,0,0.0,0.5,Medio
+BU504_KM020_030,BU-504,Resto vías interurbanas,Autonómica,1,0.33,1.0,1.0,1.0,0.0,1.0,0,0.0,0.5,Medio
+CMLAGARES_KM000_010,CM LAGARES,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",1,0.33,1.0,1.0,1.0,0.0,1.0,0,0.0,0.5,Alto
+BU403_KM000_010,BU-403,Resto vías interurbanas,Autonómica,1,0.33,1.0,1.0,1.0,0.0,0.0,0,0.0,0.5,Medio
+BU740_KM000_010,BU-740,Resto vías interurbanas,Autonómica,1,0.33,1.0,1.0,1.0,0.0,0.0,0,0.0,0.5,Medio
+BUV5541_KM000_010,BU-V-5541,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",1,0.33,1.0,1.0,0.0,1.0,0.0,0,0.0,0.5,Alto
+BUV5603_KM000_010,BU-V-5603,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",1,0.33,1.0,1.0,0.0,1.0,1.0,0,0.0,0.5,Alto
+BUV5531_KM000_010,BU-V-5531,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",1,0.33,1.0,1.0,1.0,0.0,0.0,0,0.0,0.5,Alto
+BU631_KM000_010,BU-631,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",1,0.33,1.0,1.0,1.0,0.0,1.0,0,0.0,0.5,Medio
+BUV5625_KM000_010,BU-V-5625,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",1,0.33,1.0,1.0,0.0,1.0,0.0,0,0.0,0.5,Alto
+BUV5532_KM000_010,BU-V-5532,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",1,0.33,1.0,1.0,0.0,1.0,1.0,0,0.0,0.5,Alto
+BUV5435_KM000_010,BU-V-5435,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",1,0.33,1.0,1.0,1.0,0.0,0.0,0,0.0,0.5,Alto
+BUV5517_KM000_010,BU-V-5517,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",1,0.33,1.0,1.0,1.0,0.0,0.0,0,0.0,0.5,Alto
+BUV5202_KM000_010,BU-V-5202,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",1,0.33,1.0,1.0,1.0,0.0,0.0,0,0.0,0.5,Alto
+BUV5206_KM000_010,BU-V-5206,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",1,0.33,1.0,1.0,0.0,0.0,0.0,0,0.0,0.5,Alto
+BUV5411_KM000_010,BU-V-5411,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",1,0.33,1.0,1.0,1.0,0.0,0.0,0,0.0,0.5,Alto
+BUV5433_KM000_010,BU-V-5433,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",1,0.33,1.0,1.0,0.0,1.0,0.0,0,0.0,0.5,Alto
+BUV6113_KM010_020,BU-V-6113,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",1,0.33,1.0,1.0,1.0,0.0,1.0,0,0.0,0.5,Alto
+BUV6014_KM000_010,BU-V-6014,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",1,0.33,1.0,1.0,0.0,0.0,1.0,0,0.0,0.5,Alto
+BU701_KM010_020,BU-701,Resto vías interurbanas,Autonómica,1,0.33,1.0,1.0,0.0,1.0,0.0,0,0.0,0.5,Medio
+BU701_KM000_010,BU-701,Resto vías interurbanas,Autonómica,1,0.33,1.0,1.0,1.0,0.0,0.0,0,0.0,0.5,Medio
+BUV6115_KM000_010,BU-V-6115,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",1,0.33,1.0,1.0,1.0,0.0,1.0,0,0.0,0.5,Alto
+BUV6277_KM000_010,BU-V-6277,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",1,0.33,1.0,1.0,1.0,0.0,0.0,0,0.0,0.5,Alto
+BUV6303_KM000_010,BU-V-6303,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",1,0.33,1.0,1.0,1.0,0.0,0.0,0,0.0,0.5,Alto
+BUV6227_KM000_010,BU-V-6227,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",1,0.33,1.0,1.0,1.0,0.0,1.0,0,0.0,0.5,Alto
+BUV6222_KM000_010,BU-V-6222,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",1,0.33,1.0,1.0,1.0,0.0,1.0,0,0.0,0.5,Alto
+BUV6218_KM000_010,BU-V-6218,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",1,0.33,1.0,1.0,1.0,0.0,1.0,0,0.0,0.5,Alto
+BUV6216_KM000_010,BU-V-6216,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",1,0.33,1.0,1.0,1.0,0.0,0.0,0,0.0,0.5,Alto
+BUV6214_KM000_010,BU-V-6214,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",1,0.33,1.0,1.0,0.0,1.0,0.0,0,0.0,0.5,Alto
+BUV9190_KM000_010,BU-V-9190,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",1,0.33,1.0,1.0,1.0,0.0,0.0,0,0.0,0.5,Alto
+BU572_KM000_010,BU-572,Resto vías interurbanas,Autonómica,1,0.33,1.0,1.0,1.0,0.0,0.0,0,0.0,0.5,Medio
+BUV8209_KM000_010,BU-V-8209,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",1,0.33,1.0,1.0,1.0,0.0,0.0,0,0.0,0.5,Alto
+BUV8204_KM000_010,BU-V-8204,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",1,0.33,1.0,1.0,1.0,0.0,1.0,0,0.0,0.5,Alto
+BUV9141_KM010_020,BU-V-9141,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",1,0.33,1.0,1.0,1.0,0.0,1.0,0,0.0,0.5,Alto
+BUV8202_KM000_010,BU-V-8202,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",1,0.33,1.0,1.0,1.0,0.0,1.0,0,0.0,0.5,Alto
+BUV8005_KM000_010,BU-V-8005,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",1,0.33,1.0,1.0,0.0,1.0,0.0,0,0.0,0.5,Alto
+BUV6229_KM000_010,BU-V-6229,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",1,0.33,1.0,1.0,1.0,0.0,0.0,0,0.0,0.5,Alto
+BUV7413_KM000_010,BU-V-7413,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",1,0.33,1.0,1.0,0.0,1.0,0.0,0,0.0,0.5,Alto
+BUV7200_KM020_030,BU-V-7200,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",1,0.33,1.0,1.0,1.0,0.0,1.0,0,0.0,0.5,Alto
+BUV7200_KM000_010,BU-V-7200,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",1,0.33,1.0,1.0,0.0,1.0,1.0,0,0.0,0.5,Alto
+BU562_KM010_020,BU-562,Resto vías interurbanas,Autonómica,1,0.33,1.0,1.0,1.0,0.0,0.0,0,0.0,0.5,Medio
+BUV7417_KM000_010,BU-V-7417,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",1,0.33,1.0,1.0,1.0,0.0,0.0,0,0.0,0.5,Alto
+BUV5606_KM010_020,BU-V-5606,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",1,0.33,1.0,1.0,1.0,0.0,1.0,0,0.0,0.5,Alto
+BUV5606_KM000_010,BU-V-5606,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",1,0.33,1.0,1.0,1.0,0.0,0.0,0,0.0,0.5,Alto
+BUV5605_KM000_010,BU-V-5605,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",1,0.33,1.0,1.0,1.0,0.0,0.0,0,0.0,0.5,Alto
+BUV6064_KM000_010,BU-V-6064,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",1,0.33,1.0,1.0,1.0,0.0,0.0,0,0.0,0.5,Alto
+BUV61041_KM000_010,BU-V-6104-1,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",1,0.33,1.0,1.0,1.0,0.0,1.0,0,0.0,0.5,Alto
+BU701_KM020_030,BU-701,Resto vías interurbanas,Autonómica,1,0.33,1.0,1.0,1.0,0.0,0.0,0,0.0,0.5,Medio
+BU703_KM010_020,BU-703,Resto vías interurbanas,Autonómica,1,0.33,1.0,1.0,0.0,1.0,0.0,0,0.0,0.5,Medio
+BUP7106_KM000_010,BU-P-7106,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",1,0.33,1.0,1.0,1.0,0.0,0.0,0,0.0,0.5,Alto
+BUP7203_KM000_010,BU-P-7203,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",1,0.33,1.0,1.0,1.0,0.0,0.0,0,0.0,0.5,Alto
+BUV10121_KM000_010,BU-V-1012-1,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",1,0.33,1.0,1.0,1.0,0.0,1.0,0,0.0,0.5,Alto
+BUV5001_KM000_010,BU-V-5001,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",1,0.33,1.0,1.0,1.0,0.0,0.0,0,0.0,0.5,Alto
+BUV5109_KM000_010,BU-V-5109,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",1,0.33,1.0,1.0,1.0,0.0,1.0,0,0.0,0.5,Alto
+BUV5026_KM000_010,BU-V-5026,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",1,0.33,1.0,1.0,1.0,0.0,0.0,0,0.0,0.5,Alto
+BU905_KM010_020,BU-905,Resto vías interurbanas,Autonómica,1,0.33,1.0,1.0,1.0,0.0,0.0,0,0.0,0.5,Alto
+BUV1011_KM010_020,BU-V-1011,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",1,0.33,1.0,1.0,1.0,0.0,1.0,0,0.0,0.5,Alto
+BUV1411_KM010_020,BU-V-1411,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",1,0.33,1.0,1.0,0.0,1.0,0.0,0,0.0,0.5,Alto
+BUV1323_KM000_010,BU-V-1323,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",1,0.33,1.0,1.0,1.0,0.0,1.0,0,0.0,0.5,Alto
+BU923_KM000_010,BU-923,Resto vías interurbanas,Autonómica,1,0.33,1.0,1.0,1.0,0.0,0.0,0,0.0,0.5,Alto
+N623_KM090_100,N-623,Resto vías interurbanas,Estatal,1,0.33,1.0,1.0,0.0,0.0,1.0,0,0.0,0.5,Alto
+A1_KM140_150,A-1,Autopista y autovía,Estatal,25,8.33,0.56,0.96,0.68,0.12,0.12,0,0.0,0.4984,Medio
+BU202_KM010_020,BU-202,Resto vías interurbanas,Autonómica,10,3.33,0.8,1.0,0.9,0.0,0.6,0,0.0,0.4969,Medio
+N120_KM140_150,N-120,Resto vías interurbanas,Estatal,28,9.33,0.429,1.0,0.929,0.071,0.286,0,0.0,0.4965,Medio
+BU923_KM020_030,BU-923,Resto vías interurbanas,Autonómica,7,2.33,0.857,1.0,0.857,0.143,0.286,0,0.0,0.496,Medio
+BUV1411_KM000_010,BU-V-1411,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",7,2.33,0.857,1.0,1.0,0.0,0.571,0,0.0,0.496,Medio
+BU30_KM010_020,BU-30,Autopista y autovía,Estatal,7,2.33,0.857,1.0,0.571,0.143,0.286,0,0.0,0.496,Medio
+BU200_KM010_020,BU-200,Resto vías interurbanas,Autonómica,7,2.33,0.857,1.0,1.0,0.0,0.286,0,0.0,0.496,Medio
+N620A_KM010_020,N-620A,Resto vías interurbanas,Estatal,7,2.33,0.857,1.0,0.857,0.0,0.143,0,0.0,0.496,Medio
+BU901_KM010_020,BU-901,Resto vías interurbanas,Autonómica,7,2.33,0.857,1.0,0.857,0.143,0.429,0,0.0,0.496,Medio
+BUV9211_KM000_010,BU-V-9211,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",7,2.33,0.857,1.0,0.857,0.143,0.571,0,0.0,0.496,Medio
+BU825_KM000_010,BU-825,Resto vías interurbanas,Autonómica,12,4.0,0.75,1.0,0.5,0.5,0.417,0,0.0,0.4951,Medio
+BU912_KM000_010,BU-912,Resto vías interurbanas,Autonómica,26,8.67,0.462,1.0,0.731,0.269,0.462,0,0.0,0.4949,Medio
+CL629_KM060_070,CL-629,Resto vías interurbanas,Autonómica,23,7.67,0.522,1.0,0.565,0.348,0.391,1,0.043,0.4946,Medio
+A62_KM020_030,A-62,Autopista y autovía,Estatal,25,8.33,0.72,0.84,0.52,0.24,0.16,0,0.0,0.4944,Medio
+A1_KM210_220,A-1,Autopista y autovía,Estatal,24,8.0,0.625,0.917,0.583,0.292,0.375,0,0.0,0.4944,Medio
+BU114_KM010_020,BU-114,Resto vías interurbanas,Autonómica,20,6.67,0.65,0.95,0.95,0.0,0.45,0,0.0,0.4929,Medio
+A62_KM010_020,A-62,Autopista y autovía,Estatal,21,7.0,0.619,0.952,0.381,0.238,0.143,0,0.0,0.4914,Medio
+N120_KM150_160,N-120,Resto vías interurbanas,Estatal,15,5.0,0.667,1.0,0.933,0.067,0.4,0,0.0,0.4908,Medio
+N1_KM150_160,N-1,Resto vías interurbanas,Estatal,24,8.0,0.542,0.958,0.958,0.0,0.458,0,0.0,0.4901,Medio
+BU921_KM000_010,BU-921,Resto vías interurbanas,Autonómica,19,6.33,0.579,1.0,0.684,0.316,0.368,0,0.0,0.4896,Medio
+BU202_KM000_010,BU-202,Resto vías interurbanas,Autonómica,9,3.0,0.778,1.0,0.889,0.111,0.556,0,0.0,0.4884,Medio
+BUV92041_KM000_010,BU-V-9204-1,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",9,3.0,0.778,1.0,1.0,0.0,0.556,0,0.0,0.4884,Medio
+N629_KM040_050,N-629,Resto vías interurbanas,Estatal,13,4.33,0.692,1.0,0.308,0.615,0.462,0,0.0,0.4876,Medio
+BU530_KM000_010,BU-530,Resto vías interurbanas,Autonómica,13,4.33,0.692,1.0,0.769,0.154,0.462,0,0.0,0.4876,Medio
+BU703_KM000_010,BU-703,Resto vías interurbanas,Autonómica,6,2.0,0.833,1.0,0.333,0.667,0.833,0,0.0,0.4871,Medio
+BU101_KM000_010,BU-101,Resto vías interurbanas,Autonómica,26,8.67,0.423,1.0,0.731,0.231,0.423,0,0.0,0.4871,Medio
+N1_KM330_340,N-1,Resto vías interurbanas,Estatal,6,2.0,0.833,1.0,0.333,0.5,0.333,0,0.0,0.4871,Medio
+BU124_KM000_010,BU-124,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",6,2.0,0.833,1.0,0.833,0.167,0.167,0,0.0,0.4871,Medio
+N232_KM560_570,N-232,Resto vías interurbanas,Estatal,6,2.0,0.833,1.0,0.333,0.333,0.333,0,0.0,0.4871,Medio
+BU710_KM000_010,BU-710,Resto vías interurbanas,Autonómica,6,2.0,0.833,1.0,0.833,0.167,0.333,0,0.0,0.4871,Medio
+BUV5104_KM010_020,BU-V-5104,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",6,2.0,0.833,1.0,0.5,0.5,0.333,0,0.0,0.4871,Medio
+BU30_KM000_010,BU-30,Autopista y autovía,Estatal,10,3.33,0.9,0.9,0.4,0.5,0.5,0,0.0,0.4869,Medio
+N120_KM160_170,N-120,Resto vías interurbanas,Estatal,21,7.0,0.524,1.0,0.857,0.143,0.286,0,0.0,0.4868,Medio
+BU811_KM000_010,BU-811,Resto vías interurbanas,Autonómica,16,5.33,0.625,1.0,0.375,0.562,0.5,0,0.0,0.4865,Medio
+BUV1011_KM000_010,BU-V-1011,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",16,5.33,0.625,1.0,0.938,0.062,0.438,0,0.0,0.4865,Medio
+BU825_KM020_030,BU-825,Resto vías interurbanas,Autonómica,11,3.67,0.727,1.0,0.182,0.182,0.455,0,0.0,0.4864,Medio
+BU542_KM000_010,BU-542,Resto vías interurbanas,Autonómica,18,6.0,0.667,0.944,0.611,0.333,0.389,0,0.0,0.4863,Medio
+BU400_KM010_020,BU-400,Resto vías interurbanas,Autonómica,24,8.0,0.458,1.0,0.75,0.083,0.125,0,0.0,0.4859,Medio
+N629_KM020_030,N-629,Resto vías interurbanas,Estatal,26,8.67,0.462,0.962,0.5,0.423,0.385,0,0.0,0.4835,Medio
+A1_KM160_170,A-1,Autopista y autovía,Estatal,25,8.33,0.72,0.8,0.4,0.32,0.48,0,0.0,0.4824,Medio
+BUP1131_KM000_010,BU-P-1131,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",18,6.0,0.556,1.0,1.0,0.0,0.389,0,0.0,0.4809,Medio
+BU901_KM020_030,BU-901,Resto vías interurbanas,Autonómica,27,9.0,0.37,1.0,0.852,0.111,0.407,1,0.037,0.4806,Medio
+CL127_KM020_030,CL-127,Resto vías interurbanas,Autonómica,26,8.67,0.5,0.923,0.615,0.308,0.5,0,0.0,0.4794,Medio
+N120_KM100_110,N-120,Resto vías interurbanas,Estatal,19,6.33,0.684,0.895,0.579,0.211,0.263,0,0.0,0.4791,Medio
+BU406_KM000_010,BU-406,Resto vías interurbanas,Autonómica,8,2.67,0.75,1.0,0.75,0.25,0.5,0,0.0,0.4787,Medio
+BU610_KM000_010,BU-610,Resto vías interurbanas,Autonómica,8,2.67,0.75,1.0,1.0,0.0,0.25,0,0.0,0.4787,Medio
+BU552_KM010_020,BU-552,Resto vías interurbanas,Autonómica,12,4.0,0.667,1.0,0.5,0.333,0.25,0,0.0,0.4785,Medio
+N120_KM080_090,N-120,Resto vías interurbanas,Estatal,25,8.33,0.4,1.0,0.52,0.44,0.28,0,0.0,0.4784,Medio
+BU744_KM000_010,BU-744,Resto vías interurbanas,Autonómica,10,3.33,0.7,1.0,0.6,0.3,0.5,0,0.0,0.4769,Medio
+BUP1105_KM000_010,BU-P-1105,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",5,1.67,0.8,1.0,0.6,0.4,0.2,0,0.0,0.4764,Medio
+BU406_KM010_020,BU-406,Resto vías interurbanas,Autonómica,5,1.67,0.8,1.0,1.0,0.0,0.2,0,0.0,0.4764,Medio
+BUV90041_KM000_010,BU-V-9004-1,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",5,1.67,0.8,1.0,0.6,0.4,0.2,0,0.0,0.4764,Medio
+BUV6063_KM000_010,BU-V-6063,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",5,1.67,0.8,1.0,0.8,0.2,0.4,0,0.0,0.4764,Medio
+BUV9216_KM000_010,BU-V-9216,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",5,1.67,0.8,1.0,1.0,0.0,0.0,0,0.0,0.4764,Medio
+BUP4013_KM000_010,BU-P-4013,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",5,1.67,0.8,1.0,1.0,0.0,0.4,0,0.0,0.4764,Medio
+BUV1004_KM000_010,BU-V-1004,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",5,1.67,0.8,1.0,1.0,0.0,0.4,0,0.0,0.4764,Medio
+BUV9204_KM010_020,BU-V-9204,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",5,1.67,0.8,1.0,1.0,0.0,0.2,0,0.0,0.4764,Medio
+BU551_KM010_020,BU-551,Resto vías interurbanas,Autonómica,18,6.0,0.611,0.944,0.556,0.111,0.389,0,0.0,0.4751,Medio
+A62_KM030_040,A-62,Autopista y autovía,Estatal,16,5.33,0.75,0.875,0.5,0.25,0.25,0,0.0,0.474,Medio
+BU405_KM000_010,BU-405,Resto vías interurbanas,Autonómica,20,6.67,0.55,0.95,0.75,0.05,0.25,0,0.0,0.4729,Medio
+CL619_KM030_040,CL-619,Resto vías interurbanas,Autonómica,20,6.67,0.55,0.95,0.85,0.1,0.7,0,0.0,0.4729,Medio
+BU920_KM010_020,BU-920,Resto vías interurbanas,Autonómica,13,4.33,0.615,1.0,1.0,0.0,0.308,0,0.0,0.4722,Medio
+BU562_KM000_010,BU-562,Resto vías interurbanas,Autonómica,15,5.0,0.667,0.933,0.333,0.6,0.533,0,0.0,0.4707,Medio
+A231_KM150_160,A-231,Autopista y autovía,Autonómica,18,6.0,0.667,0.889,0.389,0.278,0.389,0,0.0,0.4698,Medio
+BU934_KM000_010,BU-934,Resto vías interurbanas,Autonómica,19,6.33,0.474,1.0,0.895,0.105,0.368,0,0.0,0.4686,Medio
+BUV6067_KM000_010,BU-V-6067,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",11,3.67,0.636,1.0,0.727,0.273,0.636,0,0.0,0.4682,Medio
+N232_KM480_490,N-232,Resto vías interurbanas,Estatal,11,3.67,0.636,1.0,0.818,0.182,0.091,0,0.0,0.4682,Medio
+BU627_KM040_050,BU-627,Resto vías interurbanas,Autonómica,7,2.33,0.714,1.0,0.714,0.143,0.429,0,0.0,0.4674,Medio
+BUP1101_KM010_020,BU-P-1101,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",7,2.33,0.714,1.0,0.857,0.0,0.143,0,0.0,0.4674,Medio
+BU922_KM000_010,BU-922,Resto vías interurbanas,Autonómica,7,2.33,0.714,1.0,1.0,0.0,0.429,0,0.0,0.4674,Medio
+BUV4048_KM000_010,BU-V-4048,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",7,2.33,0.714,1.0,0.857,0.0,0.571,0,0.0,0.4674,Medio
+BU526_KM000_010,BU-526,Resto vías interurbanas,Autonómica,8,2.67,0.875,0.875,0.375,0.5,0.5,0,0.0,0.4662,Medio
+N620A_KM000_010,N-620A,Resto vías interurbanas,Estatal,9,3.0,0.667,1.0,0.889,0.0,0.333,0,0.0,0.4662,Medio
+BU143_KM000_010,BU-143,Resto vías interurbanas,Autonómica,4,1.33,0.75,1.0,0.25,0.5,0.25,0,0.0,0.4623,Medio
+BU130_KM040_050,BU-130,Resto vías interurbanas,Autonómica,4,1.33,0.75,1.0,0.25,0.5,0.5,0,0.0,0.4623,Medio
+BUP1012_KM000_010,BU-P-1012,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",4,1.33,0.75,1.0,0.75,0.0,0.25,0,0.0,0.4623,Medio
+BUP5028_KM000_010,BU-P-5028,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",4,1.33,0.75,1.0,1.0,0.0,0.5,0,0.0,0.4623,Medio
+CL620_KM000_010,CL-620,Resto vías interurbanas,Autonómica,4,1.33,0.75,1.0,0.0,1.0,0.5,0,0.0,0.4623,Medio
+BUV1008_KM000_010,BU-V-1008,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",4,1.33,0.75,1.0,0.75,0.25,0.25,0,0.0,0.4623,Medio
+BUV7208_KM000_010,BU-V-7208,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",4,1.33,0.75,1.0,0.25,0.75,0.25,0,0.0,0.4623,Medio
+BUV1023_KM000_010,BU-V-1023,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",4,1.33,0.75,1.0,1.0,0.0,0.5,1,0.25,0.4623,Medio
+N1_KM140_150,N-1,Resto vías interurbanas,Estatal,12,4.0,0.583,1.0,0.917,0.083,0.667,0,0.0,0.4617,Medio
+BU813_KM000_010,BU-813,Resto vías interurbanas,Autonómica,12,4.0,0.583,1.0,0.417,0.5,0.417,0,0.0,0.4617,Medio
+BU640_KM000_010,BU-640,Resto vías interurbanas,Autonómica,16,5.33,0.5,1.0,0.875,0.125,0.5,1,0.062,0.4615,Medio
+BU130_KM010_020,BU-130,Resto vías interurbanas,Autonómica,24,8.0,0.333,1.0,0.875,0.042,0.417,0,0.0,0.4609,Medio
+BUV6279_KM000_010,BU-V-6279,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",17,5.67,0.471,1.0,1.0,0.0,0.353,0,0.0,0.4598,Medio
+CL629_KM000_010,CL-629,Resto vías interurbanas,Autonómica,22,7.33,0.364,1.0,0.727,0.273,0.364,0,0.0,0.4589,Medio
+N232_KM550_560,N-232,Resto vías interurbanas,Estatal,19,6.33,0.421,1.0,0.684,0.263,0.263,0,0.0,0.458,Medio
+BU610_KM010_020,BU-610,Resto vías interurbanas,Autonómica,13,4.33,0.538,1.0,0.692,0.154,0.308,0,0.0,0.4568,Medio
+N1_KM160_170,N-1,Resto vías interurbanas,Estatal,31,10.33,0.258,0.935,0.839,0.032,0.452,0,0.0,0.4551,Medio
+BU945_KM000_010,BU-945,Resto vías interurbanas,Autonómica,27,9.0,0.407,0.889,0.741,0.037,0.444,0,0.0,0.4547,Medio
+BUV1002_KM000_010,BU-V-1002,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",22,7.33,0.545,0.864,0.727,0.045,0.591,0,0.0,0.4543,Medio
+BUV9014_KM000_010,BU-V-9014,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",6,2.0,0.667,1.0,0.833,0.167,0.5,0,0.0,0.4539,Medio
+BU504_KM010_020,BU-504,Resto vías interurbanas,Autonómica,6,2.0,0.667,1.0,0.667,0.333,0.167,1,0.167,0.4539,Medio
+N234_KM400_410,N-234,Resto vías interurbanas,Estatal,6,2.0,0.667,1.0,0.833,0.167,0.667,0,0.0,0.4539,Medio
+BUV1106_KM000_010,BU-V-1106,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",6,2.0,0.667,1.0,0.833,0.167,0.333,0,0.0,0.4539,Medio
+BUP1007_KM020_030,BU-P-1007,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",8,2.67,0.625,1.0,1.0,0.0,0.5,0,0.0,0.4537,Medio
+BUV5008_KM000_010,BU-V-5008,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",8,2.67,0.625,1.0,1.0,0.0,0.375,0,0.0,0.4537,Medio
+CL633_KM000_010,CL-633,Resto vías interurbanas,Autonómica,8,2.67,0.625,1.0,0.75,0.125,0.375,0,0.0,0.4537,Medio
+AP1_KM010_020,AP-1,Autopista y autovía,Estatal,21,7.0,0.571,0.857,0.476,0.286,0.238,0,0.0,0.4533,Medio
+CL603_KM010_020,CL-603,Resto vías interurbanas,Autonómica,23,7.67,0.435,0.913,0.696,0.13,0.435,0,0.0,0.4511,Medio
+BU130_KM020_030,BU-130,Resto vías interurbanas,Autonómica,15,5.0,0.467,1.0,0.733,0.067,0.333,0,0.0,0.4508,Medio
+CL629_KM080_090,CL-629,Resto vías interurbanas,Autonómica,11,3.67,0.545,1.0,0.364,0.455,0.636,0,0.0,0.45,Medio
+N120_KM170_180,N-120,Resto vías interurbanas,Estatal,11,3.67,0.545,1.0,0.727,0.182,0.364,0,0.0,0.45,Medio
+N623_KM070_080,N-623,Resto vías interurbanas,Estatal,11,3.67,0.545,1.0,0.545,0.273,0.545,0,0.0,0.45,Medio
+BU930_KM010_020,BU-930,Resto vías interurbanas,Autonómica,11,3.67,0.545,1.0,0.909,0.091,0.273,0,0.0,0.45,Medio
+N232_KM530_540,N-232,Resto vías interurbanas,Estatal,13,4.33,0.615,0.923,0.615,0.308,0.308,1,0.077,0.4491,Medio
+CL629_KM040_050,CL-629,Resto vías interurbanas,Autonómica,17,5.67,0.412,1.0,0.824,0.118,0.176,1,0.059,0.448,Medio
+BU200_KM000_010,BU-200,Resto vías interurbanas,Autonómica,17,5.67,0.412,1.0,1.0,0.0,0.412,0,0.0,0.448,Medio
+BU400_KM020_030,BU-400,Resto vías interurbanas,Autonómica,18,6.0,0.389,1.0,0.778,0.167,0.5,0,0.0,0.4475,Medio
+BUP1102_KM010_020,BU-P-1102,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",18,6.0,0.389,1.0,0.778,0.167,0.556,0,0.0,0.4475,Medio
+CL632_KM000_010,CL-632,Resto vías interurbanas,Autonómica,10,3.33,0.7,0.9,0.9,0.0,0.4,0,0.0,0.4469,Medio
+BU820_KM010_020,BU-820,Resto vías interurbanas,Autonómica,25,8.33,0.24,1.0,0.64,0.32,0.44,0,0.0,0.4464,Medio
+BUV1006_KM000_010,BU-V-1006,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",12,4.0,0.5,1.0,1.0,0.0,0.333,0,0.0,0.4451,Medio
+BU551_KM000_010,BU-551,Resto vías interurbanas,Autonómica,24,8.0,0.25,1.0,0.542,0.417,0.583,0,0.0,0.4443,Medio
+BU556_KM000_010,BU-556,Resto vías interurbanas,Autonómica,9,3.0,0.556,1.0,0.222,0.667,0.667,0,0.0,0.444,Medio
+BU132_KM000_010,BU-132,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",9,3.0,0.556,1.0,1.0,0.0,0.222,0,0.0,0.444,Medio
+CL127_KM030_040,CL-127,Resto vías interurbanas,Autonómica,9,3.0,0.556,1.0,0.444,0.556,0.556,0,0.0,0.444,Medio
+BU561_KM000_010,BU-561,Resto vías interurbanas,Autonómica,9,3.0,0.556,1.0,0.556,0.444,0.333,0,0.0,0.444,Medio
+BU601_KM010_020,BU-601,Resto vías interurbanas,Autonómica,9,3.0,0.556,1.0,0.889,0.111,0.222,0,0.0,0.444,Medio
+BU550_KM010_020,BU-550,Resto vías interurbanas,Autonómica,9,3.0,0.556,1.0,0.333,0.667,0.444,0,0.0,0.444,Medio
+BU530_KM020_030,BU-530,Resto vías interurbanas,Autonómica,9,3.0,0.556,1.0,0.444,0.556,0.222,0,0.0,0.444,Medio
+BUV8001_KM000_010,BU-V-8001,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",17,5.67,0.471,0.941,0.706,0.235,0.412,0,0.0,0.4421,Medio
+BU733_KM000_010,BU-733,Resto vías interurbanas,Autonómica,19,6.33,0.421,0.947,0.684,0.211,0.421,1,0.053,0.4421,Medio
+BUV4101_KM000_010,BU-V-4101,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",3,1.0,0.667,1.0,1.0,0.0,0.333,0,0.0,0.4416,Medio
+BUV9011_KM000_010,BU-V-9011,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",3,1.0,0.667,1.0,0.667,0.333,0.667,0,0.0,0.4416,Medio
+BU643_KM000_010,BU-643,Resto vías interurbanas,Autonómica,3,1.0,0.667,1.0,1.0,0.0,0.667,0,0.0,0.4416,Medio
+BU814_KM000_010,BU-814,Resto vías interurbanas,Autonómica,3,1.0,0.667,1.0,0.333,0.667,0.667,0,0.0,0.4416,Medio
+BU923_KM010_020,BU-923,Resto vías interurbanas,Autonómica,3,1.0,0.667,1.0,0.333,0.667,0.667,0,0.0,0.4416,Medio
+BU702_KM000_010,BU-702,Resto vías interurbanas,Autonómica,3,1.0,0.667,1.0,0.667,0.333,0.0,0,0.0,0.4416,Medio
+BUV9421_KM000_010,BU-V-9421,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",3,1.0,0.667,1.0,1.0,0.0,0.333,0,0.0,0.4416,Medio
+BUV5314_KM000_010,BU-V-5314,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",3,1.0,0.667,1.0,0.333,0.667,0.333,0,0.0,0.4416,Medio
+BUV1022_KM000_010,BU-V-1022,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",3,1.0,0.667,1.0,1.0,0.0,0.333,0,0.0,0.4416,Medio
+N120_KM050_060,N-120,Resto vías interurbanas,Estatal,3,1.0,0.667,1.0,0.0,0.667,0.667,0,0.0,0.4416,Medio
+BU820_KM030_040,BU-820,Resto vías interurbanas,Autonómica,3,1.0,0.667,1.0,0.333,0.667,0.333,1,0.333,0.4416,Medio
+BU621_KM020_030,BU-621,Resto vías interurbanas,Autonómica,3,1.0,0.667,1.0,0.667,0.333,0.667,0,0.0,0.4416,Medio
+BUV5507_KM000_010,BU-V-5507,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",3,1.0,0.667,1.0,0.667,0.333,0.0,0,0.0,0.4416,Medio
+BUV5741_KM000_010,BU-V-5741,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",3,1.0,0.667,1.0,0.667,0.333,1.0,0,0.0,0.4416,Medio
+BU930_KM000_010,BU-930,Resto vías interurbanas,Autonómica,14,4.67,0.429,1.0,0.929,0.071,0.357,0,0.0,0.4391,Medio
+BU610_KM030_040,BU-610,Resto vías interurbanas,Autonómica,7,2.33,0.571,1.0,0.857,0.143,0.429,0,0.0,0.4388,Medio
+N623_KM050_060,N-623,Resto vías interurbanas,Estatal,19,6.33,0.316,1.0,0.737,0.211,0.474,0,0.0,0.437,Medio
+CL619_KM070_080,CL-619,Resto vías interurbanas,Autonómica,10,3.33,0.5,1.0,0.8,0.1,0.2,0,0.0,0.4369,Medio
+BUV8002_KM010_020,BU-V-8002,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",10,3.33,0.5,1.0,0.3,0.7,0.4,0,0.0,0.4369,Medio
+BU627_KM020_030,BU-627,Resto vías interurbanas,Autonómica,16,5.33,0.375,1.0,0.938,0.0,0.562,0,0.0,0.4365,Medio
+BUP1321_KM000_010,BU-P-1321,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",5,1.67,0.6,1.0,0.8,0.0,0.2,0,0.0,0.4364,Medio
+BUP8012_KM000_010,BU-P-8012,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",5,1.67,0.6,1.0,0.8,0.0,0.8,0,0.0,0.4364,Medio
+BU30_KM020_030,BU-30,Autopista y autovía,Estatal,5,1.67,0.6,1.0,0.0,0.0,0.4,0,0.0,0.4364,Medio
+BU914_KM000_010,BU-914,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",5,1.67,0.6,1.0,0.8,0.2,0.4,0,0.0,0.4364,Medio
+BUV9021_KM000_010,BU-V-9021,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",5,1.67,0.6,1.0,1.0,0.0,0.2,0,0.0,0.4364,Medio
+BU514_KM000_010,BU-514,Resto vías interurbanas,Autonómica,5,1.67,0.6,1.0,1.0,0.0,0.4,0,0.0,0.4364,Medio
+BUV4047_KM000_010,BU-V-4047,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",5,1.67,0.6,1.0,1.0,0.0,0.8,0,0.0,0.4364,Medio
+BU622_KM020_030,BU-622,Resto vías interurbanas,Autonómica,5,1.67,0.6,1.0,1.0,0.0,0.4,0,0.0,0.4364,Medio
+BU570_KM000_010,BU-570,Resto vías interurbanas,Autonómica,5,1.67,0.6,1.0,0.0,0.8,0.2,0,0.0,0.4364,Medio
+BUV6011_KM000_010,BU-V-6011,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",5,1.67,0.6,1.0,0.8,0.2,0.0,0,0.0,0.4364,Medio
+BU950_KM000_010,BU-950,Resto vías interurbanas,Autonómica,5,1.67,0.6,1.0,0.8,0.0,0.4,0,0.0,0.4364,Medio
+BUV9101_KM000_010,BU-V-9101,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",18,6.0,0.333,1.0,0.889,0.111,0.167,0,0.0,0.4363,Medio
+N232_KM520_530,N-232,Resto vías interurbanas,Estatal,11,3.67,0.455,1.0,0.818,0.182,0.636,0,0.0,0.432,Medio
+BUV8205_KM000_010,BU-V-8205,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",8,2.67,0.5,1.0,0.625,0.375,0.375,0,0.0,0.4287,Medio
+BU750_KM010_020,BU-750,Resto vías interurbanas,Autonómica,8,2.67,0.5,1.0,0.75,0.25,0.625,0,0.0,0.4287,Medio
+BUV9301_KM000_010,BU-V-9301,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",8,2.67,0.5,1.0,0.75,0.25,0.625,0,0.0,0.4287,Medio
+BUV8011_KM000_010,BU-V-8011,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",8,2.67,0.5,1.0,0.875,0.125,0.375,0,0.0,0.4287,Medio
+CL633_KM030_040,CL-633,Resto vías interurbanas,Autonómica,8,2.67,0.5,1.0,0.625,0.25,0.375,0,0.0,0.4287,Medio
+N120_KM060_070,N-120,Resto vías interurbanas,Estatal,8,2.67,0.5,1.0,0.375,0.625,0.375,0,0.0,0.4287,Medio
+BUV5021_KM030_040,BU-V-5021,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",12,4.0,0.417,1.0,0.75,0.25,0.417,0,0.0,0.4285,Medio
+BU601_KM030_040,BU-601,Resto vías interurbanas,Autonómica,12,4.0,0.417,1.0,0.75,0.25,0.5,0,0.0,0.4285,Medio
+BU550_KM020_030,BU-550,Resto vías interurbanas,Autonómica,13,4.33,0.385,1.0,0.538,0.385,0.308,0,0.0,0.4262,Medio
+BU910_KM030_040,BU-910,Resto vías interurbanas,Autonómica,13,4.33,0.385,1.0,0.923,0.0,0.462,0,0.0,0.4262,Medio
+N623_KM080_090,N-623,Resto vías interurbanas,Estatal,14,4.67,0.357,1.0,0.5,0.429,0.214,1,0.071,0.4247,Medio
+BU552_KM030_040,BU-552,Resto vías interurbanas,Autonómica,11,3.67,0.545,0.909,0.727,0.182,0.364,0,0.0,0.4227,Medio
+N622_KM040_050,N-622,Resto vías interurbanas,Estatal,9,3.0,0.444,1.0,0.889,0.111,0.222,0,0.0,0.4216,Medio
+BU910_KM050_060,BU-910,Resto vías interurbanas,Autonómica,9,3.0,0.444,1.0,0.889,0.111,0.444,0,0.0,0.4216,Medio
+BUV9204_KM000_010,BU-V-9204,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",9,3.0,0.444,1.0,0.778,0.222,0.556,0,0.0,0.4216,Medio
+BUV1013_KM000_010,BU-V-1013,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",9,3.0,0.444,1.0,1.0,0.0,0.556,0,0.0,0.4216,Medio
+CL603_KM020_030,CL-603,Resto vías interurbanas,Autonómica,6,2.0,0.5,1.0,1.0,0.0,0.833,0,0.0,0.4205,Medio
+BUV2031_KM000_010,BU-V-2031,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",6,2.0,0.5,1.0,1.0,0.0,0.333,0,0.0,0.4205,Medio
+BU627_KM030_040,BU-627,Resto vías interurbanas,Autonómica,12,4.0,0.5,0.917,0.75,0.083,0.333,0,0.0,0.4202,Medio
+BU400_KM000_010,BU-400,Resto vías interurbanas,Autonómica,13,4.33,0.462,0.923,0.769,0.154,0.385,0,0.0,0.4185,Medio
+N232_KM540_550,N-232,Resto vías interurbanas,Estatal,15,5.0,0.6,0.8,0.333,0.4,0.533,0,0.0,0.4174,Medio
+BUP1324_KM000_010,BU-P-1324,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",10,3.33,0.4,1.0,0.8,0.2,0.6,0,0.0,0.4169,Medio
+BU113_KM020_030,BU-113,Resto vías interurbanas,Autonómica,11,3.67,0.364,1.0,0.818,0.0,0.364,0,0.0,0.4138,Medio
+BU550_KM000_010,BU-550,Resto vías interurbanas,Autonómica,11,3.67,0.364,1.0,1.0,0.0,0.364,0,0.0,0.4138,Medio
+BUV9141_KM000_010,BU-V-9141,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",4,1.33,0.5,1.0,0.75,0.0,0.75,0,0.0,0.4123,Medio
+CAMINOVEC_KM000_010,CAMINO VEC,Resto vías interurbanas,Municipal,4,1.33,0.5,1.0,1.0,0.0,0.0,0,0.0,0.4123,Medio
+BU140_KM000_010,BU-140,Resto vías interurbanas,Autonómica,4,1.33,0.5,1.0,1.0,0.0,0.0,0,0.0,0.4123,Bajo
+BUV5103_KM000_010,BU-V-5103,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",4,1.33,0.5,1.0,1.0,0.0,0.75,0,0.0,0.4123,Bajo
+BUV5514_KM000_010,BU-V-5514,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",4,1.33,0.5,1.0,0.75,0.25,0.5,0,0.0,0.4123,Medio
+BU919_KM000_010,BU-919,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",4,1.33,0.5,1.0,1.0,0.0,0.5,0,0.0,0.4123,Bajo
+BU561_KM010_020,BU-561,Resto vías interurbanas,Autonómica,4,1.33,0.5,1.0,1.0,0.0,0.25,0,0.0,0.4123,Bajo
+BUV8229_KM010_020,BU-V-8229,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",4,1.33,0.5,1.0,1.0,0.0,0.25,0,0.0,0.4123,Medio
+BU601_KM040_050,BU-601,Resto vías interurbanas,Autonómica,4,1.33,0.5,1.0,0.75,0.25,0.5,0,0.0,0.4123,Bajo
+BUV6222_KM010_020,BU-V-6222,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",4,1.33,0.5,1.0,1.0,0.0,0.5,0,0.0,0.4123,Medio
+BUV6204_KM010_020,BU-V-6204,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",4,1.33,0.5,1.0,0.5,0.5,0.25,0,0.0,0.4123,Medio
+BU945_KM010_020,BU-945,Resto vías interurbanas,Autonómica,4,1.33,0.5,1.0,0.75,0.25,0.5,0,0.0,0.4123,Bajo
+BUV5108_KM000_010,BU-V-5108,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",4,1.33,0.5,1.0,1.0,0.0,0.0,0,0.0,0.4123,Medio
+BU121_KM000_010,BU-121,Resto vías interurbanas,Autonómica,12,4.0,0.333,1.0,1.0,0.0,0.25,0,0.0,0.4117,Bajo
+BU122_KM000_010,BU-122,Resto vías interurbanas,Autonómica,12,4.0,0.333,1.0,0.75,0.167,0.333,0,0.0,0.4117,Bajo
+BU113_KM000_010,BU-113,Resto vías interurbanas,Autonómica,14,4.67,0.286,1.0,1.0,0.0,0.5,0,0.0,0.4105,Bajo
+A1_KM150_160,A-1,Autopista y autovía,Estatal,21,7.0,0.714,0.619,0.429,0.19,0.238,0,0.0,0.4105,Bajo
+BU504_KM000_010,BU-504,Resto vías interurbanas,Autonómica,7,2.33,0.429,1.0,0.714,0.0,0.286,0,0.0,0.4104,Bajo
+BU905_KM000_010,BU-905,Resto vías interurbanas,Autonómica,7,2.33,0.429,1.0,1.0,0.0,0.429,0,0.0,0.4104,Bajo
+BU640_KM010_020,BU-640,Resto vías interurbanas,Autonómica,7,2.33,0.429,1.0,1.0,0.0,0.571,0,0.0,0.4104,Bajo
+CL633_KM010_020,CL-633,Resto vías interurbanas,Autonómica,7,2.33,0.429,1.0,0.857,0.143,0.286,0,0.0,0.4104,Bajo
+BU532_KM010_020,BU-532,Resto vías interurbanas,Autonómica,7,2.33,0.429,1.0,0.571,0.143,0.286,0,0.0,0.4104,Bajo
+CL117_KM030_040,CL-117,Resto vías interurbanas,Autonómica,3,1.0,1.0,0.667,0.667,0.0,0.333,0,0.0,0.4083,Bajo
+BUV5242_KM000_010,BU-V-5242,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",10,3.33,0.5,0.9,0.2,0.6,0.4,0,0.0,0.4069,Bajo
+BUP4041_KM010_020,BU-P-4041,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",11,3.67,0.455,0.909,0.818,0.091,0.636,0,0.0,0.4047,Bajo
+BUV8003_KM000_010,BU-V-8003,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",2,0.67,0.5,1.0,0.5,0.5,0.0,0,0.0,0.4041,Bajo
+BUV7207_KM000_010,BU-V-7207,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",2,0.67,0.5,1.0,1.0,0.0,0.0,0,0.0,0.4041,Bajo
+BUV8224_KM000_010,BU-V-8224,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",2,0.67,0.5,1.0,1.0,0.0,1.0,0,0.0,0.4041,Bajo
+BU921_KM010_020,BU-921,Resto vías interurbanas,Autonómica,2,0.67,0.5,1.0,1.0,0.0,0.5,0,0.0,0.4041,Bajo
+A73_KM010_020,A-73,Autopista y autovía,Estatal,2,0.67,0.5,1.0,0.0,0.5,1.0,0,0.0,0.4041,Bajo
+BU621_KM010_020,BU-621,Resto vías interurbanas,Autonómica,2,0.67,0.5,1.0,1.0,0.0,0.5,0,0.0,0.4041,Bajo
+BU104_KM000_010,BU-104,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",2,0.67,0.5,1.0,1.0,0.0,1.0,0,0.0,0.4041,Bajo
+BU813_KM010_020,BU-813,Resto vías interurbanas,Autonómica,2,0.67,0.5,1.0,0.0,1.0,0.5,0,0.0,0.4041,Bajo
+BUV52441_KM000_010,BU-V-5244-1,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",2,0.67,0.5,1.0,0.5,0.5,0.5,0,0.0,0.4041,Bajo
+BUV9216_KM010_020,BU-V-9216,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",2,0.67,0.5,1.0,1.0,0.0,0.0,0,0.0,0.4041,Bajo
+BUV6301_KM000_010,BU-V-6301,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",2,0.67,0.5,1.0,1.0,0.0,0.5,0,0.0,0.4041,Bajo
+N122A_KM250_260,N-122A,Resto vías interurbanas,Estatal,2,0.67,0.5,1.0,1.0,0.0,0.0,0,0.0,0.4041,Bajo
+BUV4101_KM010_020,BU-V-4101,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",2,0.67,0.5,1.0,1.0,0.0,0.5,0,0.0,0.4041,Bajo
+BU821_KM010_020,BU-821,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",2,0.67,0.5,1.0,0.0,0.0,0.0,0,0.0,0.4041,Bajo
+BU821_KM000_010,BU-821,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",2,0.67,0.5,1.0,0.0,0.0,1.0,0,0.0,0.4041,Bajo
+BUV5103_KM010_020,BU-V-5103,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",2,0.67,0.5,1.0,0.5,0.5,1.0,0,0.0,0.4041,Bajo
+N1_KM180_190,N-1,Resto vías interurbanas,Estatal,2,0.67,0.5,1.0,1.0,0.0,1.0,0,0.0,0.4041,Bajo
+N1_KM240_250,N-1,Resto vías interurbanas,Estatal,2,0.67,0.5,1.0,0.5,0.5,0.0,0,0.0,0.4041,Bajo
+BU132_KM010_020,BU-132,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",2,0.67,0.5,1.0,1.0,0.0,0.5,0,0.0,0.4041,Bajo
+BUV5314_KM010_020,BU-V-5314,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",2,0.67,0.5,1.0,0.5,0.5,0.5,0,0.0,0.4041,Bajo
+BUV8002_KM020_030,BU-V-8002,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",15,5.0,0.333,0.933,0.533,0.4,0.533,0,0.0,0.4039,Bajo
+BUP4041_KM000_010,BU-P-4041,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",6,2.0,0.667,0.833,0.5,0.333,0.5,0,0.0,0.4038,Bajo
+BUP1101_KM000_010,BU-P-1101,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",8,2.67,0.375,1.0,1.0,0.0,0.625,0,0.0,0.4037,Bajo
+N627_KM060_070,N-627,Resto vías interurbanas,Estatal,8,2.67,0.375,1.0,0.625,0.125,0.375,0,0.0,0.4037,Bajo
+BU550_KM030_040,BU-550,Resto vías interurbanas,Autonómica,8,2.67,0.375,1.0,0.25,0.625,0.125,0,0.0,0.4037,Bajo
+BUV1025_KM000_010,BU-V-1025,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",8,2.67,0.375,1.0,1.0,0.0,0.375,0,0.0,0.4037,Bajo
+N232_KM510_520,N-232,Resto vías interurbanas,Estatal,12,4.0,0.417,0.917,0.667,0.083,0.583,0,0.0,0.4036,Bajo
+N620A_KM030_040,N-620A,Resto vías interurbanas,Estatal,9,3.0,0.667,0.778,0.778,0.0,0.0,0,0.0,0.3996,Bajo
+BUV9013_KM000_010,BU-V-9013,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",9,3.0,0.333,1.0,0.889,0.111,0.111,0,0.0,0.3994,Bajo
+BU825_KM010_020,BU-825,Resto vías interurbanas,Autonómica,9,3.0,0.333,1.0,0.444,0.333,0.333,0,0.0,0.3994,Bajo
+CL629_KM050_060,CL-629,Resto vías interurbanas,Autonómica,9,3.0,0.333,1.0,0.778,0.222,0.333,0,0.0,0.3994,Bajo
+BUP1041_KM000_010,BU-P-1041,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",10,3.33,0.3,1.0,0.7,0.2,0.6,0,0.0,0.3969,Bajo
+BU520_KM000_010,BU-520,Resto vías interurbanas,Autonómica,5,1.67,0.4,1.0,0.8,0.2,0.6,0,0.0,0.3964,Bajo
+BU925_KM050_060,BU-925,Resto vías interurbanas,Autonómica,5,1.67,0.4,1.0,1.0,0.0,0.2,0,0.0,0.3964,Bajo
+BUV1014_KM000_010,BU-V-1014,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",5,1.67,0.4,1.0,1.0,0.0,0.2,0,0.0,0.3964,Bajo
+BUV1003_KM010_020,BU-V-1003,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",5,1.67,0.4,1.0,1.0,0.0,0.2,0,0.0,0.3964,Bajo
+BU811_KM010_020,BU-811,Resto vías interurbanas,Autonómica,7,2.33,0.571,0.857,0.286,0.143,0.571,0,0.0,0.3959,Bajo
+BUV1012_KM000_010,BU-V-1012,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",11,3.67,0.273,1.0,0.818,0.091,0.727,0,0.0,0.3956,Bajo
+BU622_KM010_020,BU-622,Resto vías interurbanas,Autonómica,8,2.67,0.5,0.875,0.625,0.25,0.5,0,0.0,0.3912,Bajo
+BUV8004_KM000_010,BU-V-8004,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",8,2.67,0.5,0.875,0.0,0.75,0.5,0,0.0,0.3912,Bajo
+AP1_KM050_060,AP-1,Autopista y autovía,Estatal,9,3.0,0.444,0.889,0.333,0.222,0.333,0,0.0,0.3883,Bajo
+BU720_KM010_020,BU-720,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",6,2.0,0.333,1.0,0.833,0.167,0.5,0,0.0,0.3871,Bajo
+BUV9311_KM000_010,BU-V-9311,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",6,2.0,0.333,1.0,0.833,0.167,0.5,0,0.0,0.3871,Bajo
+BU621_KM000_010,BU-621,Resto vías interurbanas,Autonómica,6,2.0,0.333,1.0,1.0,0.0,0.167,0,0.0,0.3871,Bajo
+BU720_KM000_010,BU-720,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",6,2.0,0.333,1.0,0.833,0.167,0.833,0,0.0,0.3871,Bajo
+BU532_KM000_010,BU-532,Resto vías interurbanas,Autonómica,10,3.33,0.4,0.9,0.7,0.2,0.3,0,0.0,0.3869,Bajo
+BU525_KM000_010,BU-525,Resto vías interurbanas,Autonómica,11,3.67,0.364,0.909,0.818,0.091,0.364,1,0.091,0.3865,Bajo
+BU601_KM000_010,BU-601,Resto vías interurbanas,Autonómica,7,2.33,0.286,1.0,0.857,0.143,0.286,0,0.0,0.3818,Bajo
+BUV9012_KM000_010,BU-V-9012,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",7,2.33,0.286,1.0,0.714,0.286,0.429,0,0.0,0.3818,Bajo
+BU123_KM000_010,BU-123,Resto vías interurbanas,Autonómica,7,2.33,0.286,1.0,1.0,0.0,0.286,1,0.143,0.3818,Bajo
+A1_KM330_340,A-1,Autopista y autovía,Estatal,7,2.33,0.714,0.714,0.571,0.143,0.429,0,0.0,0.3816,Bajo
+BU526_KM010_020,BU-526,Resto vías interurbanas,Autonómica,13,4.33,0.385,0.846,0.538,0.308,0.308,0,0.0,0.38,Bajo
+A231_KM120_130,A-231,Autopista y autovía,Autonómica,11,3.67,0.455,0.818,0.091,0.727,0.545,0,0.0,0.3774,Bajo
+N232_KM490_500,N-232,Resto vías interurbanas,Estatal,9,3.0,0.222,1.0,0.889,0.111,0.333,0,0.0,0.3772,Bajo
+BUP1104_KM000_010,BU-P-1104,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",10,3.33,0.2,1.0,0.9,0.1,0.5,0,0.0,0.3769,Bajo
+N627_KM010_020,N-627,Resto vías interurbanas,Estatal,5,1.67,0.6,0.8,0.2,0.2,0.6,0,0.0,0.3764,Bajo
+BU610_KM020_030,BU-610,Resto vías interurbanas,Autonómica,3,1.0,0.333,1.0,0.667,0.333,0.667,0,0.0,0.3748,Bajo
+BUV82051_KM000_010,BU-V-8205-1,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",3,1.0,0.333,1.0,0.333,0.333,0.333,0,0.0,0.3748,Bajo
+BUV6432_KM000_010,BU-V-6432,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",3,1.0,0.333,1.0,0.667,0.333,0.333,0,0.0,0.3748,Bajo
+BUP1041_KM010_020,BU-P-1041,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",3,1.0,0.333,1.0,1.0,0.0,0.333,0,0.0,0.3748,Bajo
+BUP6201_KM000_010,BU-P-6201,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",3,1.0,0.333,1.0,1.0,0.0,0.333,0,0.0,0.3748,Bajo
+BUV2032_KM000_010,BU-V-2032,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",3,1.0,0.333,1.0,1.0,0.0,0.333,0,0.0,0.3748,Bajo
+BU564_KM000_010,BU-564,Resto vías interurbanas,Autonómica,3,1.0,0.333,1.0,0.333,0.333,0.333,0,0.0,0.3748,Bajo
+BU920_KM000_010,BU-920,Resto vías interurbanas,Autonómica,14,4.67,0.214,0.929,0.857,0.071,0.143,0,0.0,0.3748,Bajo
+BUP1041_KM020_030,BU-P-1041,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",3,1.0,0.333,1.0,1.0,0.0,0.667,0,0.0,0.3748,Bajo
+BUV7200_KM010_020,BU-V-7200,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",6,2.0,0.5,0.833,0.833,0.0,0.5,0,0.0,0.3704,Bajo
+BU552_KM000_010,BU-552,Resto vías interurbanas,Autonómica,12,4.0,0.5,0.75,0.083,0.5,0.417,0,0.0,0.3701,Bajo
+BUV8227_KM000_010,BU-V-8227,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",10,3.33,0.6,0.7,0.1,0.4,0.3,0,0.0,0.3669,Bajo
+BUV5244_KM000_010,BU-V-5244,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",4,1.33,0.25,1.0,0.5,0.5,0.5,0,0.0,0.3623,Bajo
+BUP8012_KM020_030,BU-P-8012,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",4,1.33,0.25,1.0,0.75,0.0,0.25,0,0.0,0.3623,Bajo
+N1_KM190_200,N-1,Resto vías interurbanas,Estatal,4,1.33,0.25,1.0,1.0,0.0,0.5,0,0.0,0.3623,Bajo
+BU552_KM040_050,BU-552,Resto vías interurbanas,Autonómica,4,1.33,0.25,1.0,0.75,0.25,0.5,0,0.0,0.3623,Bajo
+BUV1134_KM000_010,BU-V-1134,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",4,1.33,0.25,1.0,0.75,0.0,0.75,0,0.0,0.3623,Bajo
+BU932_KM000_010,BU-932,Resto vías interurbanas,Autonómica,10,3.33,0.1,1.0,1.0,0.0,0.3,0,0.0,0.3569,Bajo
+BU526_KM020_030,BU-526,Resto vías interurbanas,Autonómica,10,3.33,0.4,0.8,0.4,0.4,0.7,1,0.1,0.3569,Bajo
+BU554_KM000_010,BU-554,Resto vías interurbanas,Autonómica,5,1.67,0.2,1.0,0.0,1.0,0.2,0,0.0,0.3564,Bajo
+BUV5112_KM000_010,BU-V-5112,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",5,1.67,0.2,1.0,1.0,0.0,0.4,0,0.0,0.3564,Bajo
+BUV1144_KM000_010,BU-V-1144,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",5,1.67,0.2,1.0,1.0,0.0,0.4,0,0.0,0.3564,Bajo
+CL630_KM000_010,CL-630,Resto vías interurbanas,Autonómica,5,1.67,0.8,0.6,0.0,0.4,0.4,1,0.2,0.3564,Bajo
+A73_KM060_070,A-73,Autopista y autovía,Estatal,2,0.67,1.0,0.5,0.5,0.0,0.5,0,0.0,0.3541,Bajo
+N122_KM240_250,N-122,Resto vías interurbanas,Estatal,6,2.0,0.167,1.0,1.0,0.0,0.5,0,0.0,0.3539,Bajo
+BUV9203_KM000_010,BU-V-9203,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",8,2.67,0.125,1.0,0.875,0.0,0.5,0,0.0,0.3537,Bajo
+BU601_KM020_030,BU-601,Resto vías interurbanas,Autonómica,7,2.33,0.143,1.0,1.0,0.0,0.714,0,0.0,0.3532,Bajo
+BU134_KM000_010,BU-134,Resto vías interurbanas,Autonómica,7,2.33,0.143,1.0,1.0,0.0,0.0,0,0.0,0.3532,Bajo
+BU910_KM040_050,BU-910,Resto vías interurbanas,Autonómica,7,2.33,0.143,1.0,0.714,0.286,0.286,0,0.0,0.3532,Bajo
+BUV5104_KM000_010,BU-V-5104,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",3,1.0,0.667,0.667,0.333,0.0,0.667,0,0.0,0.3417,Bajo
+BU900_KM020_030,BU-900,Resto vías interurbanas,Autonómica,7,2.33,0.286,0.857,0.714,0.143,0.286,0,0.0,0.3389,Bajo
+A73_KM050_060,A-73,Autopista y autovía,Estatal,4,1.33,0.5,0.75,0.0,0.25,0.5,0,0.0,0.3373,Bajo
+BUV8202_KM010_020,BU-V-8202,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",6,2.0,0.5,0.667,0.5,0.167,0.333,0,0.0,0.3206,Bajo
+CL633_KM020_030,CL-633,Resto vías interurbanas,Autonómica,4,1.33,0.0,1.0,1.0,0.0,0.5,0,0.0,0.3123,Bajo
+BUV5022_KM000_010,BU-V-5022,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",3,1.0,0.0,1.0,1.0,0.0,1.0,1,0.333,0.3082,Bajo
+BUV6018_KM000_010,BU-V-6018,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",3,1.0,0.0,1.0,0.667,0.333,0.667,0,0.0,0.3082,Bajo
+BU555_KM000_010,BU-555,Resto vías interurbanas,Autonómica,3,1.0,0.0,1.0,0.667,0.333,0.333,0,0.0,0.3082,Bajo
+BUV7011_KM000_010,BU-V-7011,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",3,1.0,0.0,1.0,0.333,0.667,1.0,0,0.0,0.3082,Bajo
+BUV5601_KM000_010,BU-V-5601,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",3,1.0,0.0,1.0,1.0,0.0,0.333,0,0.0,0.3082,Bajo
+BU822_KM010_020,BU-822,Resto vías interurbanas,Autonómica,3,1.0,0.0,1.0,0.0,0.333,0.333,0,0.0,0.3082,Bajo
+BU820_KM020_030,BU-820,Resto vías interurbanas,Autonómica,3,1.0,0.0,1.0,0.667,0.0,0.333,0,0.0,0.3082,Bajo
+BUV5107_KM000_010,BU-V-5107,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",3,1.0,0.0,1.0,1.0,0.0,0.667,0,0.0,0.3082,Bajo
+BUV5005_KM000_010,BU-V-5005,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",3,1.0,0.0,1.0,1.0,0.0,0.0,0,0.0,0.3082,Bajo
+BUP4011_KM000_010,BU-P-4011,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",3,1.0,0.0,1.0,0.333,0.0,0.333,0,0.0,0.3082,Bajo
+PP6112_KM010_020,PP-6112,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",2,0.67,0.0,1.0,0.5,0.5,0.5,0,0.0,0.3041,Bajo
+BUV4042_KM000_010,BU-V-4042,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",2,0.67,0.0,1.0,1.0,0.0,0.5,0,0.0,0.3041,Bajo
+BUV6203_KM000_010,BU-V-6203,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",2,0.67,0.0,1.0,1.0,0.0,0.5,0,0.0,0.3041,Bajo
+BUV1103_KM000_010,BU-V-1103,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",2,0.67,0.0,1.0,1.0,0.0,0.0,0,0.0,0.3041,Bajo
+BUV6013_KM000_010,BU-V-6013,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",2,0.67,0.0,1.0,1.0,0.0,0.0,0,0.0,0.3041,Bajo
+N234A_KM430_440,N-234A,Resto vías interurbanas,Estatal,2,0.67,0.0,1.0,1.0,0.0,0.5,0,0.0,0.3041,Bajo
+BUV8222_KM000_010,BU-V-8222,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",2,0.67,0.0,1.0,0.5,0.0,1.0,0,0.0,0.3041,Bajo
+A11_KM110_120,A-11,Autopista y autovía,Estatal,2,0.67,0.0,1.0,0.0,0.0,0.0,0,0.0,0.3041,Bajo
+SCBU13_KM000_010,SC-BU-13,Resto vías interurbanas,Autonómica,2,0.67,0.0,1.0,1.0,0.0,0.5,0,0.0,0.3041,Bajo
+BU210_KM000_010,BU-210,Resto vías interurbanas,Autonómica,2,0.67,0.0,1.0,1.0,0.0,0.5,0,0.0,0.3041,Bajo
+SCBU18_KM000_010,SC-BU-18,Resto vías interurbanas,Autonómica,2,0.67,0.0,1.0,1.0,0.0,0.0,0,0.0,0.3041,Bajo
+BUV6066_KM000_010,BU-V-6066,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",1,0.33,0.0,1.0,0.0,1.0,0.0,0,0.0,0.3,Bajo
+BU704_KM000_010,BU-704,Resto vías interurbanas,Autonómica,1,0.33,0.0,1.0,1.0,0.0,0.0,0,0.0,0.3,Bajo
+BUV6015_KM000_010,BU-V-6015,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",1,0.33,0.0,1.0,1.0,0.0,0.0,0,0.0,0.3,Bajo
+BUV6012_KM000_010,BU-V-6012,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",1,0.33,0.0,1.0,1.0,0.0,0.0,0,0.0,0.3,Bajo
+BUV6116_KM000_010,BU-V-6116,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",1,0.33,0.0,1.0,1.0,0.0,1.0,0,0.0,0.3,Bajo
+BUV6204_KM000_010,BU-V-6204,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",1,0.33,0.0,1.0,0.0,1.0,1.0,0,0.0,0.3,Bajo
+BUV5501_KM000_010,BU-V-5501,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",1,0.33,0.0,1.0,1.0,0.0,1.0,0,0.0,0.3,Bajo
+BUV6016_KM000_010,BU-V-6016,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",1,0.33,0.0,1.0,1.0,0.0,0.0,0,0.0,0.3,Bajo
+BUV6214_KM010_020,BU-V-6214,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",1,0.33,0.0,1.0,1.0,0.0,1.0,0,0.0,0.3,Bajo
+BUP1007R_KM000_010,BU-P-1007R,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",1,0.33,0.0,1.0,1.0,0.0,1.0,0,0.0,0.3,Bajo
+BUV6013_KM010_020,BU-V-6013,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",1,0.33,0.0,1.0,1.0,0.0,1.0,0,0.0,0.3,Bajo
+BU574_KM000_010,BU-574,Resto vías interurbanas,Autonómica,1,0.33,0.0,1.0,1.0,0.0,1.0,0,0.0,0.3,Bajo
+BUV9334_KM000_010,BU-V-9334,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",1,0.33,0.0,1.0,1.0,0.0,1.0,0,0.0,0.3,Bajo
+N120_KM110_120,N-120,Resto vías interurbanas,Estatal,1,0.33,0.0,1.0,1.0,0.0,1.0,0,0.0,0.3,Bajo
+CRTAASAN_KM000_010,CRTA A SAN,Resto vías interurbanas,Otra,1,0.33,0.0,1.0,1.0,0.0,0.0,0,0.0,0.3,Bajo
+N1A_KM160_170,N-1A,Resto vías interurbanas,Estatal,1,0.33,0.0,1.0,1.0,0.0,0.0,0,0.0,0.3,Bajo
+CL632_KM020_030,CL-632,Resto vías interurbanas,Autonómica,1,0.33,0.0,1.0,1.0,0.0,1.0,0,0.0,0.3,Bajo
+BU820_KM050_060,BU-820,Resto vías interurbanas,Autonómica,1,0.33,0.0,1.0,1.0,0.0,1.0,0,0.0,0.3,Bajo
+BUV5008_KM010_020,BU-V-5008,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",1,0.33,0.0,1.0,1.0,0.0,0.0,0,0.0,0.3,Bajo
+BUV4012_KM000_010,BU-V-4012,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",1,0.33,0.0,1.0,1.0,0.0,1.0,0,0.0,0.3,Bajo
+CAMINOVIL_KM000_010,CAMINO VIL,Resto vías interurbanas,Municipal,1,0.33,0.0,1.0,0.0,1.0,0.0,0,0.0,0.3,Bajo
+CAVECINAL_KM000_010,CA VECINAL,Resto vías interurbanas,Municipal,1,0.33,0.0,1.0,0.0,1.0,1.0,0,0.0,0.3,Bajo
+BUV5201_KM000_010,BU-V-5201,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",1,0.33,0.0,1.0,0.0,1.0,0.0,0,0.0,0.3,Bajo
+CAMINOLAS_KM000_010,CAMINO LAS,Resto vías interurbanas,Municipal,1,0.33,0.0,1.0,1.0,0.0,0.0,0,0.0,0.3,Bajo
+BUV9004_KM000_010,BU-V-9004,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",1,0.33,0.0,1.0,1.0,0.0,0.0,0,0.0,0.3,Bajo
+BU600_KM000_010,BU-600,Resto vías interurbanas,Autonómica,1,0.33,0.0,1.0,0.0,0.0,1.0,0,0.0,0.3,Bajo
+BUV8211_KM000_010,BU-V-8211,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",1,0.33,0.0,1.0,0.0,1.0,0.0,0,0.0,0.3,Bajo
+BUV8202_KM020_030,BU-V-8202,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",1,0.33,0.0,1.0,1.0,0.0,1.0,0,0.0,0.3,Bajo
+BUV8015_KM000_010,BU-V-8015,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",1,0.33,0.0,1.0,1.0,0.0,0.0,0,0.0,0.3,Bajo
+BUV7449_KM000_010,BU-V-7449,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",1,0.33,0.0,1.0,1.0,0.0,0.0,0,0.0,0.3,Bajo
+BUV5631_KM000_010,BU-V-5631,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",1,0.33,0.0,1.0,1.0,0.0,0.0,0,0.0,0.3,Bajo
+BUV6421_KM000_010,BU-V-6421,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",1,0.33,0.0,1.0,0.0,1.0,1.0,0,0.0,0.3,Bajo
+BUV5545_KM000_010,BU-V-5545,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",1,0.33,0.0,1.0,0.0,1.0,0.0,0,0.0,0.3,Bajo
+BUV5575_KM000_010,BU-V-5575,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",1,0.33,0.0,1.0,1.0,0.0,0.0,0,0.0,0.3,Bajo
+BUV5582_KM000_010,BU-V-5582,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",1,0.33,0.0,1.0,0.0,1.0,1.0,0,0.0,0.3,Bajo
+BUV7201_KM000_010,BU-V-7201,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",1,0.33,0.0,1.0,1.0,0.0,1.0,0,0.0,0.3,Bajo
+BUV8135_KM000_010,BU-V-8135,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",1,0.33,0.0,1.0,1.0,0.0,0.0,0,0.0,0.3,Bajo
+BUV7206_KM000_010,BU-V-7206,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",1,0.33,0.0,1.0,1.0,0.0,1.0,0,0.0,0.3,Bajo
+BUV7416_KM000_010,BU-V-7416,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",1,0.33,0.0,1.0,0.0,1.0,1.0,0,0.0,0.3,Bajo
+BUV8211_KM010_020,BU-V-8211,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",1,0.33,0.0,1.0,1.0,0.0,0.0,0,0.0,0.3,Bajo
+BUV5515_KM000_010,BU-V-5515,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",1,0.33,0.0,1.0,1.0,0.0,0.0,0,0.0,0.3,Bajo
+BUV5615_KM000_010,BU-V-5615,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",1,0.33,0.0,1.0,1.0,0.0,0.0,0,0.0,0.3,Bajo
+BUV1042_KM000_010,BU-V-1042,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",1,0.33,0.0,1.0,1.0,0.0,1.0,0,0.0,0.3,Bajo
+BUV9201_KM000_010,BU-V-9201,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",1,0.33,0.0,1.0,1.0,0.0,0.0,0,0.0,0.3,Bajo
+BU134_KM010_020,BU-134,Resto vías interurbanas,Autonómica,1,0.33,0.0,1.0,1.0,0.0,0.0,0,0.0,0.3,Bajo
+BUV5025_KM000_010,BU-V-5025,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",1,0.33,0.0,1.0,1.0,0.0,1.0,0,0.0,0.3,Bajo
+BUP4041_KM020_030,BU-P-4041,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",1,0.33,0.0,1.0,1.0,0.0,1.0,0,0.0,0.3,Bajo
+P.141_KM010_020,P.141,Resto vías interurbanas,Autonómica,1,0.33,0.0,1.0,1.0,0.0,0.0,0,0.0,0.3,Bajo
+BUP4013_KM010_020,BU-P-4013,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",1,0.33,0.0,1.0,1.0,0.0,1.0,0,0.0,0.3,Bajo
+ITCPRP_KM000_010,ITC-PRP,Resto vías interurbanas,Municipal,1,0.33,0.0,1.0,1.0,0.0,0.0,0,0.0,0.3,Bajo
+BUP1104_KM010_020,BU-P-1104,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",1,0.33,0.0,1.0,1.0,0.0,0.0,0,0.0,0.3,Bajo
+BUP7101_KM010_020,BU-P-7101,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",1,0.33,0.0,1.0,1.0,0.0,1.0,0,0.0,0.3,Bajo
+S3P_KM000_010,S3P,Resto vías interurbanas,Municipal,1,0.33,0.0,1.0,1.0,0.0,0.0,0,0.0,0.3,Bajo
+BUV5143_KM010_020,BU-V-5143,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",1,0.33,0.0,1.0,0.0,1.0,0.0,0,0.0,0.3,Bajo
+BU526_KM030_040,BU-526,Resto vías interurbanas,Autonómica,1,0.33,0.0,1.0,1.0,0.0,1.0,0,0.0,0.3,Bajo
+BUV5147_KM000_010,BU-V-5147,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",1,0.33,0.0,1.0,1.0,0.0,0.0,0,0.0,0.3,Bajo
+BUV51451_KM000_010,BU-V-5145-1,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",1,0.33,0.0,1.0,1.0,0.0,0.0,0,0.0,0.3,Bajo
+A62_KM040_050,A-62,Autopista y autovía,Estatal,5,1.67,0.2,0.8,0.4,0.0,0.2,0,0.0,0.2964,Bajo
+BU904_KM020_030,BU-904,Resto vías interurbanas,Autonómica,7,2.33,0.0,0.857,0.857,0.0,0.429,0,0.0,0.2817,Bajo
+BUV8207_KM000_010,BU-V-8207,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",3,1.0,0.333,0.667,0.667,0.0,0.0,0,0.0,0.2749,Bajo
+BUV5422_KM000_010,BU-V-5422,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",3,1.0,0.333,0.667,0.333,0.333,0.667,0,0.0,0.2749,Bajo
+BU570_KM010_020,BU-570,Resto vías interurbanas,Autonómica,2,0.67,0.5,0.5,0.5,0.0,0.5,1,0.5,0.2541,Bajo
+BUV6423_KM000_010,BU-V-6423,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",2,0.67,0.5,0.5,0.5,0.0,0.5,0,0.0,0.2541,Bajo
+BU720_KM020_030,BU-720,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",2,0.67,0.5,0.5,0.5,0.0,0.0,0,0.0,0.2541,Bajo
+BU642_KM000_010,BU-642,Resto vías interurbanas,Autonómica,6,2.0,0.0,0.667,0.667,0.0,0.333,0,0.0,0.2206,Bajo
+BUV5609_KM000_010,BU-V-5609,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",1,0.33,1.0,0.0,0.0,0.0,0.0,0,0.0,0.2,Bajo
+BUV8206_KM000_010,BU-V-8206,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",1,0.33,1.0,0.0,0.0,0.0,0.0,0,0.0,0.2,Bajo
+BUV8231_KM000_010,BU-V-8231,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",1,0.33,1.0,0.0,0.0,0.0,1.0,0,0.0,0.2,Bajo
+N620A_KM020_030,N-620A,Resto vías interurbanas,Estatal,1,0.33,1.0,0.0,0.0,0.0,0.0,0,0.0,0.2,Bajo
+BU735_KM000_010,BU-735,Resto vías interurbanas,Autonómica,2,0.67,0.0,0.5,0.5,0.0,1.0,0,0.0,0.1541,Bajo
+N232_KM460_470,N-232,Resto vías interurbanas,Estatal,2,0.67,0.0,0.5,0.0,0.0,0.5,0,0.0,0.1541,Bajo
+BUV8201_KM000_010,BU-V-8201,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",2,0.67,0.0,0.5,0.0,0.5,0.5,1,0.5,0.1541,Bajo
+BU554_KM010_020,BU-554,Resto vías interurbanas,Autonómica,1,0.33,0.0,0.0,0.0,0.0,1.0,1,1.0,0.0,Bajo
+BUV8106_KM000_010,BU-V-8106,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",1,0.33,0.0,0.0,0.0,0.0,1.0,0,0.0,0.0,Bajo
+BUV7447_KM000_010,BU-V-7447,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",1,0.33,0.0,0.0,0.0,0.0,0.0,0,0.0,0.0,Bajo
+BUV5203_KM000_010,BU-V-5203,Resto vías interurbanas,"Diputación Provincial, Cabildo/Consell",1,0.33,0.0,0.0,0.0,0.0,0.0,0,0.0,0.0,Bajo

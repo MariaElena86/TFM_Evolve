@@ -4,9 +4,9 @@ experiment:
   random_seed: 42
 
 model:
-  target: vulnerability_class
+  target: vulnerabilidad
   task: multiclass_classification
-  split_strategy: chronological_holdout
+  split_strategy: stratified_holdout
   test_fraction: 0.2
   selection_metric: macro_f1
   minimum_classes: 3

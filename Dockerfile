@@ -5,7 +5,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PIP_NO_CACHE_DIR=1
 
 WORKDIR /build
-COPY pyproject.toml README.md requirements.txt ./
+COPY pyproject.toml README.md LICENSE requirements.txt ./
 COPY src/ src/
 COPY app/ app/
 

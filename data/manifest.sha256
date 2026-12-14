@@ -1,0 +1,16 @@
+# SHA-256 de las capas de datos del proyecto.
+# Solo data/gold está versionado en Git; el resto se recupera de la fuente
+# (DGT) y su hash permite comprobar que la copia local no se ha alterado.
+# Regenerar con: python scripts/build_data_manifest.py
+
+dcaf36b2791aaac9a52ebe455c5ce52b9da4f8c978e89581b5267dfa7ae71b76  data/bronze/ACC_ANIMALES_burgos_2023_raw.csv
+0b990c9a8a000aaf134a80b88abaa3aa6f13f8ec75842e44d186038620b2001a  data/bronze/ACC_ANIMALES_burgos_2024_raw.csv
+fa7c03b11becfc73bfe51c4557c740d5695cd410a46b379e0a36823ef4a766dd  data/bronze/ACC_ANIMALES_burgos_2025_raw.csv
+a45139a886104a34345390becd98e49fc6352095d797e284d52778bb33101921  data/bronze/diccionario_datos_acc_animales.csv
+f3eeac1b5c1e88e096d917447b91502259f511e8b4c0e467c96b1db365b9804f  data/gold/accidentalidad_burgos_gold.csv
+6842528926c4c540d7fe42a765840380e7afaa664b7f2cab60e26edda69343a4  data/raw/ACC_ANIMALES_2023.xlsx
+d50e3d2dc25f6bce861ee09bfe585205d1734261d3b4086a5c9cc2e66cddd1df  data/raw/ACC_ANIMALES_2024.xlsx
+cf08da408491b169a7902f809927bb4bd79649cfff460fa455f15603f0c3215a  data/raw/ACC_ANIMALES_2025.xlsx
+1301c3d93b6e9634aeb13ac4e6ba1cc24a805017c537b5b51b0f439f3f1a455b  data/raw/Diccionario_Tabla_Acc_Animales-2025.xlsx
+c2f4d812f22ab5ad19b8046e070b98a9870e93cd485c3ca7821b588cbe43876e  data/silver/ACC_ANIMALES_burgos_silver.csv
+661459fa9bcc830420d31d38bc487030ff5138e2789170385c15f7c6a1fa3561  data/silver/accidentalidad_burgos_silver.csv

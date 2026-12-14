@@ -7,6 +7,12 @@ services:
       - "127.0.0.1:8501:8501"
     environment:
       API_URL: http://api:8000
+    # El HEALTHCHECK del Dockerfile apunta a :8000 (FastAPI); Streamlit corre en :8501.
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8501/_stcore/health', timeout=3)"]
+      interval: 30s
+      timeout: 3s
+      retries: 5
     depends_on:
       api:
         condition: service_healthy
@@ -34,7 +40,7 @@ services:
   train:
     build: .
     image: acciguard:local
-    command: ["python", "scripts/train.py", "--data-path", "/app/data/gold/acciguard_training.csv"]
+    command: ["python", "scripts/train.py", "--data-path", "/app/data/gold/accidentalidad_burgos_gold.csv"]
     profiles: ["training"]
     environment:
       MLFLOW_TRACKING_URI: http://mlflow:5000
@@ -45,8 +51,13 @@ services:
         condition: service_healthy
 
   mlflow:
-    image: ghcr.io/mlflow/mlflow:v2.16.2
+    image: ghcr.io/mlflow/mlflow:v3.18.1
     command: mlflow server --host 0.0.0.0 --port 5000 --backend-store-uri sqlite:////mlflow/mlflow.db --serve-artifacts --artifacts-destination /mlflow/artifacts
+    environment:
+      # MLflow 3.x valida el Host header (protección anti DNS-rebinding) y por
+      # defecto solo admite localhost/IPs privados. Hay que añadir el nombre del
+      # servicio en la red de compose y el acceso desde el navegador del host.
+      MLFLOW_SERVER_ALLOWED_HOSTS: "mlflow:5000,localhost,localhost:*,127.0.0.1,127.0.0.1:*"
     ports:
       - "127.0.0.1:5000:5000"
     volumes:

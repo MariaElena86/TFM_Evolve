@@ -1,0 +1,31 @@
+name: Monitoring (drift semanal)
+
+# Tarea programada: cada lunes comprueba el drift de las 9 features del Gold
+# versionado frente al baseline de config/drift_baseline.json (PSI >= 0.2 →
+# alerta `drift_alert` y job en rojo). Equivalente al CronJob del despliegue.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "30 5 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  drift-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: python -m pip install --upgrade pip
+      - run: pip install -e ".[test]"
+      - name: Comprobación de drift (PSI vs baseline)
+        run: python scripts/check_drift.py --data data/gold/accidentalidad_burgos_gold.csv
+      - name: Integridad del manifiesto de datos
+        run: |
+          python scripts/build_data_manifest.py --output /tmp/manifest.sha256
+          diff data/manifest.sha256 /tmp/manifest.sha256

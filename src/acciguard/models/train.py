@@ -5,16 +5,22 @@ import os
 import tempfile
 from pathlib import Path
 
+import matplotlib
+
+matplotlib.use("Agg")
+
+import matplotlib.pyplot as plt  # noqa: E402
 import mlflow
 import mlflow.sklearn
 import pandas as pd
 import yaml
+from mlflow.models import infer_signature
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import Pipeline
 from sklearn.tree import DecisionTreeClassifier
 
-from acciguard.data.pipeline import validate_gold
+from acciguard.data.pipeline import CLASSES, TARGET_COLUMN, validate_gold
 from acciguard.features.build_features import build_features
 from acciguard.models.baseline import make_baseline
 from acciguard.models.evaluate import evaluate_multiclass
@@ -56,7 +62,14 @@ def train(
     data_file = Path(data_path)
     frame = pd.read_csv(data_file)
     validate_gold(frame)
-    bundle = build_features(frame, test_fraction=model_config["test_fraction"])
+    target = model_config["target"]
+    if target != TARGET_COLUMN:
+        raise ValueError(f"El modelo debe entrenar sobre {TARGET_COLUMN}, no {target}")
+    bundle = build_features(
+        frame,
+        test_fraction=model_config["test_fraction"],
+        random_state=random_state,
+    )
 
     mlflow.set_tracking_uri(
         tracking_uri
@@ -66,14 +79,17 @@ def train(
 
     best_run_id = ""
     best_score = float("-inf")
+    candidate_rows: list[dict] = []
     with mlflow.start_run(run_name="acciguard-model-comparison"):
         mlflow.log_param("dataset_sha256", _sha256(data_file))
-        mlflow.log_param("split_strategy", "chronological_holdout")
-        mlflow.log_param("test_start", bundle.test_start)
+        mlflow.log_param("dataset_rows", len(frame))
+        mlflow.log_param("split_strategy", model_config["split_strategy"])
+        mlflow.log_param("split_detail", bundle.split_description)
+        mlflow.log_param("test_fraction", model_config["test_fraction"])
         mlflow.log_param("feature_columns", ",".join(bundle.X_train.columns))
-        mlflow.log_param("target", model_config["target"])
+        mlflow.log_param("target", target)
         mlflow.log_param("random_seed", random_state)
-        mlflow.log_param("label_classes", ",".join(sorted(frame["vulnerability_class"].unique())))
+        mlflow.log_param("label_classes", ",".join(sorted(frame[target].unique())))
 
         for name, estimator in candidate_estimators(model_config, random_state).items():
             pipeline = Pipeline(
@@ -96,19 +112,103 @@ def train(
                         report["classification_report"][label]["recall"],
                     )
 
+                signature = infer_signature(bundle.X_train, predictions)
                 with tempfile.TemporaryDirectory() as temp_dir:
-                    report_path = Path(temp_dir) / "evaluation.json"
-                    report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2))
+                    temp_path = Path(temp_dir)
+                    report_path = temp_path / "evaluation.json"
+                    report_path.write_text(
+                        json.dumps(report, ensure_ascii=False, indent=2)
+                    )
                     mlflow.log_artifact(str(report_path), artifact_path="evaluation")
-                mlflow.sklearn.log_model(pipeline, artifact_path="model")
 
+                    confusion_path = temp_path / "confusion_matrix.png"
+                    _write_confusion_plot(
+                        confusion_path,
+                        report["confusion_matrix"],
+                        tuple(config["metrics"]["labels"]),
+                    )
+                    mlflow.log_artifact(str(confusion_path), artifact_path="plots")
+
+                    summary_path = temp_path / "run_summary.md"
+                    summary_path.write_text(
+                        _run_summary(name, report, bundle.split_description),
+                        encoding="utf-8",
+                    )
+                    mlflow.log_artifact(str(summary_path), artifact_path="reports")
+
+                mlflow.sklearn.log_model(
+                    pipeline,
+                    artifact_path="model",
+                    signature=signature,
+                    input_example=bundle.X_train.head(5),
+                    # Pickle explícito: mismo formato en MLflow 2.x (CI) y 3.x.
+                    serialization_format="pickle",
+                )
+
+                candidate_rows.append(
+                    {
+                        "candidate": name,
+                        "macro_f1": report["macro_f1"],
+                        "balanced_accuracy": report["balanced_accuracy"],
+                        "run_id": child.info.run_id,
+                    }
+                )
                 if report["macro_f1"] > best_score:
                     best_score = report["macro_f1"]
                     best_run_id = child.info.run_id
 
         mlflow.log_metric("best_test_macro_f1", best_score)
         mlflow.set_tag("best_run_id", best_run_id)
+        mlflow.set_tag("baseline_candidate", "baseline_mayoritario")
+        comparison_path = Path(tempfile.mkdtemp()) / "model_comparison.csv"
+        pd.DataFrame(candidate_rows).to_csv(comparison_path, index=False)
+        mlflow.log_artifact(str(comparison_path), artifact_path="reports")
     return best_run_id
+
+
+def _write_confusion_plot(path: Path, matrix: list[list[int]], labels: tuple[str, ...]) -> None:
+    fig, axis = plt.subplots(figsize=(5, 4))
+    axis.imshow(matrix, cmap="Blues")
+    axis.set_xticks(range(len(labels)), labels)
+    axis.set_yticks(range(len(labels)), labels)
+    axis.set_xlabel("Predicho")
+    axis.set_ylabel("Real")
+    axis.set_title("Matriz de confusión")
+    for row in range(len(labels)):
+        for column in range(len(labels)):
+            axis.text(
+                column,
+                row,
+                str(matrix[row][column]),
+                ha="center",
+                va="center",
+                color="black",
+            )
+    fig.tight_layout()
+    fig.savefig(path, dpi=120)
+    plt.close(fig)
+
+
+def _run_summary(name: str, report: dict, split_description: str) -> str:
+    lines = [
+        f"# Run: {name}",
+        "",
+        f"- Split: `{split_description}`",
+        f"- Macro F1: {report['macro_f1']:.4f}",
+        f"- Balanced accuracy: {report['balanced_accuracy']:.4f}",
+        "",
+        "## Recall por clase",
+        "",
+        "| Clase | Recall | Precision | F1-score |",
+        "| --- | ---: | ---: | ---: |",
+    ]
+    for label in ("Alto", "Medio", "Bajo"):
+        row = report["classification_report"][label]
+        lines.append(
+            f"| {label} | {row['recall']:.4f} | {row['precision']:.4f} | {row['f1-score']:.4f} |"
+        )
+    lines.extend(["", f"Clases evaluadas: {', '.join(CLASSES)}", ""])
+    return "\n".join(lines)
 
 
 def _sha256(path: Path) -> str:

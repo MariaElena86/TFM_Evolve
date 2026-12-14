@@ -18,6 +18,7 @@ data/silver/*
 data/gold/*
 !data/gold/.gitkeep
 !data/gold/README.md
+!data/gold/accidentalidad_burgos_gold.csv
 data/raw/*
 !data/raw/.gitkeep
 !data/raw/README.md
@@ -32,12 +33,12 @@ models/*
 !models/README.md
 .Trash-1000/
 **/.Trash-1000/
-__pycache__/
-.ipynb_checkpoints/
-.venv/
-venv/
-.env
-.env.example
+.coverage
+htmlcov/
+coverage.xml
+*.egg-info/
+dist/
+build/
 *.pdf
 *.vs
 mis ideas.txt

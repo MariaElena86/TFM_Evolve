@@ -1,6 +1,8 @@
 from pathlib import Path
+
 import pandas as pd
 import yaml
+
 
 def _find_root(start: Path) -> Path:
     for candidate in (start, *start.parents):
@@ -61,8 +63,9 @@ def load_files(year: int | str, config_path=DEFAULT_CONFIG) -> pd.DataFrame:
     except ValueError as e:
         if "could not read properties" in str(e):
             raise ValueError(
-                f"El fichero Excel '{fichero.name}' tiene un error en sus metadatos internos (XML corrupto). "
-                f"Prueba a abrirlo y guardarlo de nuevo en Excel para corregirlo."
+                f"El fichero Excel '{fichero.name}' tiene un error en sus metadatos "
+                "internos (XML corrupto). "
+                "Prueba a abrirlo y guardarlo de nuevo en Excel para corregirlo."
             ) from e
         raise
 
@@ -75,7 +78,8 @@ def load_files(year: int | str, config_path=DEFAULT_CONFIG) -> pd.DataFrame:
         col_prov = "PROVINCIA_1F"
     else:
         raise KeyError(
-            f"{fichero.name} no tiene ninguna columna de provincia reconocida ('COD_PROVINCIA' o 'PROVINCIA_1F'). "
+            f"{fichero.name} no tiene ninguna columna de provincia reconocida "
+            "('COD_PROVINCIA' o 'PROVINCIA_1F'). "
             f"Columnas disponibles: {list(df.columns)}"
         )
 
