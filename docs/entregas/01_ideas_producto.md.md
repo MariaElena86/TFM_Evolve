@@ -1,0 +1,126 @@
+# Idea 1 — StockWise AI: Predicción de demanda para pequeños comercios
+
+## Problema que resuelve
+
+Muchos pequeños comercios tienen dificultades para planificar sus compras, lo que puede provocar exceso de productos o falta de existencias. StockWise AI utilizará datos históricos de ventas para predecir la demanda futura y ayudar a los negocios a tomar mejores decisiones de compra.
+
+## Motivación para realizar el proyecto
+
+El proyecto busca aplicar los conocimientos del máster a un problema real del mercado. Permitirá utilizar Python, bases de datos, estadística, Machine Learning, Power BI e IA generativa para desarrollar una herramienta que mejore la planificación comercial.
+
+## ¿A quién impacta?
+
+- Pequeños comercios y tiendas especializadas.
+- Responsables de compras y aprovisionamiento.
+- Empresas de distribución.
+- Responsables de negocio que necesitan mejorar la planificación de ventas.
+
+## ¿Qué datos necesitaríamos?
+
+- Historial de ventas por producto y fecha.
+- Cantidades vendidas y precios.
+- Información sobre productos y categorías.
+- Datos de inventario disponible para analizar roturas de stock.
+- Plazos de entrega y costes de almacenamiento para optimizar las reposiciones.
+
+## ¿Existen estos datos? Aquí aparece el principal reto
+
+Sí, existen conjuntos de datos públicos y gratuitos, como **Online Retail II**, disponible en el repositorio UCI, que contiene más de un millón de registros de transacciones minoristas.
+
+Estos datos permiten analizar las ventas históricas, identificar tendencias y desarrollar modelos de predicción de demanda.
+
+Sin embargo, no incluyen información completa sobre inventario, plazos de entrega ni costes de almacenamiento. Por ello, estas funcionalidades adicionales requerirían datos complementarios o simulaciones.
+
+Fuente: https://archive.ics.uci.edu/dataset/502/online+retail+ii
+
+## ¿Qué tipo de solución se desarrollaría?
+
+Se desarrollaría una **aplicación de análisis y predicción de ventas**, acompañada de un cuadro de mando interactivo en Power BI.
+
+La herramienta permitiría al usuario consultar las ventas históricas, visualizar las previsiones de demanda por producto y detectar referencias cuyas ventas podrían aumentar o disminuir.
+
+Además, incorporaría un asistente de IA generativa capaz de explicar los resultados en lenguaje sencillo y elaborar informes con recomendaciones para planificar las compras.
+
+En una segunda fase, se podría añadir un módulo de simulación de inventario para comparar diferentes estrategias de reposición y estimar sus posibles costes y beneficios.
+
+## ¿Por qué tiene valor?
+
+- **Mejor toma de decisiones:** anticipar qué productos pueden tener mayor demanda.
+- **Ahorro de tiempo:** automatizar el análisis de ventas y la elaboración de informes.
+- **Reducción potencial de costes:** mejorar la planificación de compras y evitar excesos de productos.
+- **Mejor planificación:** anticipar cambios en las ventas.
+- **Automatización:** generar alertas e informes mediante IA generativa.
+
+El proyecto permitirá construir un prototipo basado en datos reales y evaluar su utilidad mediante métricas de predicción y simulaciones de distintas estrategias de compra.
+--------------------------------------------------------------------------------------------------------------------
+
+# Idea 2 — EnergyPilot AI: Predicción y optimización del consumo energético
+
+### Problema que resuelve
+Los hogares y las empresas consumen electricidad en diferentes horarios, pero no siempre conocen sus patrones de consumo ni cuándo se producen aumentos anómalos. Esto dificulta identificar oportunidades de ahorro y planificar el uso de la energía.
+
+### Motivación para realizar el proyecto
+Aplicar los conocimientos del máster para desarrollar una herramienta que ayude a comprender y mejorar el consumo energético, contribuyendo al ahorro económico y a la sostenibilidad.
+
+### ¿A quién impacta?
+Pequeñas empresas, responsables de edificios, gestores energéticos y organizaciones que buscan reducir su consumo eléctrico.
+
+### ¿Qué datos necesitaríamos?
+- Consumo eléctrico histórico por fecha y hora.
+- Temperatura y condiciones meteorológicas.
+- Precios de la electricidad.
+- Calendario, día de la semana y estacionalidad.
+
+### ¿Existen estos datos?
+Sí. Existen conjuntos de datos públicos y gratuitos, como *Appliances Energy Prediction* de UCI, que contiene 19.735 registros de consumo energético y variables ambientales de una vivienda. También existe Open Power System Data, con series temporales de consumo eléctrico y precios para distintos países europeos. <Cite refs={["turn250340search2","turn250340search1"]}/>
+
+Fuentes:
+- https://archive.ics.uci.edu/dataset/374/appliances+energy+prediction
+- https://data.open-power-system-data.org/time_series/
+
+### ¿Qué tipo de solución se desarrollaría?
+Una aplicación que prediga el consumo energético, detecte patrones anómalos y muestre oportunidades potenciales de ahorro. Incluiría un dashboard en Power BI y un asistente de IA generativa que explique los patrones detectados y proponga medidas de eficiencia.
+
+### ¿Por qué tiene valor?
+- **Ahorro económico:** identificar periodos de consumo elevado.
+- **Eficiencia energética:** detectar patrones que merecen revisión.
+- **Sostenibilidad:** contribuir a reducir el consumo innecesario.
+- **Mejor planificación:** anticipar la demanda energética.
+- **Automatización:** generar informes y recomendaciones mediante IA.
+
+
+------------------------------------------------------------------------------------------------------------------
+# Idea 3 — SafeRoad AI: Análisis y prevención de accidentes de tráfico
+
+### Problema que resuelve
+Los accidentes de tráfico generan consecuencias sociales y económicas. Analizar dónde, cuándo y en qué circunstancias ocurren puede ayudar a identificar zonas de riesgo y orientar las medidas de prevención.
+
+### Motivación para realizar el proyecto
+Aplicar los conocimientos del máster para analizar los factores asociados a los accidentes y ayudar a mejorar la seguridad vial mediante decisiones basadas en datos.
+
+### ¿A quién impacta?
+Administraciones públicas, responsables de tráfico, ayuntamientos y organizaciones que trabajan en la prevención de accidentes.
+
+### ¿Qué datos necesitaríamos?
+- Fecha, hora y localización de los accidentes.
+- Gravedad y número de personas afectadas.
+- Tipo de vía y características del accidente.
+- Condiciones meteorológicas y de circulación, cuando estén disponibles.
+
+### ¿Existen estos datos?
+Sí. La Dirección General de Tráfico publica datos abiertos de accidentes con víctimas en España, incluidos los correspondientes a 2024. Se pueden consultar en el portal oficial de datos abiertos del Gobierno. <Cite refs={["turn162610search8","turn162610search9"]}/>
+
+Fuente: https://datos.gob.es/es/catalogo/e00130502-ficheros-de-microdatos-de-accidentes-con-victimas-2024
+
+### ¿Qué tipo de solución se desarrollaría?
+Una aplicación que identifique patrones de accidentalidad, detecte zonas y periodos con mayor concentración de accidentes y muestre los resultados en un dashboard de Power BI. Se podrían aplicar técnicas de Machine Learning para analizar los factores asociados a la gravedad, y utilizar IA generativa para resumir los hallazgos y proponer medidas preventivas que posteriormente deberán ser evaluadas por especialistas.
+
+### ¿Por qué tiene valor?
+- **Impacto social:** contribuir a orientar medidas de seguridad vial.
+- **Mejor toma de decisiones:** identificar zonas y circunstancias prioritarias.
+- **Prevención:** detectar patrones asociados a accidentes graves.
+- **Planificación:** ayudar a priorizar actuaciones y campañas de seguridad.
+- **Transparencia:** presentar los resultados de forma comprensible mediante mapas e informes.
+
+
+
