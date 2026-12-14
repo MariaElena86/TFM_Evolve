@@ -1,0 +1,24 @@
+paths:
+  raw: data/raw
+  bronze: data/bronze
+  silver: data/silver
+  gold: data/gold
+  processed: data/processed
+  source_dgt: data/raw/dgt_accidents.csv
+  source_weather: data/raw/open_meteo_hourly.csv
+  source_exposure: data/raw/traffic_exposure.csv
+  training_dataset: data/gold/acciguard_training.csv
+
+pipeline:
+  separator: ","
+  encoding: "utf-8"
+  remove_duplicates: true
+  target_column: vulnerability_class
+  timezone: Europe/Madrid
+  night_start_hour: 22
+  night_end_hour: 6
+
+validation:
+  allow_empty: false
+  target_classes: [Alto, Medio, Bajo]
+  require_traffic_exposure: true

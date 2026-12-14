@@ -1,0 +1,87 @@
+services:
+  app:
+    build: .
+    image: acciguard:local
+    command: streamlit run app/main_streamlit.py --server.address=0.0.0.0 --server.port=8501
+    ports:
+      - "127.0.0.1:8501:8501"
+    environment:
+      API_URL: http://api:8000
+    depends_on:
+      api:
+        condition: service_healthy
+
+  api:
+    build: .
+    image: acciguard:local
+    command: uvicorn app.api_fastapi:app --host 0.0.0.0 --port 8000
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+      ACCI_GUARD_MODEL_URI: ${ACCI_GUARD_MODEL_URI:-models:/AcciGuardVulnerabilidad@champion}
+    volumes:
+      - ./data:/app/data:ro
+    depends_on:
+      mlflow:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=3)"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+
+  train:
+    build: .
+    image: acciguard:local
+    command: ["python", "scripts/train.py", "--data-path", "/app/data/gold/acciguard_training.csv"]
+    profiles: ["training"]
+    environment:
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+    volumes:
+      - ./data:/app/data:ro
+    depends_on:
+      mlflow:
+        condition: service_healthy
+
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:v2.16.2
+    command: mlflow server --host 0.0.0.0 --port 5000 --backend-store-uri sqlite:////mlflow/mlflow.db --serve-artifacts --artifacts-destination /mlflow/artifacts
+    ports:
+      - "127.0.0.1:5000:5000"
+    volumes:
+      - mlflow_storage:/mlflow
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5000/health', timeout=3)"]
+      interval: 30s
+      timeout: 3s
+      retries: 5
+
+  qdrant:
+    image: qdrant/qdrant:v1.12.1
+    profiles: ["genai"]
+    ports:
+      - "127.0.0.1:6333:6333"
+    volumes:
+      - qdrant_storage:/qdrant/storage
+
+  jupyter:
+    build:
+      context: .
+      dockerfile: Dockerfile.notebooks
+    image: acciguard-notebooks:local
+    command: jupyter lab --ip=0.0.0.0 --port=8888 --no-browser --ServerApp.token='' --ServerApp.password='' --ServerApp.root_dir=/app
+    ports:
+      - "127.0.0.1:8888:8888"
+    volumes:
+      - .:/app
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://localhost:8888/api', timeout=3)\""]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+    profiles: ["jupyter"]
+
+volumes:
+  mlflow_storage:
+  qdrant_storage:
