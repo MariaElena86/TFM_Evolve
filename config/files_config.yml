@@ -1,0 +1,25 @@
+# Rutas relativas a la RAÍZ DEL PROYECTO (no al directorio del notebook).
+paths:
+  raw: "data/raw"
+  bronze: "data/bronze"
+
+province:
+  name: "burgos"
+  code: 9
+
+files:
+  accidentes:
+    - name: "2025"
+      file: "ACC_ANIMALES_2025.xlsx"
+      output: "ACC_ANIMALES_{province}_{year}_raw.csv"
+      sheet_name: 0
+
+    - name: "2024"
+      file: "ACC_ANIMALES_2024.xlsx"
+      output: "ACC_ANIMALES_{province}_{year}_raw.csv"
+      sheet_name: 0
+
+    - name: "2023"
+      file: "ACC_ANIMALES_2023.xlsx"
+      output: "ACC_ANIMALES_{province}_{year}_raw.csv"
+      sheet_name: 0

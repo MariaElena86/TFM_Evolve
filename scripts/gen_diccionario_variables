@@ -1,0 +1,105 @@
+"""Genera data/bronze/diccionario_datos_acc_animales.csv consolidando las
+hojas del diccionario de datos Diccionario_Tabla_Acc_Animales-2025.xlsx.
+
+Reglas de lectura:
+- Solo se procesan las hojas que tienen columnas (Valor | Etiqueta) o
+  (Valor | Nombre campo). El resto se omiten.
+- En las hojas de dominio (Valor | Etiqueta) solo se incluyen las filas
+  con dato en AMBAS columnas: una fila con dato solo en Etiqueta (notas,
+  URLs, "Sin dato"...) no es un indicador y se descarta.
+- INDICADORES y TOTALIZADORES (Valor | Nombre campo | Descripción) se
+  conservan: una fila sin "Nombre campo" continúa la descripción de la
+  variable anterior.
+"""
+import pandas as pd
+from pathlib import Path
+
+ROOT = Path.cwd()
+SRC = ROOT / "data/raw/Diccionario_Tabla_Acc_Animales-2025.xlsx"
+OUT = ROOT / "data/bronze/diccionario_datos_acc_animales.csv"
+
+xl = pd.ExcelFile(SRC)
+filas = []
+
+
+def _texto(v):
+    """Valor de celda como texto limpio ('' si está vacío)."""
+    return "" if pd.isna(v) else str(v).strip()
+
+
+def detectar_estructura(df):
+    """Busca la fila de cabecera de la hoja.
+
+    Devuelve (indice_fila, tipo) con tipo en {'DOMINIO', 'DESCRIPCION'}
+    o (None, None) si la hoja no tiene las columnas esperadas.
+    """
+    for i, row in df.iterrows():
+        vals = {_texto(v) for v in row if _texto(v)}
+        if {"Valor", "Etiqueta"} <= vals:
+            return i, "DOMINIO"
+        if {"Valor", "Nombre campo"} <= vals:
+            return i, "DESCRIPCION"
+    return None, None
+
+
+for sh in xl.sheet_names:
+    df = xl.parse(sh, header=None)
+    cabecera, tipo = detectar_estructura(df)
+
+    # Regla 1: solo se lee la hoja si tiene las columnas Valor/Etiqueta
+    # (o Valor/Nombre campo para la descripción de campos)
+    if cabecera is None:
+        print(f"[omitida] {sh}: sin columnas 'Valor' y 'Etiqueta'")
+        continue
+
+    # --- Hojas de descripción: Valor | Nombre campo | Descripción ---
+    if tipo == "DESCRIPCION":
+        tipo_fila = {"INDICADORES": "INDICADOR",
+                     "TOTALIZADORES": "TOTALIZADOR"}.get(sh, "CAMPO")
+        actual = None
+        for _, row in df.iloc[cabecera + 1:].iterrows():
+            valor, campo, desc = row[0], row[1], row[2]
+            if _texto(campo):  # nueva variable
+                actual = {
+                    "hoja_origen": sh,
+                    "tipo": tipo_fila,
+                    "variable": _texto(campo),
+                    "valor": _texto(valor),
+                    "etiqueta": _texto(desc),
+                }
+                filas.append(actual)
+            elif _texto(desc) and actual is not None:
+                # fila de continuación: se añade a la descripción anterior
+                actual["etiqueta"] += " " + _texto(desc)
+        continue
+
+    # --- Hojas de dominio: Valor | Etiqueta ---
+    # Regla 2: solo filas con dato en ambas columnas
+    incluidas = 0
+    for _, row in df.iloc[cabecera + 1:].iterrows():
+        valor, etiqueta = _texto(row[0]), _texto(row[1])
+        if not valor or not etiqueta:
+            continue
+        if valor == "Valor":  # cabecera duplicada (COD_MUNICIPIO)
+            continue
+        filas.append({
+            "hoja_origen": sh,
+            "tipo": "DOMINIO",
+            "variable": sh,
+            "valor": valor,
+            "etiqueta": etiqueta,
+        })
+        incluidas += 1
+
+    if incluidas == 0:
+        print(f"[aviso] {sh}: ninguna fila con dato en ambas columnas")
+
+resultado = pd.DataFrame(
+    filas, columns=["hoja_origen", "tipo", "variable", "valor", "etiqueta"]
+)
+OUT.parent.mkdir(parents=True, exist_ok=True)
+resultado.to_csv(OUT, index=False, encoding="utf-8")
+
+print(f"Filas generadas: {len(resultado)} -> {OUT}")
+print()
+print(resultado.groupby(["hoja_origen", "tipo"]).size().to_string())
