@@ -42,7 +42,35 @@ Segundo notebook de modelado: implementa el clasificador **`regresion_logistica`
 - **Interpretabilidad:** los coeficientes estandarizados sitúan `pct_nocturno` como la variable con más peso (+4.538 Alto / −4.291 Bajo), seguida de `total_accidentes` y `promedio_anual_acc` (±2.31); `pct_corzo` apenas aporta (−0.018 en Alto).
 - **Comparativa:** frente al champion `arbol_decision` (0.9364) pierde 0.0095 de macro-F1, pero aporta el modelo lineal interpretable que sirve de referencia y de explicación para el Centro de Control.
 
-## Validación fuera de muestra
+### Árbol de decisión (Etapa 4 — notebook `06_arbol_decision.ipynb`)
+
+Tercer notebook de modelado: `DecisionTreeClassifier(max_depth=8, class_weight="balanced")` con la configuración leída de `config/model_config.yaml`, el mismo split estratificado y las mismas 9 features (validadas con `assert` contra `FEATURE_COLUMNS`).
+
+| Modelo | Accuracy | F1-Macro | Balanced Accuracy |
+|---|---|---|---|
+| `baseline_mayoritario` | 0.3440 | 0.1706 | 0.3333 |
+| `regresion_logistica` (nb 05) | 0.9280 | 0.9269 | 0.9276 |
+| **`arbol_decision`** | **0.9360** | **0.9364** | **0.9357** |
+
+- **Recall por clase:** Alto 0.9535, Medio 0.9512, Bajo 0.9024 (4 tramos Bajo confundidos con Medio).
+- **Reproducibilidad:** F1-Macro 0.9364 idéntico al registrado en MLflow para `arbol_decision`.
+- **Interpretabilidad:** incluye el diagrama del árbol (profundidad ≤ 3 visualizada) y la importancia Gini por feature.
+
+### Random Forest (Etapa 4 — notebook `07_random_forest.ipynb`)
+
+Cuarto notebook de modelado: `RandomForestClassifier(n_estimators=300, max_depth=12, class_weight="balanced")` desde `config/model_config.yaml`, mismo split y features que el resto de candidatos.
+
+| Modelo | Accuracy | F1-Macro | Balanced Accuracy |
+|---|---|---|---|
+| `baseline_mayoritario` | 0.3440 | 0.1706 | 0.3333 |
+| `arbol_decision` (nb 06) | 0.9360 | 0.9364 | 0.9357 |
+| **`random_forest`** | **0.9280** | **0.9280** | **0.9276** |
+
+- **Recall por clase:** Alto 0.9535, Medio 0.9024, Bajo 0.9268.
+- **Reproducibilidad:** F1-Macro 0.9280 idéntico al registrado en MLflow para `random_forest`.
+- **Interpretabilidad:** importancia promediada de features sobre los 300 árboles.
+
+
 
 - Holdout cronológico: el periodo más reciente se reserva para test y no participa en el ajuste de preprocesado.
 - Evaluación adicional recomendada: holdout por carretera/tramo para medir generalización espacial.

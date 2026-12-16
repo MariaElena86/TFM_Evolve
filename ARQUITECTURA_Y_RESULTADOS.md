@@ -53,8 +53,8 @@ El procesamiento de datos se organiza en cuatro capas:
 - Se entrenan y comparan **cuatro candidatos**:
   1. `baseline_mayoritario` (`DummyClassifier`)
   2. `regresion_logistica` (`LogisticRegression`), implementado y evaluado en detalle en el notebook [`notebooks/05_modelado_regresion_logistica.ipynb`](https://github.com/MariaElena86/TFM_Evolve/blob/develop/notebooks/05_modelado_regresion_logistica.ipynb) (ejecutado, con métricas y gráficas)
-  3. `arbol_decision` (`DecisionTreeClassifier`)
-  4. `random_forest` (`RandomForestClassifier`)
+  3. `arbol_decision` (`DecisionTreeClassifier`), en [`notebooks/06_arbol_decision.ipynb`](https://github.com/MariaElena86/TFM_Evolve/blob/develop/notebooks/06_arbol_decision.ipynb) (ejecutado, con métricas, árbol e importancias)
+  4. `random_forest` (`RandomForestClassifier`), en [`notebooks/07_random_forest.ipynb`](https://github.com/MariaElena86/TFM_Evolve/blob/develop/notebooks/07_random_forest.ipynb) (ejecutado, con métricas e importancias)
 
 ---
 

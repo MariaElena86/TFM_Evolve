@@ -10,3 +10,5 @@ Notebooks exclusivos para EDA y prototipado. Convención aplicada: `<orden>_<des
 | `03_features_gold.ipynb` | Gold | Agregación por tramo, Índice de Vulnerabilidad y target multiclase |
 | `04_modelado_ml.ipynb` | ML | Train/Test split estratificado y modelo baseline (DummyClassifier) |
 | `05_modelado_regresion_logistica.ipynb` | ML | Regresión logística multinomial (StandardScaler + class_weight balanceado), métricas vs baseline, matriz de confusión y coeficientes |
+| `06_arbol_decision.ipynb` | ML | Árbol de decisión (`max_depth` del YAML), comparativa vs baseline/logística, matriz de confusión, diagrama del árbol e importancia Gini |
+| `07_random_forest.ipynb` | ML | Random Forest (300 árboles, `max_depth` del YAML), comparativa vs baseline/logística/árbol, matriz de confusión e importancia promediada |
