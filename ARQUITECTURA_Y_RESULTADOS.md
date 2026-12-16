@@ -52,7 +52,7 @@ El procesamiento de datos se organiza en cuatro capas:
 - El entrenamiento se ejecuta desde [`scripts/train.py`](https://github.com/MariaElena86/TFM_Evolve/blob/develop/scripts/train.py) (orquestado por la función `train()` en [`src/acciguard/models/train.py`](https://github.com/MariaElena86/TFM_Evolve/blob/develop/src/acciguard/models/train.py)).
 - Se entrenan y comparan **cuatro candidatos**:
   1. `baseline_mayoritario` (`DummyClassifier`)
-  2. `regresion_logistica` (`LogisticRegression`)
+  2. `regresion_logistica` (`LogisticRegression`), implementado y evaluado en detalle en el notebook [`notebooks/05_modelado_regresion_logistica.ipynb`](https://github.com/MariaElena86/TFM_Evolve/blob/develop/notebooks/05_modelado_regresion_logistica.ipynb) (ejecutado, con métricas y gráficas)
   3. `arbol_decision` (`DecisionTreeClassifier`)
   4. `random_forest` (`RandomForestClassifier`)
 

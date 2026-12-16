@@ -9,3 +9,4 @@ Notebooks exclusivos para EDA y prototipado. Convención aplicada: `<orden>_<des
 | `02_transformacion_silver.ipynb` | Silver | Tramos de 10 km, features derivadas y publicación de Silver |
 | `03_features_gold.ipynb` | Gold | Agregación por tramo, Índice de Vulnerabilidad y target multiclase |
 | `04_modelado_ml.ipynb` | ML | Train/Test split estratificado y modelo baseline (DummyClassifier) |
+| `05_modelado_regresion_logistica.ipynb` | ML | Regresión logística multinomial (StandardScaler + class_weight balanceado), métricas vs baseline, matriz de confusión y coeficientes |

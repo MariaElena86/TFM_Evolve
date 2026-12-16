@@ -74,7 +74,8 @@ El procesamiento de datos y modelado se organiza bajo la **Arquitectura Medallon
 │   ├── 01_eda_bronze.ipynb
 │   ├── 02_transformacion_silver.ipynb
 │   ├── 03_features_gold.ipynb
-│   └── 04_modelado_ml.ipynb
+│   ├── 04_modelado_ml.ipynb
+│   └── 05_modelado_regresion_logistica.ipynb
 ├── src/acciguard/           # Codigo reutilizable (src layout)
 │   ├── data/                # Ingesta y ETL Medallon
 │   ├── features/            # Feature engineering y target
