@@ -1,0 +1,6 @@
+# Fines de línea estables en todas las plataformas: los hashes SHA-256 del
+# manifiesto (data/manifest.sha256) se calculan sobre el contenido normalizado,
+# así que el repositorio debe guardar siempre LF.
+*.csv text eol=lf
+*.sha256 text eol=lf
+*.xlsx binary

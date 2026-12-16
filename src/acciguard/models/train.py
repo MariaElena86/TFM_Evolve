@@ -20,7 +20,7 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import Pipeline
 from sklearn.tree import DecisionTreeClassifier
 
-from acciguard.data.pipeline import CLASSES, TARGET_COLUMN, validate_gold
+from acciguard.data.pipeline import CLASSES, TARGET_COLUMN, sha256_file, validate_gold
 from acciguard.features.build_features import build_features
 from acciguard.models.baseline import make_baseline
 from acciguard.models.evaluate import evaluate_multiclass
@@ -212,10 +212,5 @@ def _run_summary(name: str, report: dict, split_description: str) -> str:
 
 
 def _sha256(path: Path) -> str:
-    import hashlib
-
-    digest = hashlib.sha256()
-    with path.open("rb") as stream:
-        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
-            digest.update(chunk)
-    return digest.hexdigest()
+    """Hash del dataset de entrenamiento (delega en el hash normalizado a LF)."""
+    return sha256_file(path)

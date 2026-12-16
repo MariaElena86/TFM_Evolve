@@ -41,12 +41,22 @@ RATIO_COLUMNS = (
 COUNT_COLUMNS = ("total_accidentes", "promedio_anual_acc", "total_victimas")
 
 
+#: Extensiones de texto cuyo hash se calcula sobre finales de línea normalizados
+#: a LF, para que el resultado sea idéntico en Windows (CRLF) y en Linux (LF).
+TEXT_EXTENSIONS = {".csv"}
+
+
 def sha256_file(path: Path) -> str:
-    digest = hashlib.sha256()
-    with path.open("rb") as stream:
-        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
-            digest.update(chunk)
-    return digest.hexdigest()
+    """SHA-256 del fichero.
+
+    Los CSV se han normalizado antes de hashear: Git convierte CRLF→LF al
+    versionar, de modo que hashear los bytes tal cual haría fallar la
+    integridad del manifiesto según la plataforma desde la que se ejecute.
+    """
+    payload = path.read_bytes()
+    if path.suffix.lower() in TEXT_EXTENSIONS:
+        payload = payload.replace(b"\r\n", b"\n")
+    return hashlib.sha256(payload).hexdigest()
 
 
 def extract_bronze(source: str | Path, destination: str | Path) -> Path:

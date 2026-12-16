@@ -166,7 +166,7 @@ Verificado el 2026-12-14 sobre este repositorio (Docker Desktop 29.9.3):
 | `ruff check src app scripts tests` | ✅ sin errores |
 | `pip-audit -r requirements.txt` | ✅ *No known vulnerabilities found* |
 | `detect-secrets` vs `.secrets.baseline` | ✅ sin hallazgos nuevos |
-| `build_data_manifest.py --output … && diff` | ✅ manifiesto reproducible |
+| `build_data_manifest.py --check` | ✅ manifiesto verificado (hash de las capas presentes) |
 
 ## 7. Incidentes conocidos
 

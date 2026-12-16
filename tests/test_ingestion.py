@@ -7,17 +7,35 @@ import pytest
 
 from acciguard.data.ingestion import load_files, save_file
 
-REPO_ROOT = Path(__file__).resolve().parents[1]
 PROVINCE_CODE = 9
 
 
+def make_raw_excel(raw_dir: Path, year: str) -> Path:
+    """Excel sintético con las columnas que consume `load_files` (`PROVINCIA_1F`).
+
+    Los ficheros de `data/raw` no se versionan (`.gitignore`), así que el test
+    debe generar su propia fuente para poder ejecutarse en CI.
+    """
+    raw_dir.mkdir(parents=True, exist_ok=True)
+    path = raw_dir / f"ACC_ANIMALES_{year}.xlsx"
+    pd.DataFrame(
+        {
+            "PROVINCIA_1F": [PROVINCE_CODE] * 5 + [47],
+            "PROV_DESC": ["Burgos"] * 5 + ["Valladolid"],
+            "FECHA": ["2023-01-14 20:30"] * 5 + ["2023-03-02 08:15"],
+        }
+    ).to_excel(path, index=False)
+    return path
+
+
 def write_config(tmp_path: Path, bronze_dir: Path, year: str = "2023") -> Path:
-    """Configuración apuntando al Raw real del repo y a un Bronze temporal."""
+    """Configuración apuntando a un Raw sintético en `tmp_path` y a un Bronze temporal."""
+    raw_dir = tmp_path / "raw"
+    make_raw_excel(raw_dir, year)
     config = tmp_path / "files_config.yml"
-    raw_dir = (REPO_ROOT / "data" / "raw").as_posix()
     config.write_text(
         "paths:\n"
-        f'  raw: "{raw_dir}"\n'
+        f'  raw: "{raw_dir.as_posix()}"\n'
         f'  bronze: "{bronze_dir.as_posix()}"\n'
         "province:\n"
         '  name: "burgos"\n'

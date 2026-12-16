@@ -15,8 +15,13 @@ El Gold es el único fichero versionado; los demás se regeneran desde la
 fuente. Regenerar el catálogo:
 
 ```bash
-python scripts/build_data_manifest.py        # reescribe data/manifest.sha256
+python scripts/build_data_manifest.py          # reescribe data/manifest.sha256
+python scripts/build_data_manifest.py --check  # verifica sin reescribir (lo usa CI)
 ```
+
+Los hashes se calculan sobre finales de línea normalizados a LF
+(`sha256_file()` en `src/acciguard/data/pipeline.py`), así que el catálogo es
+idéntico en Windows y en Linux.
 
 El test `tests/test_data.py` verifica esquema, unicidad de `tramo_id`, rangos,
 clases y que el hash del Gold coincide con el catálogo.

@@ -351,7 +351,8 @@ experimento `acciguard-burgos`).
 2. `pytest --cov=acciguard --cov-fail-under=50` (tests + **cobertura minima 50 %**).
 3. `pip-audit -r requirements.txt` (**seguridad de dependencias**).
 4. `detect-secrets` contra `.secrets.baseline` (**escaneo de secretos**).
-5. Regeneracion y `diff` de `data/manifest.sha256` (**integridad de datos**).
+5. Verificacion de `data/manifest.sha256` con `build_data_manifest.py --check`
+   (**integridad de datos**: hash de cada capa presente y del Gold versionado).
 
 Cualquier paso en rojo deja el run en rojo y **bloquea** el job
 `publish-image`, que solo publica la imagen en `ghcr.io` desde `main`.

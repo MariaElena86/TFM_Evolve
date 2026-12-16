@@ -26,6 +26,4 @@ jobs:
       - name: Comprobación de drift (PSI vs baseline)
         run: python scripts/check_drift.py --data data/gold/accidentalidad_burgos_gold.csv
       - name: Integridad del manifiesto de datos
-        run: |
-          python scripts/build_data_manifest.py --output /tmp/manifest.sha256
-          diff data/manifest.sha256 /tmp/manifest.sha256
+        run: python scripts/build_data_manifest.py --check

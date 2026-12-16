@@ -42,9 +42,7 @@ jobs:
           diff <(project .secrets.baseline) <(project /tmp/baseline.json)
 
       - name: Integridad de los datos versionados (manifiesto)
-        run: |
-          python scripts/build_data_manifest.py --output /tmp/manifest.sha256
-          diff data/manifest.sha256 /tmp/manifest.sha256
+        run: python scripts/build_data_manifest.py --check
 
   publish-image:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
