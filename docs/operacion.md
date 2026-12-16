@@ -25,13 +25,26 @@ docker compose --profile training run --rm train
 
 ### 1.2 Componentes y puertos
 
-| Servicio | Puerto | Imagen | Verificación |
-| --- | --- | --- | --- |
-| `api` (FastAPI) | 8000 | `acciguard:local` | `GET /health`, `GET /metrics`, Swagger en `/docs` |
-| `app` (Streamlit) | 8501 | `acciguard:local` | interfaz web |
-| `mlflow` (tracking + registry) | 5000 | `ghcr.io/mlflow/mlflow:v3.18.1` | `GET /health` |
-| `jupyter` (perfil `jupyter`) | 8888 | `acciguard-notebooks:local` | `GET /api` |
-| `qdrant` (perfil `genai`) | 6333 | `qdrant/qdrant:v1.12.1` | opcional (LLMOps deshabilitado) |
+| Servicio | Puerto | Imagen | URL en el navegador | Verificación |
+| --- | --- | --- | --- | --- |
+| `api` (FastAPI) | 8000 | `acciguard:local` | `http://localhost:8000/docs` | `GET /health`, `GET /metrics`, Swagger en `/docs` |
+| `app` (Streamlit) | 8501 | `acciguard:local` | `http://localhost:8501` | interfaz web |
+| `mlflow` (tracking + registry) | 5000 | `ghcr.io/mlflow/mlflow:v3.18.1` | `http://localhost:5000` | `GET /health` |
+| `jupyter` (perfil `jupyter`) | 8888 | `acciguard-notebooks:local` | `http://localhost:8888` | `GET /api` |
+| `qdrant` (perfil `genai`) | 6333 | `qdrant/qdrant:v1.12.1` | `http://localhost:6333` | opcional (LLMOps deshabilitado) |
+
+> **Aviso `ERR_NAME_NOT_RESOLVED`:** `http://api:8000` **no** es una URL de
+> navegador. `api` sólo resuelve dentro de la red de Docker (así lo usa
+> `API_URL` en `docker-compose.yml`); desde el host hay que usar
+> `http://localhost:8000`. Los puertos se publican en `127.0.0.1`, así que
+> tampoco cargan desde otro equipo de la red local.
+
+Jupyter no arranca con un `docker compose up` normal (tiene perfil propio):
+
+```bash
+docker compose --profile jupyter up -d   # http://localhost:8888
+```
+
 
 ### 1.3 Variables de entorno
 

@@ -129,6 +129,22 @@ docker compose --profile training run --rm train   # entrenar
 docker compose --profile jupyter up -d             # Jupyter Lab
 ```
 
+**URLs desde el navegador del host** (los puertos se publican sólo en
+`127.0.0.1`, es decir, sólo cargan en esta máquina):
+
+| Servicio | URL | Notas |
+| --- | --- | --- |
+| Streamlit | `http://localhost:8501` | interfaz de priorización |
+| API FastAPI | `http://localhost:8000/docs` | Swagger; también `GET /health` y `POST /predict` |
+| MLflow | `http://localhost:5000` | tracking server + Model Registry |
+| Jupyter Lab | `http://localhost:8888` | exige `docker compose --profile jupyter up -d` |
+| Qdrant | `http://localhost:6333` | exige `--profile genai` (opcional) |
+
+> **`http://api:8000` no carga en el navegador** (`ERR_NAME_NOT_RESOLVED`):
+> `api` es el nombre del servicio **dentro de la red de Docker**, que es
+> como `docker-compose.yml` lo referencia como `API_URL` del contenedor
+> `app`. Fuera de Docker se usa siempre `http://localhost:8000`.
+
 El `Dockerfile` define `HEALTHCHECK` contra `GET /health`, y `docker-compose.yml`
 lo repite para `api`, `app` (Streamlit `/_stcore/health`), `mlflow` y `jupyter`;
 el perfil `training` espera a que MLflow este sano antes de entrenar.
