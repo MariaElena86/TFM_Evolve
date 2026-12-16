@@ -9,7 +9,10 @@ st.set_page_config(page_title="AcciGuard Burgos", page_icon="🚧", layout="wide
 st.title("AcciGuard Burgos")
 st.caption("Apoyo a la priorización preventiva; no sustituye el criterio del Centro de Control.")
 
-api_url = os.getenv("API_URL", "http://api:8000")
+# Por defecto, el host local: Streamlit lanzado fuera de Docker no resuelve el
+# nombre `api`. docker-compose.yml sobrescribe API_URL con `http://api:8000`
+# (el servicio `api` dentro de la red de compose).
+api_url = os.getenv("API_URL", "http://localhost:8000")
 gold_path = Path(os.getenv("GOLD_PATH", "data/gold/accidentalidad_burgos_gold.csv"))
 
 RATIO_FIELDS = [
