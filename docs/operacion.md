@@ -162,7 +162,7 @@ Verificado el 2026-12-14 sobre este repositorio (Docker Desktop 29.9.3):
 | `POST /predict` con payload de ejemplo | ✅ `{"vulnerability_class":"Alto", "probabilities":{...}}` |
 | `GET /metrics` | ✅ volumen, `error_rate` y latencia p50/p95 por endpoint |
 | `GET http://localhost:8501/_stcore/health` (Streamlit) | ✅ `ok` |
-| `pytest --cov=acciguard --cov-fail-under=50` | ✅ 57 tests, **74.93 %** cobertura |
+| `pytest --cov=acciguard --cov-fail-under=50` | ✅ 57 tests, **74.67 %** cobertura |
 | `ruff check src app scripts tests` | ✅ sin errores |
 | `pip-audit -r requirements.txt` | ✅ *No known vulnerabilities found* |
 | `detect-secrets` vs `.secrets.baseline` | ✅ sin hallazgos nuevos |

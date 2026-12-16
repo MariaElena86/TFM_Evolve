@@ -95,7 +95,7 @@ El script [`scripts/promote_model.py`](https://github.com/MariaElena86/TFM_Evolv
   - `GET /health`: Estado de salud (usado en el `HEALTHCHECK` de Docker).
   - `GET /metrics`: Métricas derivadas de los logs (volumen, tasa de error, percentiles p50/p95 de latencia).
   - `POST /predict`: Valida la entrada con el esquema Pydantic `RoadSegment` (`extra="forbid"`, rangos `[0, 1]`), cargando el modelo desde el Model Registry (`models:/AcciGuardVulnerabilidad@champion`). Devuelve una respuesta tipada `PredictionResponse`.
-- **Interfaz Web:** Implementada en [`app/main_streamlit.py`](https://github.com/MariaElena86/TFM_Evolve/blob/develop/app/main_streamlit.py) (**Streamlit**), con selector interactivo de tramos precargados desde el Gold.
+- **Interfaz Web:** Implementada en [`app/main_streamlit.py`](https://github.com/MariaElena86/TFM_Evolve/blob/develop/app/main_streamlit.py) (**Streamlit**), con selector interactivo de tramos precargados desde el Gold. La URL de la API se toma de `API_URL`: `http://localhost:8000` por defecto (Streamlit lanzado en el host) y `http://api:8000` dentro de Docker, donde [`docker-compose.yml`](https://github.com/MariaElena86/TFM_Evolve/blob/develop/docker-compose.yml) la fija para el servicio `app`.
 - **Inferencia Batch:** Ejecutable mediante el script [`scripts/predict.py`](https://github.com/MariaElena86/TFM_Evolve/blob/develop/scripts/predict.py) o el CLI empaquetado `acciguard predict` definido en [`src/acciguard/cli.py`](https://github.com/MariaElena86/TFM_Evolve/blob/develop/src/acciguard/cli.py).
 
 ---
@@ -110,7 +110,7 @@ El script [`scripts/promote_model.py`](https://github.com/MariaElena86/TFM_Evolv
 
 ## 8. Calidad, Tests y CI/CD
 
-- **Suite de Pruebas:** 57 pruebas unitarias y de integración desarrolladas con **Pytest** bajo [`tests/`](https://github.com/MariaElena86/TFM_Evolve/tree/develop/tests) (ficheros `test_api.py`, `test_data.py`, `test_ingestion.py`, `test_models.py`, `test_observability.py`, `test_registry.py`, `test_training.py`), alcanzando una **cobertura del 74.93%** (superando ampliamente el umbral del 50% fijado en [`pyproject.toml`](https://github.com/MariaElena86/TFM_Evolve/blob/develop/pyproject.toml)).
+- **Suite de Pruebas:** 57 pruebas unitarias y de integración desarrolladas con **Pytest** bajo [`tests/`](https://github.com/MariaElena86/TFM_Evolve/tree/develop/tests) (ficheros `test_api.py`, `test_data.py`, `test_ingestion.py`, `test_models.py`, `test_observability.py`, `test_registry.py`, `test_training.py`), alcanzando una **cobertura del 74.67%** (superando ampliamente el umbral del 50% fijado en [`pyproject.toml`](https://github.com/MariaElena86/TFM_Evolve/blob/develop/pyproject.toml)).
 - **Pipelines de CI/CD (GitHub Actions):**
   - [`/.github/workflows/ci-cd.yml`](https://github.com/MariaElena86/TFM_Evolve/blob/develop/.github/workflows/ci-cd.yml): Ejecuta linter (`ruff`), tests con cobertura (`pytest`), auditoría de seguridad (`pip-audit`), escaneo de secretos (`detect-secrets` frente a [`.secrets.baseline`](https://github.com/MariaElena86/TFM_Evolve/blob/develop/.secrets.baseline)) e integridad del manifiesto de datos.
   - [`/.github/workflows/model-pipeline.yml`](https://github.com/MariaElena86/TFM_Evolve/blob/develop/.github/workflows/model-pipeline.yml): Smoke test de entrenamiento sobre el Gold versionado.
