@@ -56,6 +56,22 @@ El procesamiento de datos se organiza en cuatro capas:
   3. `arbol_decision` (`DecisionTreeClassifier`), en [`notebooks/06_arbol_decision.ipynb`](https://github.com/MariaElena86/TFM_Evolve/blob/develop/notebooks/06_arbol_decision.ipynb) (ejecutado, con métricas, árbol e importancias)
   4. `random_forest` (`RandomForestClassifier`), en [`notebooks/07_random_forest.ipynb`](https://github.com/MariaElena86/TFM_Evolve/blob/develop/notebooks/07_random_forest.ipynb) (ejecutado, con métricas e importancias)
 
+### Validación temporal (notebook `08_validacion_temporal.ipynb`)
+
+Experimento paralelo que responde a *"¿y si le llegan datos de 2026?"* sin tocar producción: se reagrega el Silver **por tramo × año** (mismas 9 features), se entrena con **2023-2024** y se evalúa en **2025** (492 tramo-años nunca vistos). El escalado min-max y los terciles del target se estiman **sólo con el train**; 2025 se clasifica con esos umbrales (cero fuga temporal). Hiperparámetros y semilla de `config/model_config.yaml`.
+
+| Modelo | Gold 05-07 (aleatorio) | Panel aleatorio 80/20 | **Panel temporal 2025** |
+|---|---|---|---|
+| `baseline` | 0.1706 | 0.1688 | 0.1628 |
+| `regresion_logistica` | 0.9269 | 0.9618 | **0.9980** |
+| `arbol_decision` | 0.9364 | 0.9548 | **0.9840** |
+| `random_forest` | 0.9280 | 0.9407 | **0.9860** |
+| *persistencia (clase 2024 → 2025)* | — | — | *0.4822* |
+
+- **Sin degradación temporal:** el pipeline mantiene el comportamiento en un año no visto y bate de forma aplastante al baseline (0.163) y a la persistencia (0.482).
+- **Techo alto por construcción:** el target es una función determinista de las features (índice del notebook 03); el valor relevante es la **ausencia de caída** respecto al split aleatorio, no el absoluto.
+- **No es forecasting:** las features de 2025 son los agregados de 2025; anticipar la siniestralidad futura exigiría más histórico y features exógenas.
+
 ---
 
 ## 4. Resultados del Proyecto (Métricas en MLflow)

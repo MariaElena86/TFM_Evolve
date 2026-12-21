@@ -77,7 +77,8 @@ El procesamiento de datos y modelado se organiza bajo la **Arquitectura Medallon
 │   ├── 04_modelado_ml.ipynb
 │   ├── 05_modelado_regresion_logistica.ipynb
 │   ├── 06_arbol_decision.ipynb
-│   └── 07_random_forest.ipynb
+│   ├── 07_random_forest.ipynb
+│   └── 08_validacion_temporal.ipynb
 ├── src/acciguard/           # Codigo reutilizable (src layout)
 │   ├── data/                # Ingesta y ETL Medallon
 │   ├── features/            # Feature engineering y target

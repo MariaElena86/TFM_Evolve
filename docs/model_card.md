@@ -88,7 +88,7 @@ Métricas registradas por candidato (comparables entre ejecuciones):
 
 ## 7. Limitaciones
 
-- **Cobertura temporal:** solo trienio 2023-2025; no modela tendencias a largo plazo ni efectos de obras.
+- **Cobertura temporal:** solo trienio 2023-2025; no modela tendencias a largo plazo ni efectos de obras. El holdout temporal (train 2023-2024 → test 2025, notebook `08_validacion_temporal.ipynb`) confirma que el pipeline **no degrada en un año no visto** (macro-F1 0.998 vs 0.482 de la persistencia), pero el target sigue siendo el índice histórico, no una proyección futura.
 - **Cobertura geográfica:** solo provincia de Burgos; no extrapolable a otras provincias sin reentrenar.
 - **Agregación:** una fila por tramo; no distingue dentro del mismo tramo ni eventos puntuales (niebla, hielo) en el momento del siniestro.
 - **Variables ausentes:** no usa meteorología en tiempo real, ni volumen de tráfico, ni estado de la vía.

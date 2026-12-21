@@ -26,7 +26,7 @@ Hitos 1 y 2 desarrollados sobre la capa Gold (`data/gold/accidentalidad_burgos_g
 | `baseline_mayoritario` | 0.3440 | 0.1706 | 0.3333 |
 
 - **Umbral a superar:** Accuracy > 0.3440 y, como métrica principal, **F1-Macro > 0.1706**. El F1 por clase del baseline es 0.5119 en Alto y 0 en Medio y Bajo: cualquier modelo supervisado que no mejore el macro no aporta valor.
-- **Nota sobre el split:** la validación cronológica descrita más abajo no es aplicable a nivel Gold, porque el dataset es un snapshot único del trienio 2023-2025 sin dimensión temporal por fila. Sería aplicable a nivel Silver (donde existe `ANYO`); el split estratificado es el que corresponde a la instrucción de esta etapa.
+- **Nota sobre el split:** la validación cronológica no es aplicable a nivel Gold (snapshot único del trienio 2023-2025 sin dimensión temporal por fila), por lo que esta etapa usa el split estratificado. La validación cronológica **sí se ejecutó después a nivel Silver** en el notebook `08_validacion_temporal.ipynb` (train 2023-2024 → test 2025, ver más abajo).
 
 ### Regresión logística (Etapa 4 — notebook `05_modelado_regresion_logistica.ipynb`)
 
@@ -69,6 +69,23 @@ Cuarto notebook de modelado: `RandomForestClassifier(n_estimators=300, max_depth
 - **Recall por clase:** Alto 0.9535, Medio 0.9024, Bajo 0.9268.
 - **Reproducibilidad:** F1-Macro 0.9280 idéntico al registrado en MLflow para `random_forest`.
 - **Interpretabilidad:** importancia promediada de features sobre los 300 árboles.
+
+### Validación temporal (Etapa extra — notebook `08_validacion_temporal.ipynb`)
+
+Experimento paralelo que responde a *"¿y si le llegan datos de 2026?"* sin tocar el Gold servido, la API ni MLflow. Se reagrega el Silver **por tramo × año** (mismas 9 features, `assert` contra `FEATURE_COLUMNS`), se entrena con **2023-2024** (935 filas) y se evalúa en **2025** (492 tramo-años nunca vistos). El min-max del score y los terciles del target se estiman **sólo con el train**; 2025 se clasifica con esos umbrales (t33=0.4132, t66=0.5) → **cero fuga temporal**. Hiperparámetros y semilla de `config/model_config.yaml`.
+
+| Modelo | Gold 05-07 (aleatorio) | Panel aleatorio 80/20 | **Panel temporal 2025** |
+|---|---|---|---|
+| `baseline` | 0.1706 | 0.1688 | 0.1628 |
+| `regresion_logistica` | 0.9269 | 0.9618 | **0.9980** |
+| `arbol_decision` | 0.9364 | 0.9548 | **0.9840** |
+| `random_forest` | 0.9280 | 0.9407 | **0.9860** |
+| *persistencia (clase 2024 → 2025, n=384)* | — | — | *0.4822* |
+
+- **Sin degradación temporal:** macro-F1 0.9980 en 2025 (logreg) frente a 0.1628 del baseline y 0.4822 de la persistencia; matriz de confusión casi limpia (1 error en 492).
+- **Por qué supera al aleatorio:** el `qcut` del train reparte los empates de score de forma arbitraria, mientras que las etiquetas de 2025 se asignan por umbrales (mismo score → misma clase); el corte temporal elimina esa inconsistencia del diseño original.
+- **Techo alto por construcción (honestidad):** el target es una función determinista de las features (índice del notebook 03); el resultado demuestra que **la regla se reconstruye en un periodo no visto**, no que se predigan accidentes futuros. La persistencia (0.482) muestra lo difícil que es anticipar el año siguiente sólo con el pasado.
+- **Reproducibilidad:** ejecutado en Jupyter (contenedor `jupyter`, perfil `jupyter`), 0 errores, `random_seed=42`.
 
 
 
