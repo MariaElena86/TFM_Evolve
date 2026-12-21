@@ -88,7 +88,7 @@ El procesamiento de datos y modelado se organiza bajo la **Arquitectura Medallon
 │   └── utils/               # Logger estructurado y conectores
 ├── app/                     # Interfaces: FastAPI (api_fastapi.py) y Streamlit (main_streamlit.py)
 ├── scripts/                 # Ejecuciones repetibles: train, predict, promote, ingesta, drift...
-├── tests/                   # 57 pruebas (Pytest) con cobertura ~75 %
+├── tests/                   # 62 pruebas (Pytest) con cobertura ~75 %
 ├── Dockerfile               # Imagen de servicios (FastAPI/Streamlit/scripts)
 ├── Dockerfile.notebooks     # Imagen ligera para Jupyter
 ├── docker-compose.yml       # Orquestacion (app, api, mlflow, train, jupyter, qdrant)
@@ -257,7 +257,18 @@ curl -X POST http://localhost:8000/predict \
 ```
 
 Tambien desde el navegador: `http://localhost:8501` (Streamlit precarga los
-agregados de cualquier tramo del Gold versionado).
+agregados de cualquier tramo del Gold versionado). El panel incluye:
+
+* **Ranking de tramos criticos** (A1): tabla y grafica de barras con el
+  top-N ordenado por `score_vulnerabilidad`, con clase, carretera,
+  accidentes y proporcion nocturna de cada tramo.
+* **Filtros de la red** (A2): panel lateral con seleccion multiple de
+  vulnerabilidad, tipo de via y titularidad, mas buscador parcial de
+  tramo/carretera. Los filtros afectan al ranking y al desplegable del
+  evaluador, con contador de "N de M tramos" y aviso si el filtro vacia
+  todo (se pasa a evaluacion manual).
+* **Evaluador puntual**: el formulario original (3 conteos + 6
+  proporciones) que llama a `POST /predict`.
 
 ### 8.2 Inferencia batch (script)
 

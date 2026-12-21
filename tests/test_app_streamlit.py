@@ -1,0 +1,93 @@
+"""Tests de la app Streamlit: ranking de tramos, filtros del panel lateral y evaluador.
+
+Usa el framework `streamlit.testing.v1.AppTest`, que ejecuta el script real
+como lo haría el navegador (sin levantar servidor ni llamar a la API).
+"""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+import pandas as pd
+import pytest
+
+pytest.importorskip("streamlit")
+
+from streamlit.testing.v1 import AppTest  # noqa: E402
+
+APP = "app/main_streamlit.py"
+GOLD = "data/gold/accidentalidad_burgos_gold.csv"
+
+# AppTest resuelve las rutas relativas contra ESTE fichero (tests/), no contra el
+# cwd, así que se anclan en la raíz del repo para funcionar igual en local y en CI.
+REPO_ROOT = Path(__file__).resolve().parent.parent
+
+
+@pytest.fixture
+def app() -> AppTest:
+    """Ejecuta la app completa contra el Gold versionado."""
+    at = AppTest.from_file(str(REPO_ROOT / APP), default_timeout=30)
+    at.run()
+    assert not at.exception, f"La app falló al arrancar: {at.exception}"
+    return at
+
+
+def test_arranca_y_muestra_ranking_y_evaluador(app: AppTest) -> None:
+    """La app pinta el ranking, el selector de tramos y los campos del evaluador."""
+    assert app.subheader[0].value == "Ranking de tramos críticos"
+    assert len(app.dataframe) == 1  # la tabla del ranking
+    # Selectboxes en el cuerpo: top-N y tramo de la red.
+    assert [box.label for box in app.selectbox] == ["Tramos a mostrar", "Tramo de la red"]
+    # El evaluador conserva sus campos de entrada (3 conteos + 6 proporciones).
+    assert len(app.number_input) == 3
+    assert len(app.slider) == 6
+    assert app.button[0].label == "Evaluar vulnerabilidad"
+
+
+def test_ranking_ordenado_por_score_descendente(app: AppTest) -> None:
+    """El top-N sale ordenado de mayor a menor score_vulnerabilidad."""
+    ranking = app.dataframe[0].value
+    scores = ranking["score_vulnerabilidad"].tolist()
+    assert scores == sorted(scores, reverse=True)
+    assert len(ranking) == 10  # por defecto se muestran 10
+
+
+def test_filtro_por_vulnerabilidad_restringe_los_tramos(app: AppTest) -> None:
+    """Al elegir sólo 'Alto' el desplegable sólo ofrece tramos Alto."""
+    gold = pd.read_csv(REPO_ROOT / GOLD)
+    tramo_selectbox = app.selectbox[1]
+    assert len(tramo_selectbox.options) == len(gold)
+
+    app.sidebar.multiselect[0].set_value(["Alto"])
+    app.run()
+    assert not app.exception
+
+    visibles = set(app.selectbox[1].options)
+    alto_ids = set(gold.loc[gold["vulnerabilidad"] == "Alto", "tramo_id"])
+    assert visibles and visibles <= alto_ids
+    assert len(visibles) == len(alto_ids)
+
+
+def test_busqueda_filtra_por_carretera(app: AppTest) -> None:
+    """El buscador del panel lateral restringe a la carretera indicada."""
+    gold = pd.read_csv(REPO_ROOT / GOLD)
+    app.sidebar.text_input[0].set_value("N-234")
+    app.run()
+    assert not app.exception
+
+    visibles = set(app.selectbox[1].options)
+    # El filtro es por coincidencia parcial: "N-234" engancha también "N-234A".
+    esperados = set(gold.loc[gold["carretera"].str.contains("N-234"), "tramo_id"])
+    assert visibles == esperados
+
+
+def test_filtros_vacios_muestran_aviso(app: AppTest) -> None:
+    """Si el filtro no deja ningún tramo, se avisa y se pasa a modo manual."""
+    app.sidebar.multiselect[0].set_value([])  # ninguna vulnerabilidad
+    app.run()
+    assert not app.exception
+    assert len(app.warning) == 1
+    assert "Ningún tramo cumple los filtros" in app.warning[0].value
+    # Sin tramos filtrados no hay ranking ni desplegable: sólo el evaluador manual.
+    assert len(app.selectbox) == 0
+    assert len(app.text_input) >= 1  # el identificador manual sigue disponible

@@ -28,6 +28,21 @@ COUNT_FIELDS = [
     ("promedio_anual_acc", "Accidentes / año"),
     ("total_victimas", "Víctimas"),
 ]
+# Columnas del Gold que alimentan los filtros del panel lateral (si existen).
+FILTER_FIELDS = [
+    ("vulnerabilidad", "Vulnerabilidad"),
+    ("tipo_via", "Tipo de vía"),
+    ("titularidad_via", "Titularidad"),
+]
+RANKING_COLUMNS = [
+    "tramo_id",
+    "carretera",
+    "tipo_via",
+    "vulnerabilidad",
+    "score_vulnerabilidad",
+    "total_accidentes",
+    "pct_nocturno",
+]
 
 
 def load_segments() -> pd.DataFrame | None:
@@ -44,20 +59,85 @@ def load_segments() -> pd.DataFrame | None:
     return frame
 
 
+def apply_filters(frame: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
+    """Filtra el Gold con los widgets del panel lateral (A2).
+
+    Devuelve el subconjunto seleccionado y las opciones usadas, para poder
+    mostrar un resumen ("N de M tramos") y avisar si el filtro vacía todo.
+    """
+    st.sidebar.header("Filtros de la red")
+    selection: dict[str, list] = {}
+    for field, label in FILTER_FIELDS:
+        if field not in frame.columns:
+            continue
+        options = sorted(frame[field].dropna().unique().tolist())
+        selection[field] = st.sidebar.multiselect(label, options, default=options)
+    search = st.sidebar.text_input(
+        "Buscar tramo o carretera",
+        value="",
+        help="Filtra por coincidencia parcial (ej. N-234 o TR-015).",
+    ).strip()
+
+    mask = pd.Series(True, index=frame.index)
+    for field, chosen in selection.items():
+        mask &= frame[field].isin(chosen)
+    if search:
+        mask &= (
+            frame["tramo_id"].astype(str).str.contains(search, case=False, na=False)
+            | frame["carretera"].astype(str).str.contains(search, case=False, na=False)
+        )
+    filtered = frame[mask]
+    st.sidebar.caption(f"**{len(filtered)}** de {len(frame)} tramos")
+    return filtered, selection
+
+
 segments = load_segments()
+filtered: pd.DataFrame | None = None
+
+if segments is not None:
+    filtered, _ = apply_filters(segments)
+    if filtered.empty:
+        st.warning(
+            "Ningún tramo cumple los filtros del panel lateral; se permite la evaluación manual."
+        )
+        filtered = None
+
+# --- A1: ranking de tramos críticos (se ordena por el score del Gold) -------
+if filtered is not None:
+    st.subheader("Ranking de tramos críticos")
+    top_n = st.selectbox(
+        "Tramos a mostrar",
+        options=[10, 25, 50, 100],
+        index=0,
+        help="Ordenados por score_vulnerabilidad (de mayor a menor).",
+    )
+    ranking = filtered.sort_values(
+        ["score_vulnerabilidad", "total_accidentes"], ascending=[False, False]
+    ).head(top_n)
+    st.dataframe(
+        ranking[RANKING_COLUMNS].reset_index(drop=True),
+        hide_index=True,
+    )
+    st.bar_chart(ranking.set_index("tramo_id")["score_vulnerabilidad"])
+    st.caption(
+        "El score va de 0 a 1 y se calculó en el notebook 03 (índice por terciles "
+        "sobre los agregados 2023-2025)."
+    )
+
+# --- Evaluador puntual: precarga el tramo elegido desde el Gold -------------
 defaults: dict[str, float] = {}
 selected_tramo = None
 
-if segments is not None:
+if filtered is not None:
     selected_tramo = st.selectbox(
         "Tramo de la red",
-        options=segments["tramo_id"].tolist(),
+        options=filtered["tramo_id"].tolist(),
         index=0,
-        help="Precarga los agregados del tramo desde el Gold versionado.",
+        help="Precarga los agregados del tramo desde el Gold versionado (respeta los filtros).",
     )
     row = segments.loc[segments["tramo_id"] == selected_tramo].iloc[0]
     defaults = {field: float(row[field]) for field, _ in [*COUNT_FIELDS, *RATIO_FIELDS]}
-else:
+elif segments is None:
     st.info(
         "No se encontró `data/gold/accidentalidad_burgos_gold.csv`; "
         "introduce los agregados del tramo a mano."
