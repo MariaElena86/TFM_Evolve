@@ -28,7 +28,49 @@ Hitos 1 y 2 desarrollados sobre la capa Gold (`data/gold/accidentalidad_burgos_g
 - **Umbral a superar:** Accuracy > 0.3440 y, como métrica principal, **F1-Macro > 0.1706**. El F1 por clase del baseline es 0.5119 en Alto y 0 en Medio y Bajo: cualquier modelo supervisado que no mejore el macro no aporta valor.
 - **Nota sobre el split:** la validación cronológica descrita más abajo no es aplicable a nivel Gold, porque el dataset es un snapshot único del trienio 2023-2025 sin dimensión temporal por fila. Sería aplicable a nivel Silver (donde existe `ANYO`); el split estratificado es el que corresponde a la instrucción de esta etapa.
 
-## Validación fuera de muestra
+### Regresión logística (Etapa 4 — notebook `05_modelado_regresion_logistica.ipynb`)
+
+Segundo notebook de modelado: implementa el clasificador **`regresion_logistica`** sobre el mismo split y las mismas 9 features que el notebook 04, con pipeline `StandardScaler` + `LogisticRegression(max_iter=1500, class_weight="balanced")`. Los hiperparámetros y la semilla se leen de `config/model_config.yaml` (mismo fichero que consume `src/acciguard/models/train.py`), y un `assert` comprueba que las features coinciden con `FEATURE_COLUMNS` de `src/acciguard/features/build_features.py`.
+
+| Modelo | Accuracy | F1-Macro | Balanced Accuracy |
+|---|---|---|---|
+| `baseline_mayoritario` | 0.3440 | 0.1706 | 0.3333 |
+| **`regresion_logistica`** | **0.9280** | **0.9269** | **0.9276** |
+
+- **Recall por clase:** Bajo 1.0000, Alto 0.9535, Medio 0.8293 (la clase frontera, con 8 tramos Medio confundidos).
+- **Reproducibilidad:** las métricas del notebook coinciden exactamente con las registradas en MLflow para `regresion_logistica` (macro-F1 0.9269, balanced accuracy 0.9276), es decir, el cuaderno reproduce el entrenamiento de producción.
+- **Interpretabilidad:** los coeficientes estandarizados sitúan `pct_nocturno` como la variable con más peso (+4.538 Alto / −4.291 Bajo), seguida de `total_accidentes` y `promedio_anual_acc` (±2.31); `pct_corzo` apenas aporta (−0.018 en Alto).
+- **Comparativa:** frente al champion `arbol_decision` (0.9364) pierde 0.0095 de macro-F1, pero aporta el modelo lineal interpretable que sirve de referencia y de explicación para el Centro de Control.
+
+### Árbol de decisión (Etapa 4 — notebook `06_arbol_decision.ipynb`)
+
+Tercer notebook de modelado: `DecisionTreeClassifier(max_depth=8, class_weight="balanced")` con la configuración leída de `config/model_config.yaml`, el mismo split estratificado y las mismas 9 features (validadas con `assert` contra `FEATURE_COLUMNS`).
+
+| Modelo | Accuracy | F1-Macro | Balanced Accuracy |
+|---|---|---|---|
+| `baseline_mayoritario` | 0.3440 | 0.1706 | 0.3333 |
+| `regresion_logistica` (nb 05) | 0.9280 | 0.9269 | 0.9276 |
+| **`arbol_decision`** | **0.9360** | **0.9364** | **0.9357** |
+
+- **Recall por clase:** Alto 0.9535, Medio 0.9512, Bajo 0.9024 (4 tramos Bajo confundidos con Medio).
+- **Reproducibilidad:** F1-Macro 0.9364 idéntico al registrado en MLflow para `arbol_decision`.
+- **Interpretabilidad:** incluye el diagrama del árbol (profundidad ≤ 3 visualizada) y la importancia Gini por feature.
+
+### Random Forest (Etapa 4 — notebook `07_random_forest.ipynb`)
+
+Cuarto notebook de modelado: `RandomForestClassifier(n_estimators=300, max_depth=12, class_weight="balanced")` desde `config/model_config.yaml`, mismo split y features que el resto de candidatos.
+
+| Modelo | Accuracy | F1-Macro | Balanced Accuracy |
+|---|---|---|---|
+| `baseline_mayoritario` | 0.3440 | 0.1706 | 0.3333 |
+| `arbol_decision` (nb 06) | 0.9360 | 0.9364 | 0.9357 |
+| **`random_forest`** | **0.9280** | **0.9280** | **0.9276** |
+
+- **Recall por clase:** Alto 0.9535, Medio 0.9024, Bajo 0.9268.
+- **Reproducibilidad:** F1-Macro 0.9280 idéntico al registrado en MLflow para `random_forest`.
+- **Interpretabilidad:** importancia promediada de features sobre los 300 árboles.
+
+
 
 - Holdout cronológico: el periodo más reciente se reserva para test y no participa en el ajuste de preprocesado.
 - Evaluación adicional recomendada: holdout por carretera/tramo para medir generalización espacial.

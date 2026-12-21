@@ -2,8 +2,11 @@ name: CI/CD
 
 on:
   push:
-    branches: [main, "feature/**"]
+    branches: [main, develop, "feature/**"]
   pull_request:
+  # Revisión semanal automática (calidad + puertas) aunque no haya cambios.
+  schedule:
+    - cron: "0 6 * * 1"
 
 permissions:
   contents: read
@@ -18,9 +21,28 @@ jobs:
           python-version: "3.11"
           cache: pip
       - run: python -m pip install --upgrade pip
-      - run: pip install -e ".[test]"
-      - run: ruff check src app scripts tests
-      - run: pytest -q
+      - run: pip install -e ".[test]" pip-audit detect-secrets
+
+      - name: Lint (ruff)
+        run: ruff check src app scripts tests
+
+      - name: Tests con cobertura (umbral 50 %)
+        run: pytest -q --cov=acciguard --cov-report=term-missing --cov-fail-under=50
+
+      - name: Auditoría de dependencias (pip-audit)
+        run: pip-audit -r requirements.txt --progress-spinner off
+
+      - name: Escaneo de secretos (detect-secrets)
+        run: |
+          detect-secrets scan $(git ls-files) --exclude-files '\.secrets\.baseline$' > /tmp/baseline.json
+          project() {
+            jq -S '[.results | to_entries[] | .key as $f | .value[] |
+                    {file: $f, type: .type, secret: .hashed_secret}] | sort_by(.file, .type, .secret)' "$1"
+          }
+          diff <(project .secrets.baseline) <(project /tmp/baseline.json)
+
+      - name: Integridad de los datos versionados (manifiesto)
+        run: python scripts/build_data_manifest.py --check
 
   publish-image:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'

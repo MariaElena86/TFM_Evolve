@@ -1,7 +1,8 @@
 """Genera data/bronze/diccionario_datos_acc_animales.csv consolidando todas
 las hojas del diccionario de datos Diccionario_Tabla_Acc_Animales-2025.xlsx."""
-import pandas as pd
 from pathlib import Path
+
+import pandas as pd
 
 ROOT = Path.cwd()
 SRC = ROOT / "data/raw/Diccionario_Tabla_Acc_Animales-2025.xlsx"

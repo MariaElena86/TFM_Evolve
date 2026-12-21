@@ -27,6 +27,8 @@ La provincia de Burgos es una de las zonas de Espana con mayor siniestralidad pr
 * **Impacto de la Nocturnidad:** El **57.0%** de los accidentes ocurren en horario nocturno o crepuscular (entre las 20:00 h y las 07:00 h), concentrando su pico maximo entre las 20:00 h y las 23:00 h.
 * **Siniestralidad por Via:** Las carreteras convencionales aglutinan el **92.5%** de los accidentes, destacando la **N-234** (637 accidentes), **CL-629** (334), **N-1** (312), **A-1** (264) y **N-623** / **N-122** (249).
 
+> El detalle completo, con graficas ejecutadas, esta en [`notebooks/01_eda_bronze.ipynb`](notebooks/01_eda_bronze.ipynb).
+
 ---
 
 ## 4. Arquitectura del Sistema y Flujo Medallon
@@ -43,10 +45,11 @@ El procesamiento de datos y modelado se organiza bajo la **Arquitectura Medallon
       [ Silver (Clean Data) ] ──> Limpieza, tipado ISO, geolocalizacion por tramos y recodificacion de especies/nocturnidad
                 │
                 ▼
-      [ Gold (Model-Ready) ] ──> Dataset agregado por (Tramo, Condicion) con calculo del indice de vulnerabilidad (Suma Ponderada)
+      [ Gold (Model-Ready) ] ──> Dataset agregado por tramo con calculo del indice de vulnerabilidad (Suma Ponderada)
                 │
-                ├──> [ MLflow Experiment Tracking ]
-                ├──> [ FastAPI Service Backend ]
+                ├──> [ MLflow Experiment Tracking + Model Registry ]
+                ├──> [ FastAPI Service Backend (inferencia online) ]
+                ├──> [ scripts/predict.py (inferencia batch) ]
                 └──> [ Streamlit Interactive Dashboard ]
 ```
 
@@ -56,30 +59,43 @@ El procesamiento de datos y modelado se organiza bajo la **Arquitectura Medallon
 
 ```text
 .
-├── .github/workflows/       # Pipelines de CI/CD (pytest, linting)
-├── config/                  # Archivos YAML de configuracion (rutas, provincias, parametros)
-├── data/                    # Almacenamiento Medallon (Bronze, Silver, Gold) [ignorado en Git]
-├── docs/entregas/           # Entregables oficiales del Master
-│   ├── 01_ideas_producto.md
-│   ├── 02_datos_y_preparacion.md
-│   └── 03_machine_learning.md
-├── notebooks/               # Cuadernos Jupyter para EDA y experimentacion
+├── .github/workflows/       # CI/CD: lint, tests+cobertura, pip-audit, detect-secrets, smoke training, release
+├── .secrets.baseline        # Baseline de detect-secrets (gates de secretos)
+├── config/                  # YAML de configuracion (rutas, modelo, drift baseline)
+├── data/                    # Capas Medallon [bronze/silver/raw/processed ignorados en Git]
+│   ├── gold/accidentalidad_burgos_gold.csv   # Snapshot versionado del dataset de modelado
+│   └── manifest.sha256                       # Catalogo de hashes de integridad
+├── docs/
+│   ├── model_card.md        # Ficha del modelo (metricas, datos, limitaciones, uso previsto)
+│   ├── operacion.md         # Despliegue, monitorizacion, drift y reentrenamiento
+│   └── entregas/            # Entregables oficiales del Master
+├── notebooks/               # Cuadernos Jupyter (fuera del paquete), todos ejecutados
 │   ├── 00_ingesta_raw_a_bronze.ipynb
 │   ├── 01_eda_bronze.ipynb
 │   ├── 02_transformacion_silver.ipynb
 │   ├── 03_features_gold.ipynb
-│   └── 04_modelado_ml.ipynb
-├── src/                     # Codigo fuente modular en Python
+│   ├── 04_modelado_ml.ipynb
+│   ├── 05_modelado_regresion_logistica.ipynb
+│   ├── 06_arbol_decision.ipynb
+│   └── 07_random_forest.ipynb
+├── src/acciguard/           # Codigo reutilizable (src layout)
 │   ├── data/                # Ingesta y ETL Medallon
-│   ├── features/            # Feature engineering y calculo del Target
-│   ├── models/              # Entrenamiento y evaluacion de modelos
-│   └── utils/               # Conectores y logging
-├── app/                     # Interfaces de usuario y API (Streamlit UI y FastAPI Backend)
-├── tests/                   # Pruebas unitarias e integracion con Pytest
-├── Dockerfile               # Configuracion del contenedor de la aplicacion
-├── docker-compose.yml       # Orquestacion de servicios (Streamlit, FastAPI, MLflow)
-├── requirements.txt         # Dependencias de Python
-└── README.md                # Documentacion principal del proyecto
+│   ├── features/            # Feature engineering y target
+│   ├── models/              # Entrenamiento, evaluacion y prediccion
+│   ├── observability/       # Logging JSON, metricas derivadas y drift
+│   ├── agents/              # Extensiones opcionales de recuperacion
+│   ├── cli.py               # Punto de entrada empaquetado (`acciguard ...`)
+│   └── utils/               # Logger estructurado y conectores
+├── app/                     # Interfaces: FastAPI (api_fastapi.py) y Streamlit (main_streamlit.py)
+├── scripts/                 # Ejecuciones repetibles: train, predict, promote, ingesta, drift...
+├── tests/                   # 57 pruebas (Pytest) con cobertura ~75 %
+├── Dockerfile               # Imagen de servicios (FastAPI/Streamlit/scripts)
+├── Dockerfile.notebooks     # Imagen ligera para Jupyter
+├── docker-compose.yml       # Orquestacion (app, api, mlflow, train, jupyter, qdrant)
+├── pyproject.toml           # Paquete, entry points, cobertura y lint
+├── requirements.txt         # Dependencias con rangos verificados
+├── requirements.lock.txt    # Versiones exactas usadas en la imagen (entorno reproducible)
+└── README.md                # Documentacion principal
 ```
 
 ---
@@ -90,22 +106,56 @@ El procesamiento de datos y modelado se organiza bajo la **Arquitectura Medallon
 
 ```bash
 # 1. Clonar el repositorio
-git clone <URL_REPOSITORIO>
-cd acciguard-burgos
+git clone https://github.com/MariaElena86/TFM_Evolve.git
+cd TFM_Evolve
 
-# 2. Configurar variables de entorno
+# 2. Configurar variables de entorno (opcional: todos los valores por defecto funcionan)
 cp .env.example .env
 
 # 3. Construir y levantar los contenedores
-docker-compose up --build
+docker compose up --build
 ```
 
-**Acceso a los Servicios:**
-* Streamlit Frontend: http://localhost:8501
-* FastAPI Backend: http://localhost:8000/docs
-* MLflow Tracking Server: http://localhost:5000
+**Imagenes que corren:**
 
----
+| Imagen | Contenedor | Servicio | Puerto |
+| --- | --- | --- | --- |
+| `acciguard:local` | `api` | FastAPI (`uvicorn app.api_fastapi:app`) | `localhost:8000` |
+| `acciguard:local` | `app` | Streamlit (`streamlit run app/main_streamlit.py`) | `localhost:8501` |
+| `acciguard:local` | `train` | Entrenamiento (perfil `training`) | — |
+| `ghcr.io/mlflow/mlflow:v3.18.1` | `mlflow` | Tracking server + Model Registry | `localhost:5000` |
+| `acciguard-notebooks:local` | `jupyter` | Jupyter Lab (perfil `jupyter`) | `localhost:8888` |
+| `qdrant/qdrant:v1.12.1` | `qdrant` | Vector store (perfil `genai`) | `localhost:6333` |
+
+```bash
+docker compose --profile training run --rm train   # entrenar
+docker compose --profile jupyter up -d             # Jupyter Lab
+```
+
+**URLs desde el navegador del host** (los puertos se publican sólo en
+`127.0.0.1`, es decir, sólo cargan en esta máquina):
+
+| Servicio | URL | Notas |
+| --- | --- | --- |
+| Streamlit | `http://localhost:8501` | interfaz de priorización |
+| API FastAPI | `http://localhost:8000/docs` | Swagger; también `GET /health` y `POST /predict` |
+| MLflow | `http://localhost:5000` | tracking server + Model Registry |
+| Jupyter Lab | `http://localhost:8888` | exige `docker compose --profile jupyter up -d` |
+| Qdrant | `http://localhost:6333` | exige `--profile genai` (opcional) |
+
+> **`http://api:8000` no carga en el navegador** (`ERR_NAME_NOT_RESOLVED`):
+> `api` es el nombre del servicio **dentro de la red de Docker**, que es
+> como `docker-compose.yml` lo referencia como `API_URL` del contenedor
+> `app`. Fuera de Docker se usa siempre `http://localhost:8000`.
+
+El `Dockerfile` define `HEALTHCHECK` contra `GET /health`, y `docker-compose.yml`
+lo repite para `api`, `app` (Streamlit `/_stcore/health`), `mlflow` y `jupyter`;
+el perfil `training` espera a que MLflow este sano antes de entrenar.
+
+> **Nota MLflow 3.x:** el servidor valida el `Host` header (proteccion
+> anti DNS-rebinding). `docker-compose.yml` fija
+> `MLFLOW_SERVER_ALLOWED_HOSTS` para admitir `mlflow:5000` (red interna) y
+> `localhost:5000` (navegador).
 
 ### Opcion B: Ejecucion Local en Python
 
@@ -114,19 +164,269 @@ docker-compose up --build
 python -m venv .venv
 source .venv/bin/activate  # En Windows: .venv\Scripts\activate
 
-# 2. Instalar dependencias
-pip install -r requirements.txt
+# 2. Instalar el proyecto (editable) y dependencias
+python -m pip install --upgrade pip
+python -m pip install -e ".[test]"
 
-# 3. Ejecutar la suite de pruebas
-pytest tests/
+# 3. Ejecutar la suite de pruebas (con cobertura)
+pytest -q --cov=acciguard --cov-report=term-missing
 
-# 4. Iniciar la aplicacion Streamlit
+# 4. Lint
+ruff check src app scripts tests
+
+# 5. Iniciar la aplicacion Streamlit
 streamlit run app/main_streamlit.py
 ```
 
+> `pip install -e .` es imprescindible: `tests/`, `scripts/` y los notebooks
+> importan el paquete `acciguard`.
+
 ---
 
-## 7. Licencia y Autoria
+## 7. Entrenar el modelo
 
-* **Proyecto:** Trabajo Final de Master (TFM) - Master en Ciencia de Datos e Inteligencia Artificial.
-* **Licencia:** Licencia Abierta MIT.
+**Tipo de ejecucion:** entrenamiento por lotes (batch), reproducible y con
+semilla fija (`random_seed: 42`).
+
+```bash
+# Entrena los 4 candidatos sobre el Gold versionado y los registra en MLflow
+python scripts/train.py --data-path data/gold/accidentalidad_burgos_gold.csv
+
+# Equivalente con el paquete instalado
+acciguard train --data-path data/gold/accidentalidad_burgos_gold.csv
+
+# En Docker (perfil training)
+docker compose --profile training run --rm train
+```
+
+**Que produce:**
+
+* Un run raiz `acciguard-model-comparison` con los parametros del experimento
+  (`dataset_sha256`, `split_strategy`, `feature_columns`, `random_seed`, ...)
+  y la metrica `best_test_macro_f1`.
+* Cuatro runs anidados (`baseline_mayoritario`, `regresion_logistica`,
+  `arbol_decision`, `random_forest`) con metricas comparables:
+  `test_macro_f1`, `test_balanced_accuracy` y `test_recall_*`.
+* Artefactos por candidato: `evaluation/evaluation.json`,
+  `plots/confusion_matrix.png`, `reports/run_summary.md`, `model/` (con
+  **firma** e `input_example`) y, en el raiz, `reports/model_comparison.csv`.
+
+**Registro y promocion del modelo** (ver seccion 13):
+
+```bash
+# 1. Registrar la candidata y asignar el alias `challenger`
+python scripts/promote_model.py --run-id <RUN_ID>
+
+# 2. Tras revision humana, comparar con el champion y promover
+python scripts/promote_model.py --run-id <RUN_ID> --promote-to-champion --confirm-reviewed
+```
+
+La primera version registrada se marca ademas como **baseline**. La promocion
+**compara** `test_macro_f1` de la candidata contra la del `champion` actual y
+se niega si no la supera (usal `--force` para forzarla). La decision es
+**manual**: no hay despliegue automatico a produccion.
+
+---
+
+## 8. Obtener una prediccion
+
+### 8.1 Inferencia online (API REST)
+
+```bash
+# Arrancar la API (o usar el contenedor `api` de docker compose)
+uvicorn app.api_fastapi:app --port 8000
+
+# Comprobacion de salud
+curl http://localhost:8000/health
+
+# Prediccion con un tramo de ejemplo
+curl -X POST http://localhost:8000/predict \
+  -H "Content-Type: application/json" \
+  -d '{
+    "tramo_id": "TR-001",
+    "total_accidentes": 42,
+    "promedio_anual_acc": 14.0,
+    "pct_nocturno": 0.57,
+    "pct_cinegetico": 0.97,
+    "pct_corzo": 0.66,
+    "pct_jabali": 0.24,
+    "pct_meses_criticos": 0.31,
+    "total_victimas": 8,
+    "pct_victimas": 0.19
+  }'
+```
+
+Tambien desde el navegador: `http://localhost:8501` (Streamlit precarga los
+agregados de cualquier tramo del Gold versionado).
+
+### 8.2 Inferencia batch (script)
+
+```bash
+# input.json puede contener un objeto o una lista de tramos
+python scripts/predict.py --input input.json --model-uri models:/AcciGuardVulnerabilidad@champion
+acciguard predict --input input.json
+```
+
+### 8.3 Contrato de la API
+
+| Metodo | Ruta | Entrada | Salida | Errores |
+| --- | --- | --- | --- | --- |
+| `GET` | `/health` | — | `{"status": "ok", "service": "acciguard-api"}` | — |
+| `GET` | `/metrics` | — | Volumen, tasa de error y latencia p50/p95 por endpoint | — |
+| `POST` | `/predict` | `RoadSegment` (ver abajo) | `PredictionResponse` | `422` entrada invalida, `503` modelo no disponible |
+
+`RoadSegment` (pydantic, `extra="forbid"`):
+
+| Campo | Tipo | Restriccion |
+| --- | --- | --- |
+| `tramo_id` | `str` | `min_length=1` |
+| `total_accidentes` | `int` | `>= 0` |
+| `promedio_anual_acc` | `float` | `>= 0` |
+| `pct_nocturno`, `pct_cinegetico`, `pct_corzo`, `pct_jabali`, `pct_meses_criticos`, `pct_victimas` | `float` | `0 <= x <= 1` |
+| `total_victimas` | `int` | `>= 0` |
+
+`PredictionResponse`:
+
+```json
+{
+  "tramo_id": "TR-001",
+  "vulnerability_class": "Alto",
+  "probabilities": {"Alto": 0.61, "Medio": 0.27, "Bajo": 0.12},
+  "model_uri": "models:/AcciGuardVulnerabilidad@champion"
+}
+```
+
+Documentacion interactiva: `http://localhost:8000/docs` (Swagger).
+
+---
+
+## 9. Tipo de inferencia
+
+**Predominantemente online**, con una via batch de apoyo:
+
+* **Online:** `POST /predict` en FastAPI, modelo cargado desde el Model Registry
+  (`models:/AcciGuardVulnerabilidad@champion`) con cache, un unico archivo
+  (`app/api_fastapi.py`). Es la via que consume Streamlit.
+* **Batch:** `scripts/predict.py` (o `acciguard predict`) para puntuar un JSON
+  con uno o varios tramos sin levantar el servidor.
+
+No hay inferencia programada ni streaming.
+
+---
+
+## 10. Arquitectura desplegada
+
+| Servicio | Donde corre | Imagen | Puerto | Health check |
+| --- | --- | --- | --- | --- |
+| API FastAPI | Docker (`docker compose up`) | `acciguard:local` | 8000 | `GET /health` (Dockerfile + compose) |
+| Dashboard Streamlit | Docker | `acciguard:local` | 8501 | `GET /_stcore/health` (compose) |
+| MLflow tracking + registry | Docker | `ghcr.io/mlflow/mlflow:v3.18.1` | 5000 | `GET /health` |
+| Entrenamiento | Docker, perfil `training` (manual) | `acciguard:local` | — | — |
+| Jupyter Lab | Docker, perfil `jupyter` | `acciguard-notebooks:local` | 8888 | `GET /api` |
+| Qdrant | Docker, perfil `genai` | `qdrant/qdrant:v1.12.1` | 6333 | — |
+
+Todo corre **localmente con Docker Compose**: no hay orquestador (Kubernetes)
+ni despliegue remoto. El detalle operativo, la verificacion del despliegue y
+la estrategia de reentrenamiento estan en [`docs/operacion.md`](docs/operacion.md).
+
+---
+
+## 11. Artefactos y metadatos
+
+Ademas del propio modelo, cada ejecucion deja:
+
+| Artefacto | Donde | Contenido |
+| --- | --- | --- |
+| Runs de MLflow | `mlruns/` + `sqlite:///mlflow.db` | Params, metricas, tags, duracion y estado de cada run |
+| Informe de evaluacion | `evaluation/evaluation.json` | Macro F1, balanced accuracy, recall/precision/F1 por clase, matriz de confusion |
+| Grafica | `plots/confusion_matrix.png` | Matriz de confusion del candidato |
+| Informe markdown | `reports/run_summary.md` | Resumen legible del run y sus metricas |
+| Comparativa | `reports/model_comparison.csv` | Metricas de los 4 candidatos en una tabla |
+| Modelo versionado | `model/MLmodel`, `model/model.pkl` | **Firma** (esquema entrada/salida), `input_example`, `requirements.txt` |
+| Version de datos | `data/manifest.sha256` + param `dataset_sha256` | SHA-256 del dataset usado en cada entrenamiento |
+| Logs estructurados | stdout (JSON por linea) | `timestamp`, `level`, `logger`, `message` + campos extra (`endpoint`, `latency_ms`, `tramo_id`...) |
+| Metricas de inferencia | `GET /metrics` | Volumen, errores y latencia p50/p95 por endpoint |
+| Baseline de drift | `config/drift_baseline.json` | Distribucion de referencia de las 9 features |
+| Lockfile | `requirements.lock.txt` | Versiones exactas congeladas desde la imagen Docker |
+| Paquete distribuible | `python -m build` → `dist/*.whl` | Wheel del paquete `acciguard` |
+
+---
+
+## 12. Model card
+
+La ficha completa del modelo (metricas, datos de entrenamiento, features,
+limitaciones y uso previsto) esta en **[`docs/model_card.md`](docs/model_card.md)**.
+Las metricas vigentes se consultan en MLflow (`http://localhost:5000`,
+experimento `acciguard-burgos`).
+
+---
+
+## 13. CI/CD, calidad y promocion
+
+`.github/workflows/ci-cd.yml` ejecuta en cada PR y en cada push a `main` /
+`feature/**`:
+
+1. `ruff check src app scripts tests` (lint).
+2. `pytest --cov=acciguard --cov-fail-under=50` (tests + **cobertura minima 50 %**).
+3. `pip-audit -r requirements.txt` (**seguridad de dependencias**).
+4. `detect-secrets` contra `.secrets.baseline` (**escaneo de secretos**).
+5. Verificacion de `data/manifest.sha256` con `build_data_manifest.py --check`
+   (**integridad de datos**: hash de cada capa presente y del Gold versionado).
+
+Cualquier paso en rojo deja el run en rojo y **bloquea** el job
+`publish-image`, que solo publica la imagen en `ghcr.io` desde `main`.
+
+`.github/workflows/model-pipeline.yml` ejecuta ademas un **smoke test de
+entrenamiento** completo (`scripts/train.py` sobre el Gold versionado).
+
+`.github/workflows/release.yml` (**manual**, `workflow_dispatch`) publica la
+version en **PyPI** y **Docker Hub**; requiere configurar los secretos
+`PYPI_API_TOKEN`, `DOCKERHUB_USERNAME` y `DOCKERHUB_TOKEN` en el repositorio
+(ver cabecera del fichero). Sin ellos el paso de login/upload falla, que es
+el comportamiento esperado hasta que el propietario los defina.
+
+**Flujo de ramas** (detalle en [`CONTRIBUTING.md`](CONTRIBUTING.md)):
+
+```text
+main ──► feature/<nombre> ──► pull request ──► checks en verde ──► merge en main
+                │
+                └── develop (integration branch, opcional)
+```
+
+**Promocion del modelo (manual y documentada):**
+
+```bash
+python scripts/promote_model.py --run-id <RUN_ID>                        # → alias `challenger`
+python scripts/promote_model.py --run-id <RUN_ID> \
+    --promote-to-champion --confirm-reviewed                             # → alias `champion`
+```
+
+* La **v1** se marca como `baseline`.
+* Antes de promover, el script **compara** `test_macro_f1` de la candidata con
+  la del `champion` y se niega si no mejora (`--force` para forzar).
+* La promocion es **manual**: exige `--confirm-reviewed` (revision humana) y
+  no existe job automatico que asigne `champion`.
+
+---
+
+## 14. Operacion, monitorizacion y reentrenamiento
+
+Guia completa en **[`docs/operacion.md`](docs/operacion.md)**. Resumen:
+
+* **Despliegue:** `docker compose up --build`; verificacion con `docker compose ps`
+  y `curl localhost:8000/health` (evidencia en `docs/operacion.md`).
+* **Logging:** cada peticion escribe una linea JSON con timestamp, nivel,
+  endpoint, estado y latencia.
+* **Metricas:** `GET /metrics` agrega volumen, tasa de error y percentiles de latencia.
+* **Drift:** `python scripts/check_drift.py --data <dataset>` calcula el PSI por
+  feature frente a `config/drift_baseline.json` y **alerta** por encima de 0.2.
+* **Reentrenamiento:** ver seccion 4 de `docs/operacion.md` (criterios,
+  cadencia anual con los microdatos de la DGT y disparador por drift).
+
+---
+
+## 15. Licencia y Autoria
+
+* **Proyecto:** Trabajo Fin de Master (TFM) - Master en Ciencia de Datos e Inteligencia Artificial.
+* **Licencia:** [MIT](LICENSE).
+* **Contribuir:** ver [CONTRIBUTING.md](CONTRIBUTING.md).
