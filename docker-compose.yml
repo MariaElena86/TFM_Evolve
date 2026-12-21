@@ -7,6 +7,11 @@ services:
       - "127.0.0.1:8501:8501"
     environment:
       API_URL: http://api:8000
+    # El Gold versionado, en solo-lectura (mismo patrón que api/train): sin este
+    # montaje la app no ve el CSV dentro de la imagen (.dockerignore excluye
+    # data/gold/*) y arranca en modo "introduce los datos a mano".
+    volumes:
+      - ./data/gold:/app/data/gold:ro
     # El HEALTHCHECK del Dockerfile apunta a :8000 (FastAPI); Streamlit corre en :8501.
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8501/_stcore/health', timeout=3)"]
