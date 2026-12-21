@@ -1,4 +1,4 @@
-"""Tests de la app Streamlit: ranking de tramos, filtros del panel lateral y evaluador.
+"""Tests de la app Streamlit: ranking de tramos, filtros, mapa esquemático y evaluador.
 
 Usa el framework `streamlit.testing.v1.AppTest`, que ejecuta el script real
 como lo haría el navegador (sin levantar servidor ni llamar a la API).
@@ -32,12 +32,22 @@ def app() -> AppTest:
     return at
 
 
+def tramo_box(at: AppTest):
+    """Selector del evaluador, buscado por etiqueta (los índices cambian al añadir secciones)."""
+    return next(box for box in at.selectbox if box.label == "Tramo de la red")
+
+
 def test_arranca_y_muestra_ranking_y_evaluador(app: AppTest) -> None:
-    """La app pinta el ranking, el selector de tramos y los campos del evaluador."""
+    """La app pinta el ranking, el mapa, el selector de tramos y el evaluador."""
     assert app.subheader[0].value == "Ranking de tramos críticos"
+    assert app.subheader[1].value == "Mapa esquemático de la red"
     assert len(app.dataframe) == 1  # la tabla del ranking
-    # Selectboxes en el cuerpo: top-N y tramo de la red.
-    assert [box.label for box in app.selectbox] == ["Tramos a mostrar", "Tramo de la red"]
+    # Selectboxes en el cuerpo: top-N, carretera del mapa y tramo de la red.
+    assert [box.label for box in app.selectbox] == [
+        "Tramos a mostrar",
+        "Carretera del mapa",
+        "Tramo de la red",
+    ]
     # El evaluador conserva sus campos de entrada (3 conteos + 6 proporciones).
     assert len(app.number_input) == 3
     assert len(app.slider) == 6
@@ -55,14 +65,13 @@ def test_ranking_ordenado_por_score_descendente(app: AppTest) -> None:
 def test_filtro_por_vulnerabilidad_restringe_los_tramos(app: AppTest) -> None:
     """Al elegir sólo 'Alto' el desplegable sólo ofrece tramos Alto."""
     gold = pd.read_csv(REPO_ROOT / GOLD)
-    tramo_selectbox = app.selectbox[1]
-    assert len(tramo_selectbox.options) == len(gold)
+    assert len(tramo_box(app).options) == len(gold)
 
     app.sidebar.multiselect[0].set_value(["Alto"])
     app.run()
     assert not app.exception
 
-    visibles = set(app.selectbox[1].options)
+    visibles = set(tramo_box(app).options)
     alto_ids = set(gold.loc[gold["vulnerabilidad"] == "Alto", "tramo_id"])
     assert visibles and visibles <= alto_ids
     assert len(visibles) == len(alto_ids)
@@ -75,10 +84,24 @@ def test_busqueda_filtra_por_carretera(app: AppTest) -> None:
     app.run()
     assert not app.exception
 
-    visibles = set(app.selectbox[1].options)
+    visibles = set(tramo_box(app).options)
     # El filtro es por coincidencia parcial: "N-234" engancha también "N-234A".
     esperados = set(gold.loc[gold["carretera"].str.contains("N-234"), "tramo_id"])
     assert visibles == esperados
+
+
+def test_mapa_esquematico_presente_y_filtrable(app: AppTest) -> None:
+    """El mapa muestra su selector por defecto y respeta los filtros laterales."""
+    road_box = next(b for b in app.selectbox if b.label == "Carretera del mapa")
+    assert road_box.options[0] == "Top 20 por volumen de accidentes"
+    n_antes = len(road_box.options)
+
+    app.sidebar.multiselect[0].set_value(["Alto"])  # sólo tramos Alto
+    app.run()
+    assert not app.exception
+
+    road_box = next(b for b in app.selectbox if b.label == "Carretera del mapa")
+    assert 1 < len(road_box.options) <= n_antes
 
 
 def test_filtros_vacios_muestran_aviso(app: AppTest) -> None:

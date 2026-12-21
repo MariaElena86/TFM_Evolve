@@ -1,6 +1,7 @@
 import os
 from pathlib import Path
 
+import altair as alt
 import pandas as pd
 import requests
 import streamlit as st
@@ -123,6 +124,71 @@ if filtered is not None:
         "El score va de 0 a 1 y se calculó en el notebook 03 (índice por terciles "
         "sobre los agregados 2023-2025)."
     )
+
+# --- A3: mapa esquemático de la red (Altair, sin dependencias nuevas) -------
+# Cada carretera es una línea horizontal; cada tramo un segmento entre sus km
+# (parseados del tramo_id, p. ej. N234_KM460_470 → 460-470) coloreado por clase.
+if filtered is not None:
+    st.subheader("Mapa esquemático de la red")
+    kms = filtered["tramo_id"].str.extract(r"_KM(\d+)_(\d+)$")
+    mapa = filtered.assign(km_inicio=kms[0], km_fin=kms[1]).dropna(
+        subset=["km_inicio", "km_fin"]
+    )
+    if mapa.empty:
+        st.info("Ningún tramo del filtro actual tiene kilómetro parseable.")
+    else:
+        road_options = ["Top 20 por volumen de accidentes", *sorted(mapa["carretera"].unique())]
+        road_sel = st.selectbox("Carretera del mapa", options=road_options, key="mapa_carretera")
+        if road_sel == road_options[0]:
+            top = (
+                mapa.groupby("carretera")["total_accidentes"]
+                .sum()
+                .sort_values(ascending=False)
+                .head(20)
+                .index
+            )
+            view = mapa[mapa["carretera"].isin(top)]
+        else:
+            view = mapa[mapa["carretera"] == road_sel]
+        # Orden de las carreteras: de mayor a menor score medio
+        order = (
+            view.groupby("carretera")["score_vulnerabilidad"]
+            .mean()
+            .sort_values(ascending=False)
+            .index.tolist()
+        )
+        chart = (
+            alt.Chart(view)
+            .mark_bar()
+            .encode(
+                x=alt.X("km_inicio:Q", title="kilómetro", scale=alt.Scale(zero=True)),
+                x2="km_fin:Q",
+                y=alt.Y("carretera:N", title=None, sort=order),
+                color=alt.Color(
+                    "vulnerabilidad:N",
+                    title="Vulnerabilidad",
+                    scale=alt.Scale(
+                        domain=["Bajo", "Medio", "Alto"],
+                        range=["#2e7d32", "#f9a825", "#c62828"],
+                    ),
+                ),
+                tooltip=[
+                    alt.Tooltip("tramo_id", title="Tramo"),
+                    alt.Tooltip("carretera", title="Carretera"),
+                    alt.Tooltip("km_inicio:Q", title="Desde km"),
+                    alt.Tooltip("km_fin:Q", title="Hasta km"),
+                    alt.Tooltip("vulnerabilidad", title="Clase"),
+                    alt.Tooltip("score_vulnerabilidad:Q", title="Score", format=".3f"),
+                    alt.Tooltip("total_accidentes:Q", title="Accidentes"),
+                ],
+            )
+            .properties(height=max(160, len(order) * 26))
+        )
+        st.altair_chart(chart)
+        st.caption(
+            f"{len(view)} tramos en {len(order)} carreteras · respeta los filtros del panel "
+            "lateral · la cartografía geográfica real (trazados IGN) queda como mejora futura."
+        )
 
 # --- Evaluador puntual: precarga el tramo elegido desde el Gold -------------
 defaults: dict[str, float] = {}

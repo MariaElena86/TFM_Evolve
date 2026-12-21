@@ -268,6 +268,11 @@ agregados de cualquier tramo del Gold versionado). El panel incluye:
   tramo/carretera. Los filtros afectan al ranking y al desplegable del
   evaluador, con contador de "N de M tramos" y aviso si el filtro vacia
   todo (se pasa a evaluacion manual).
+* **Mapa esquematico de la red** (A3): cada carretera es una linea
+  horizontal y cada tramo un segmento entre sus km (parseados del
+  `tramo_id`) coloreado por clase con tooltip. Vista por defecto "Top 20
+  por volumen" o carretera concreta; respeta los filtros. La cartografia
+  geografica real (trazados IGN) queda como mejora futura.
 * **Evaluador puntual**: el formulario original (3 conteos + 6
   proporciones) que llama a `POST /predict`.
 
