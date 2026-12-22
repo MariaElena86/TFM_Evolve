@@ -1,4 +1,4 @@
-"""Tests de la app Streamlit: ranking, filtros, mapa real, mapa esquemático y evaluador.
+"""Tests de la app Streamlit: mapa real, ranking, filtros, mapa esquemático y evaluador.
 
 Usa el framework `streamlit.testing.v1.AppTest`, que ejecuta el script real
 como lo haría el navegador (sin levantar servidor ni llamar a la API).
@@ -62,15 +62,16 @@ def tramo_box(at: AppTest):
 
 
 def test_arranca_y_muestra_ranking_y_evaluador(app: AppTest) -> None:
-    """La app pinta el ranking, los dos mapas, el selector y el evaluador."""
-    assert app.subheader[0].value == "Ranking de tramos críticos"
-    assert app.subheader[1].value == "Mapa real de la red (OpenStreetMap)"
+    """La app pinta el mapa real primero, luego el ranking y el evaluador."""
+    # Orden de la página: mapa real arriba, ranking debajo, esquemático al final.
+    assert app.subheader[0].value == "Mapa real de la red (OpenStreetMap)"
+    assert app.subheader[1].value == "Ranking de tramos críticos"
     assert app.subheader[2].value == "Mapa esquemático de la red"
     assert len(app.dataframe) == 1  # la tabla del ranking
-    # Selectboxes en el cuerpo: top-N, los dos mapas y el tramo del evaluador.
+    # Selectboxes en el cuerpo: el mapa real, el top-N, el mapa y el evaluador.
     assert [box.label for box in app.selectbox] == [
-        "Tramos a mostrar",
         "Carretera del mapa real",
+        "Tramos a mostrar",
         "Carretera del mapa",
         "Tramo de la red",
     ]
@@ -83,9 +84,15 @@ def test_arranca_y_muestra_ranking_y_evaluador(app: AppTest) -> None:
 def test_ranking_ordenado_por_score_descendente(app: AppTest) -> None:
     """El top-N sale ordenado de mayor a menor score_vulnerabilidad."""
     ranking = app.dataframe[0].value
-    scores = ranking["score_vulnerabilidad"].tolist()
+    scores = ranking["Score (0-1)"].tolist()
     assert scores == sorted(scores, reverse=True)
     assert len(ranking) == 10  # por defecto se muestran 10
+    # Las cifras de contexto del ranking: tramos, accidentes y score máximo.
+    assert [m.label for m in app.metric] == [
+        "Tramos en la vista",
+        "Accidentes acumulados",
+        "Score máximo",
+    ]
 
 
 def test_labels_de_tramo_legibles(app: AppTest) -> None:

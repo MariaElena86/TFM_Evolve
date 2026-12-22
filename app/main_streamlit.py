@@ -38,15 +38,16 @@ FILTER_FIELDS = [
     ("tipo_via", "Tipo de vía"),
     ("titularidad_via", "Titularidad"),
 ]
-RANKING_COLUMNS = [
-    "tramo_id",
-    "carretera",
-    "tipo_via",
-    "vulnerabilidad",
-    "score_vulnerabilidad",
-    "total_accidentes",
-    "pct_nocturno",
-]
+# Vista explícita del ranking: columna del Gold -> etiqueta mostrada, en el
+# orden en que aparecen las columnas de la tabla.
+RANKING_LABELS = {
+    "carretera": "Carretera",
+    "tipo_via": "Tipo de vía",
+    "vulnerabilidad": "Clase",
+    "score_vulnerabilidad": "Score (0-1)",
+    "total_accidentes": "Accidentes 2023-2025",
+    "pct_nocturno": "% nocturno",
+}
 
 
 def load_segments() -> pd.DataFrame | None:
@@ -172,32 +173,6 @@ if segments is not None:
         )
         filtered = None
 
-# --- A1: ranking de tramos críticos (se ordena por el score del Gold) -------
-if filtered is not None:
-    st.subheader("Ranking de tramos críticos")
-    top_n = st.selectbox(
-        "Tramos a mostrar",
-        options=[10, 25, 50, 100],
-        index=0,
-        help="Ordenados por score_vulnerabilidad (de mayor a menor).",
-    )
-    ranking = filtered.sort_values(
-        ["score_vulnerabilidad", "total_accidentes"], ascending=[False, False]
-    ).head(top_n)
-    # La primera columna pasa a ser el localizador legible (BU-120 · km 0-10)
-    rank_view = ranking.assign(Tramo=tramo_label(ranking))[
-        ["Tramo", *(col for col in RANKING_COLUMNS if col != "tramo_id")]
-    ]
-    st.dataframe(
-        rank_view.reset_index(drop=True),
-        hide_index=True,
-    )
-    st.bar_chart(ranking.set_index("tramo_id")["score_vulnerabilidad"])
-    st.caption(
-        "El score va de 0 a 1 y se calculó en el notebook 03 (índice por terciles "
-        "sobre los agregados 2023-2025)."
-    )
-
 # --- Mapa real sobre OpenStreetMap (trazados OSM + hitos km interpolados) ----
 # Un punto por tramo coloreado por clase, sobre el trazado real de la vía.
 # Los datos se generan con scripts/fetch_geo_data.py y viven en data/geo/.
@@ -210,6 +185,11 @@ if filtered is not None:
         )
     else:
         st.subheader("Mapa real de la red (OpenStreetMap)")
+        st.caption(
+            "Un punto por tramo coloreado por su clase de vulnerabilidad, situado "
+            "sobre el trazado real de la vía (OpenStreetMap). Elige una carretera "
+            "concreta o recorre el top-20 por volumen de accidentes."
+        )
         vista_todo = preparar_mapa(filtered)
         # Sólo los tramos de carreteras con hitos kilométricos en OpenStreetMap
         # pueden situarse en el mapa; el resto se pinta en el esquemático.
@@ -305,6 +285,106 @@ if filtered is not None:
                     "OpenStreetMap · trazados © colaboradores de OpenStreetMap (ODbL) · "
                     "regenerar con `python scripts/fetch_geo_data.py`."
                 )
+
+# --- A1: ranking de tramos críticos (justo debajo del mapa real) -------------
+# Tabla explícita: etiquetas en español, score con 3 decimales, proporción
+# nocturna como porcentaje y tres cifras de contexto sobre la vista actual.
+if filtered is not None:
+    st.subheader("Ranking de tramos críticos")
+    st.caption(
+        "Tramos ordenados por su **score de vulnerabilidad** (de 0 a 1; cuanto "
+        "mayor, más crítico) según los agregados 2023-2025 del Gold versionado. "
+        "Filtra desde la barra lateral o cambia el número de filas."
+    )
+    top_n = st.selectbox(
+        "Tramos a mostrar",
+        options=[10, 25, 50, 100],
+        index=0,
+        help="Ordenados por score_vulnerabilidad (de mayor a menor).",
+    )
+    ranking = filtered.sort_values(
+        ["score_vulnerabilidad", "total_accidentes"], ascending=[False, False]
+    ).head(top_n)
+    # Tres cifras de contexto para leer la tabla de un vistazo
+    kpi_tramos, kpi_accidentes, kpi_score = st.columns(3)
+    kpi_tramos.metric("Tramos en la vista", len(ranking))
+    kpi_accidentes.metric(
+        "Accidentes acumulados", int(ranking["total_accidentes"].sum())
+    )
+    kpi_score.metric("Score máximo", f"{ranking['score_vulnerabilidad'].max():.3f}")
+    # La primera columna es el localizador legible (BU-120 · km 0-10); el resto
+    # se renombra a etiquetas explícitas de cara a quien no conozca el Gold.
+    rank_view = (
+        ranking.assign(Tramo=tramo_label(ranking))
+        .rename(columns=RANKING_LABELS)
+        [["Tramo", *RANKING_LABELS.values()]]
+    )
+    st.dataframe(
+        rank_view.reset_index(drop=True),
+        hide_index=True,
+        column_config={
+            "Tramo": st.column_config.TextColumn(
+                "Tramo",
+                help="Localizador legible: carretera · km inicio-fin (ej. N-234 · km 460-470).",
+            ),
+            "Score (0-1)": st.column_config.NumberColumn(
+                "Score (0-1)",
+                format="%.3f",
+                help="Índice de vulnerabilidad de 0 a 1 (terciles del notebook 03); "
+                "a mayor score, más crítico el tramo.",
+            ),
+            "Accidentes 2023-2025": st.column_config.NumberColumn(
+                "Accidentes 2023-2025", format="%d"
+            ),
+            "% nocturno": st.column_config.NumberColumn(
+                "% nocturno",
+                format="percent",
+                help="Proporción de accidentes ocurridos en horario nocturno.",
+            ),
+            "Clase": st.column_config.TextColumn(
+                "Clase",
+                help="Alto (rojo), Medio (ámbar), Bajo (verde): la misma "
+                "codificación de colores que en los dos mapas.",
+            ),
+        },
+    )
+    with st.expander("Gráfica de barras del ranking (top 20)"):
+        barras = (
+            alt.Chart(rank_view.head(20))
+            .mark_bar()
+            .encode(
+                x=alt.X(
+                    "Score (0-1):Q",
+                    title="score de vulnerabilidad",
+                    scale=alt.Scale(zero=True),
+                ),
+                y=alt.Y("Tramo:N", title=None, sort="-x"),
+                color=alt.Color(
+                    "Clase:N",
+                    title="Clase",
+                    scale=alt.Scale(
+                        domain=["Bajo", "Medio", "Alto"],
+                        range=["#2e7d32", "#f9a825", "#c62828"],
+                    ),
+                ),
+                tooltip=[
+                    alt.Tooltip("Tramo", title="Tramo"),
+                    alt.Tooltip("Clase", title="Clase"),
+                    alt.Tooltip("Score (0-1):Q", title="Score", format=".3f"),
+                    alt.Tooltip("Accidentes 2023-2025:Q", title="Accidentes"),
+                    alt.Tooltip("% nocturno:Q", title="% nocturno", format=".0%"),
+                ],
+            )
+            .properties(height=max(180, min(len(rank_view), 20) * 26))
+        )
+        st.altair_chart(barras, width="stretch")
+        st.caption(
+            f"Top 20 del ranking; la tabla muestra los {top_n} filas seleccionadas."
+        )
+    st.caption(
+        "El score va de 0 a 1 y se calculó en el notebook 03 (índice por terciles "
+        "sobre los agregados 2023-2025)."
+    )
 
 # --- A3: mapa esquemático de la red (Altair, sin dependencias nuevas) -------
 # Cada carretera es una línea horizontal; cada tramo un segmento entre sus km

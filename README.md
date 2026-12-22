@@ -259,16 +259,10 @@ curl -X POST http://localhost:8000/predict \
 ```
 
 Tambien desde el navegador: `http://localhost:8501` (Streamlit precarga los
-agregados de cualquier tramo del Gold versionado). El panel incluye:
+agregados de cualquier tramo del Gold versionado). El orden de la pagina, de
+arriba abajo, es **mapa real, ranking, mapa esquematico y evaluador**, con los
+filtros en la barra lateral:
 
-* **Ranking de tramos criticos** (A1): tabla y grafica de barras con el
-  top-N ordenado por `score_vulnerabilidad`, con clase, carretera,
-  accidentes y proporcion nocturna de cada tramo.
-* **Filtros de la red** (A2): panel lateral con seleccion multiple de
-  vulnerabilidad, tipo de via y titularidad, mas buscador parcial de
-  tramo/carretera. Los filtros afectan al ranking y al desplegable del
-  evaluador, con contador de "N de M tramos" y aviso si el filtro vacia
-  todo (se pasa a evaluacion manual).
 * **Mapa real de la red** (A3): mapa sobre OpenStreetMap con un punto por
   tramo coloreado por clase (tooltip con localizador, clase, score y
   accidentes) y el trazado real de la via. Vista "Top 20 por volumen" o
@@ -277,6 +271,16 @@ agregados de cualquier tramo del Gold versionado). El panel incluye:
   kilometricos de OpenStreetMap (`highway=milestone`) para situar el pk de
   cada tramo y trazados de las principales carreteras de Burgos. La
   posicion de cada tramo es una interpolacion aproximada entre hitos.
+* **Ranking de tramos criticos** (A1): tabla con el top-N ordenado por
+  `score_vulnerabilidad`, con tres cifras de contexto (tramos en la vista,
+  accidentes acumulados y score maximo), columnas etiquetadas en espanol
+  (clase, score a 3 decimales y proporcion nocturna como porcentaje) y
+  grafica de barras coloreada por clase en un desplegable.
+* **Filtros de la red** (A2): panel lateral con seleccion multiple de
+  vulnerabilidad, tipo de via y titularidad, mas buscador parcial de
+  tramo/carretera. Los filtros afectan al ranking y al desplegable del
+  evaluador, con contador de "N de M tramos" y aviso si el filtro vacia
+  todo (se pasa a evaluacion manual).
 * **Mapa esquematico de la red** (A3): complemento en planta horizontal,
   cada carretera es una linea y cada tramo un segmento entre sus km
   (parseados del `tramo_id`) coloreado por clase con tooltip. Vista por
