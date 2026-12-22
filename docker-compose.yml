@@ -10,8 +10,11 @@ services:
     # El Gold versionado, en solo-lectura (mismo patrón que api/train): sin este
     # montaje la app no ve el CSV dentro de la imagen (.dockerignore excluye
     # data/gold/*) y arranca en modo "introduce los datos a mano".
+    # data/geo (trazados OSM e hitos km del mapa real) se monta igual para
+    # poder regenerarlo con scripts/fetch_geo_data.py sin reconstruir la imagen.
     volumes:
       - ./data/gold:/app/data/gold:ro
+      - ./data/geo:/app/data/geo:ro
     # El HEALTHCHECK del Dockerfile apunta a :8000 (FastAPI); Streamlit corre en :8501.
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8501/_stcore/health', timeout=3)"]

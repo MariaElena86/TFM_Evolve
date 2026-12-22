@@ -40,10 +40,13 @@ Para garantizar la estabilidad y legalidad del producto sin depender de fuentes 
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Siniestralidad Vial** | DGT / Portal de Datos Abiertos del Gobierno | Descarga directa CSV / XLSX | Provincia de Burgos (2021-2024) / Evento | **Alta** (Fuente oficial del Estado) | Registros de la Junta de Castilla y León |
 | **Meteorología Histórica** | Open-Meteo Historical Weather API | API REST (JSON) sin API Key | Coordenadas de Burgos / Horario | **Muy Alta** (10.000 peticiones diarias gratis) | Datos históricos AEMET OpenData |
-| **Geometría de Red Viaria** | Instituto Geográfico Nacional (IGN) / MITMA | GeoJSON / Shapefile público | Trazado A-1, AP-1, N-120, N-232, N-627 | **Excelente** (Estática e inmutable) | Simplificación lineal por coordenadas |
+| **Geometría de Red Viaria** | OpenStreetMap (colaboradores, API Overpass) | API pública JSON / GeoJSON sin clave | Trazado de las 20 carreteras con más accidentes de Burgos + hitos kilométricos (`highway=milestone`) | **Alta** (comunidad activa; licencia ODbL) | IGN / MITMA para trazado oficial; simplificación lineal por coordenadas |
 
 ### 🛠️ Ingesta e Integración por API
 La ingesta de datos meteorológicos se realiza de forma automatizada mediante llamadas HTTP a la API de **Open-Meteo** especificando latitud/longitud de las estaciones y centroides de los tramos seleccionados en Burgos, obteniendo respuestas estruturadas en JSON.
+
+### 🗺️ Ingesta de geometría (OpenStreetMap)
+El trazado de la red y sus **hitos kilométricos** se descargan de la [API Overpass](https://overpass-api.de/) de OpenStreetMap con `scripts/fetch_geo_data.py` (sin clave, con reintentos sobre varios espejos). Se guardan en `data/geo/` y de ahí los lee el mapa de la app: cada tramo del Gold se sitúa interpolando su pk medio (`N234_KM460_470` → 465) entre los dos hitos que lo flanquean. Los tramos de carreteras sin hitos en OpenStreetMap no se representan en el mapa real (limitación documentada en `data/geo/README.md`).
 
 ---
 
@@ -52,7 +55,8 @@ La ingesta de datos meteorológicos se realiza de forma automatizada mediante ll
 ### 📜 Licencias y Condiciones de Uso
 1. **DGT y Datos Abiertos del Gobierno:** Regulados por la **Ley 37/2007** de reutilización de la información del sector público. Licencia abierta que permite uso académico y comercial citando la fuente original.
 2. **Open-Meteo API:** Licencia **CC BY 4.0** (Attribution 4.0 International), libre para uso analítico con atribución.
-3. **IGN / MITMA:** Licencia de datos abiertos geográficos con fines de representación e investigación.
+3. **OpenStreetMap:** © colaboradores de OpenStreetMap, licencia **ODbL** (Open Database License); exige atribución, que se hace en la app y en `scripts/fetch_geo_data.py`.
+4. **IGN / MITMA:** Licencia de datos abiertos geográficos con fines de representación e investigación (fuente alternativa de trazado oficial, no usada en esta versión).
 
 ### 🔒 Minimización y Anonimización (Cumplimiento RGPD)
 Siguiendo el principio de **minimización de datos personales** exigido en el máster:

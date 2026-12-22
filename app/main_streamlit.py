@@ -1,10 +1,13 @@
+import json
 import os
 from pathlib import Path
 
 import altair as alt
+import folium
 import pandas as pd
 import requests
 import streamlit as st
+from streamlit_folium import st_folium
 
 st.set_page_config(page_title="AcciGuard Burgos", page_icon="🚧", layout="wide")
 st.title("AcciGuard Burgos")
@@ -58,6 +61,72 @@ def load_segments() -> pd.DataFrame | None:
     if not required.issubset(frame.columns):
         return None
     return frame
+
+
+def tramo_label(frame: pd.DataFrame) -> pd.Series:
+    """Etiqueta legible de cada tramo: 'BU120_KM000_010' -> 'BU-120 · km 0-10'.
+
+    Combina el código de carretera (ya con guion en el Gold) con los kilómetros
+    parseados del propio `tramo_id`, para que la tabla y los desplegables se
+    lean como un localizador de carretera y no como un identificador técnico.
+    """
+    kms = frame["tramo_id"].str.extract(r"_KM(\d+)_(\d+)$").astype("float")
+    return (
+        frame["carretera"].astype(str)
+        + " · km "
+        + kms[0].astype("Int64").astype(str)
+        + "-"
+        + kms[1].astype("Int64").astype(str)
+    )
+
+
+# Datos del mapa real (OpenStreetMap): se generan con scripts/fetch_geo_data.py
+# y se versionan en data/geo/. GEO_PATH permite apuntar a otra copia.
+GEO_DIR = Path(os.getenv("GEO_PATH", "data/geo"))
+CLASE_COLOR = {"Alto": "#c62828", "Medio": "#f9a825", "Bajo": "#2e7d32"}
+
+
+def load_geo() -> tuple[dict[str, dict], list[dict]]:
+    """Coordenadas de los tramos y trazados de carretera (OpenStreetMap).
+
+    `coordenadas_tramos.json` mapea tramo_id -> {lat, lon, carretera} y
+    `carreteras.geojson` es una FeatureCollection de LineString con el trazado
+    de cada vía. Si falta cualquiera de los dos, la app sigue funcionando sin
+    mapa real (se muestra un aviso en su lugar).
+    """
+    try:
+        coords = json.loads((GEO_DIR / "coordenadas_tramos.json").read_text(encoding="utf-8"))
+        ways = json.loads((GEO_DIR / "carreteras.geojson").read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return {}, []
+    if not isinstance(coords, dict) or not isinstance(ways, dict):
+        return {}, []
+    coords = {
+        tramo: punto
+        for tramo, punto in coords.items()
+        if isinstance(punto, dict) and {"lat", "lon"} <= set(punto)
+    }
+    features = [
+        feature
+        for feature in ways.get("features", [])
+        if isinstance(feature, dict) and feature.get("geometry")
+    ]
+    return coords, features
+
+
+def preparar_mapa(frame: pd.DataFrame) -> pd.DataFrame:
+    """Añade los kilómetros de cada tramo (parseados del `tramo_id`) y su etiqueta.
+
+    'N234_KM460_470' -> km_inicio=460, km_fin=470 y Tramo='N-234 · km 460-470'.
+    Los tramos cuyo id no sigue el patrón quedan fuera de las vistas de mapa.
+    """
+    kms = frame["tramo_id"].str.extract(r"_KM(\d+)_(\d+)$").astype("float")
+    out = frame.assign(km_inicio=kms[0], km_fin=kms[1]).dropna(
+        subset=["km_inicio", "km_fin"]
+    )
+    if not out.empty:
+        out = out.assign(Tramo=tramo_label(out))
+    return out
 
 
 def apply_filters(frame: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
@@ -115,8 +184,12 @@ if filtered is not None:
     ranking = filtered.sort_values(
         ["score_vulnerabilidad", "total_accidentes"], ascending=[False, False]
     ).head(top_n)
+    # La primera columna pasa a ser el localizador legible (BU-120 · km 0-10)
+    rank_view = ranking.assign(Tramo=tramo_label(ranking))[
+        ["Tramo", *(col for col in RANKING_COLUMNS if col != "tramo_id")]
+    ]
     st.dataframe(
-        ranking[RANKING_COLUMNS].reset_index(drop=True),
+        rank_view.reset_index(drop=True),
         hide_index=True,
     )
     st.bar_chart(ranking.set_index("tramo_id")["score_vulnerabilidad"])
@@ -125,15 +198,120 @@ if filtered is not None:
         "sobre los agregados 2023-2025)."
     )
 
+# --- Mapa real sobre OpenStreetMap (trazados OSM + hitos km interpolados) ----
+# Un punto por tramo coloreado por clase, sobre el trazado real de la vía.
+# Los datos se generan con scripts/fetch_geo_data.py y viven en data/geo/.
+if filtered is not None:
+    geo_coords, geo_ways = load_geo()
+    if not geo_coords:
+        st.info(
+            "Mapa real no disponible: faltan los datos de `data/geo/`. "
+            "Se generan con `python scripts/fetch_geo_data.py` (OpenStreetMap)."
+        )
+    else:
+        st.subheader("Mapa real de la red (OpenStreetMap)")
+        vista_todo = preparar_mapa(filtered)
+        # Sólo los tramos de carreteras con hitos kilométricos en OpenStreetMap
+        # pueden situarse en el mapa; el resto se pinta en el esquemático.
+        vista_geo = vista_todo[vista_todo["tramo_id"].isin(geo_coords)]
+        if vista_geo.empty:
+            st.info(
+                "Ningún tramo del filtro actual tiene coordenada en `data/geo/` "
+                "(no todas las carreteras tienen hitos kilométricos en "
+                "OpenStreetMap). Usa el mapa esquemático de abajo o cambia el filtro."
+            )
+        else:
+            road_options = ["Top 20 por volumen de accidentes", *sorted(vista_geo["carretera"])]
+            road_sel = st.selectbox(
+                "Carretera del mapa real", options=road_options, key="mapa_real_carretera"
+            )
+            if road_sel == road_options[0]:
+                # Top-20 sobre toda la vista: se dibujan también los trazados de
+                # las carreteras principales que todavía no tienen punto situado.
+                refs_visibles = set(
+                    vista_todo.groupby("carretera")["total_accidentes"]
+                    .sum()
+                    .sort_values(ascending=False)
+                    .head(20)
+                    .index
+                )
+            else:
+                refs_visibles = {road_sel}
+            vista_geo = vista_geo[vista_geo["carretera"].isin(refs_visibles)]
+
+            puntos = [
+                geo_coords[tid] for tid in vista_geo["tramo_id"] if tid in geo_coords
+            ]
+            if not puntos:
+                st.info("Ningún tramo de la vista actual tiene coordenadas en data/geo.")
+            else:
+                lats = [p["lat"] for p in puntos]
+                lons = [p["lon"] for p in puntos]
+                mapa_real = folium.Map(
+                    location=[sum(lats) / len(lats), sum(lons) / len(lons)],
+                    zoom_start=9,
+                    control_scale=True,
+                )
+                # Trazado real de las carreteras visibles (línea gris de fondo)
+                for feature in geo_ways:
+                    ref = (feature.get("properties") or {}).get("ref")
+                    if ref not in refs_visibles:
+                        continue
+                    coordinates = feature["geometry"].get("coordinates") or []
+                    if len(coordinates) < 2:
+                        continue
+                    folium.PolyLine(
+                        coordinates, color="#78909c", weight=4, opacity=0.6, tooltip=ref
+                    ).add_to(mapa_real)
+                # Un punto por tramo, coloreado por clase y con tooltip legible
+                pintados = 0
+                for row in vista_geo.itertuples():
+                    punto = geo_coords.get(row.tramo_id)
+                    if not punto:
+                        continue
+                    folium.CircleMarker(
+                        location=[punto["lat"], punto["lon"]],
+                        radius=6,
+                        color=CLASE_COLOR.get(row.vulnerabilidad, "#455a64"),
+                        fill=True,
+                        fill_opacity=0.9,
+                        weight=1,
+                        tooltip=folium.Tooltip(
+                            f"<b>{row.Tramo}</b><br>"
+                            f"Clase: {row.vulnerabilidad} · "
+                            f"score {row.score_vulnerabilidad:.3f}<br>"
+                            f"Accidentes: {int(row.total_accidentes)}"
+                        ),
+                    ).add_to(mapa_real)
+                    pintados += 1
+                mapa_real.fit_bounds(
+                    [[min(lats), min(lons)], [max(lats), max(lons)]],
+                    padding=(24, 24),
+                    max_zoom=12,
+                )
+                st.markdown(
+                    f'<span style="color:{CLASE_COLOR["Alto"]}">●</span> Alto&nbsp;&nbsp;&nbsp;'
+                    f'<span style="color:{CLASE_COLOR["Medio"]}">●</span> Medio&nbsp;&nbsp;&nbsp;'
+                    f'<span style="color:{CLASE_COLOR["Bajo"]}">●</span> Bajo'
+                    "&nbsp;&nbsp;·&nbsp;&nbsp;línea gris: trazado de la vía (OSM)",
+                    unsafe_allow_html=True,
+                )
+                st_folium(mapa_real, height=520, use_container_width=True, key="mapa_real")
+                st.caption(
+                    f"{pintados} de "
+                    f"{len(vista_todo[vista_todo['carretera'].isin(refs_visibles)])} "
+                    "tramos de la vista situados en el mapa · la posición de cada "
+                    "tramo es una interpolación aproximada entre hitos kilométricos de "
+                    "OpenStreetMap · trazados © colaboradores de OpenStreetMap (ODbL) · "
+                    "regenerar con `python scripts/fetch_geo_data.py`."
+                )
+
 # --- A3: mapa esquemático de la red (Altair, sin dependencias nuevas) -------
 # Cada carretera es una línea horizontal; cada tramo un segmento entre sus km
 # (parseados del tramo_id, p. ej. N234_KM460_470 → 460-470) coloreado por clase.
 if filtered is not None:
     st.subheader("Mapa esquemático de la red")
-    kms = filtered["tramo_id"].str.extract(r"_KM(\d+)_(\d+)$")
-    mapa = filtered.assign(km_inicio=kms[0], km_fin=kms[1]).dropna(
-        subset=["km_inicio", "km_fin"]
-    )
+    mapa = preparar_mapa(filtered)
     if mapa.empty:
         st.info("Ningún tramo del filtro actual tiene kilómetro parseable.")
     else:
@@ -173,8 +351,7 @@ if filtered is not None:
                     ),
                 ),
                 tooltip=[
-                    alt.Tooltip("tramo_id", title="Tramo"),
-                    alt.Tooltip("carretera", title="Carretera"),
+                    alt.Tooltip("Tramo", title="Tramo"),
                     alt.Tooltip("km_inicio:Q", title="Desde km"),
                     alt.Tooltip("km_fin:Q", title="Hasta km"),
                     alt.Tooltip("vulnerabilidad", title="Clase"),
@@ -187,7 +364,8 @@ if filtered is not None:
         st.altair_chart(chart)
         st.caption(
             f"{len(view)} tramos en {len(order)} carreteras · respeta los filtros del panel "
-            "lateral · la cartografía geográfica real (trazados IGN) queda como mejora futura."
+            "lateral · complementa el mapa real de OpenStreetMap con las 348 carreteras "
+            "de la red (sólo las principales tienen trazado descargado)."
         )
 
 # --- Evaluador puntual: precarga el tramo elegido desde el Gold -------------
@@ -195,9 +373,11 @@ defaults: dict[str, float] = {}
 selected_tramo = None
 
 if filtered is not None:
+    label_map = dict(zip(filtered["tramo_id"], tramo_label(filtered)))
     selected_tramo = st.selectbox(
         "Tramo de la red",
         options=filtered["tramo_id"].tolist(),
+        format_func=lambda tid: label_map.get(tid, tid),
         index=0,
         help="Precarga los agregados del tramo desde el Gold versionado (respeta los filtros).",
     )

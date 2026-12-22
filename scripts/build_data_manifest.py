@@ -22,7 +22,8 @@ def collect_data_files(root: Path) -> list[Path]:
 def build_manifest(root: Path, output: Path) -> Path:
     lines = [
         "# SHA-256 de las capas de datos del proyecto.",
-        "# Solo data/gold está versionado en Git; el resto se recupera de la fuente",
+        "# Solo data/gold (y las geometrias de data/geo, en formato no tabular)",
+        "# estan versionados en Git; el resto se recupera de la fuente",
         "# (DGT) y su hash permite comprobar que la copia local no se ha alterado.",
         "# Regenerar con: python scripts/build_data_manifest.py",
         "",

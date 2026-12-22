@@ -1,4 +1,4 @@
-"""Tests de la app Streamlit: ranking de tramos, filtros, mapa esquemático y evaluador.
+"""Tests de la app Streamlit: ranking, filtros, mapa real, mapa esquemático y evaluador.
 
 Usa el framework `streamlit.testing.v1.AppTest`, que ejecuta el script real
 como lo haría el navegador (sin levantar servidor ni llamar a la API).
@@ -6,6 +6,7 @@ como lo haría el navegador (sin levantar servidor ni llamar a la API).
 
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 import pandas as pd
@@ -17,16 +18,39 @@ from streamlit.testing.v1 import AppTest  # noqa: E402
 
 APP = "app/main_streamlit.py"
 GOLD = "data/gold/accidentalidad_burgos_gold.csv"
+GEO_COORDS = "data/geo/coordenadas_tramos.json"
+GEO_WAYS = "data/geo/carreteras.geojson"
 
 # AppTest resuelve las rutas relativas contra ESTE fichero (tests/), no contra el
 # cwd, así que se anclan en la raíz del repo para funcionar igual en local y en CI.
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
 
+def fmt_labels(frame: pd.DataFrame) -> set[str]:
+    """Réplica del `format_func` del desplegable: 'BU-120 · km 0-10'.
+
+    AppTest expone las opciones ya formateadas, así que las expectativas se
+    construyen con el mismo criterio que la app.
+    """
+    kms = frame["tramo_id"].str.extract(r"_KM(\d+)_(\d+)$").astype("float")
+    labels = (
+        frame["carretera"].astype(str)
+        + " · km "
+        + kms[0].astype("Int64").astype(str)
+        + "-"
+        + kms[1].astype("Int64").astype(str)
+    )
+    return set(labels)
+
+
 @pytest.fixture
 def app() -> AppTest:
-    """Ejecuta la app completa contra el Gold versionado."""
-    at = AppTest.from_file(str(REPO_ROOT / APP), default_timeout=30)
+    """Ejecuta la app completa contra el Gold versionado.
+
+    El timeout es generoso: el mapa real (folium) hace que cada arranque tarde
+    varios segundos más que el resto de secciones.
+    """
+    at = AppTest.from_file(str(REPO_ROOT / APP), default_timeout=90)
     at.run()
     assert not at.exception, f"La app falló al arrancar: {at.exception}"
     return at
@@ -38,13 +62,15 @@ def tramo_box(at: AppTest):
 
 
 def test_arranca_y_muestra_ranking_y_evaluador(app: AppTest) -> None:
-    """La app pinta el ranking, el mapa, el selector de tramos y el evaluador."""
+    """La app pinta el ranking, los dos mapas, el selector y el evaluador."""
     assert app.subheader[0].value == "Ranking de tramos críticos"
-    assert app.subheader[1].value == "Mapa esquemático de la red"
+    assert app.subheader[1].value == "Mapa real de la red (OpenStreetMap)"
+    assert app.subheader[2].value == "Mapa esquemático de la red"
     assert len(app.dataframe) == 1  # la tabla del ranking
-    # Selectboxes en el cuerpo: top-N, carretera del mapa y tramo de la red.
+    # Selectboxes en el cuerpo: top-N, los dos mapas y el tramo del evaluador.
     assert [box.label for box in app.selectbox] == [
         "Tramos a mostrar",
+        "Carretera del mapa real",
         "Carretera del mapa",
         "Tramo de la red",
     ]
@@ -62,6 +88,15 @@ def test_ranking_ordenado_por_score_descendente(app: AppTest) -> None:
     assert len(ranking) == 10  # por defecto se muestran 10
 
 
+def test_labels_de_tramo_legibles(app: AppTest) -> None:
+    """La tabla muestra el localizador (BU-120 · km 0-10), no el id técnico."""
+    ranking = app.dataframe[0].value
+    assert ranking.columns[0] == "Tramo"
+    labels = ranking["Tramo"]
+    assert labels.str.match(r".+ · km \d+-\d+").all()
+    assert not labels.str.contains("_KM").any()
+
+
 def test_filtro_por_vulnerabilidad_restringe_los_tramos(app: AppTest) -> None:
     """Al elegir sólo 'Alto' el desplegable sólo ofrece tramos Alto."""
     gold = pd.read_csv(REPO_ROOT / GOLD)
@@ -72,9 +107,8 @@ def test_filtro_por_vulnerabilidad_restringe_los_tramos(app: AppTest) -> None:
     assert not app.exception
 
     visibles = set(tramo_box(app).options)
-    alto_ids = set(gold.loc[gold["vulnerabilidad"] == "Alto", "tramo_id"])
-    assert visibles and visibles <= alto_ids
-    assert len(visibles) == len(alto_ids)
+    alto = gold[gold["vulnerabilidad"] == "Alto"]
+    assert visibles and visibles == fmt_labels(alto)
 
 
 def test_busqueda_filtra_por_carretera(app: AppTest) -> None:
@@ -86,8 +120,8 @@ def test_busqueda_filtra_por_carretera(app: AppTest) -> None:
 
     visibles = set(tramo_box(app).options)
     # El filtro es por coincidencia parcial: "N-234" engancha también "N-234A".
-    esperados = set(gold.loc[gold["carretera"].str.contains("N-234"), "tramo_id"])
-    assert visibles == esperados
+    esperados = gold.loc[gold["carretera"].str.contains("N-234")]
+    assert visibles == fmt_labels(esperados)
 
 
 def test_mapa_esquematico_presente_y_filtrable(app: AppTest) -> None:
@@ -102,6 +136,53 @@ def test_mapa_esquematico_presente_y_filtrable(app: AppTest) -> None:
 
     road_box = next(b for b in app.selectbox if b.label == "Carretera del mapa")
     assert 1 < len(road_box.options) <= n_antes
+
+
+def test_mapa_real_presente_y_filtrable(app: AppTest) -> None:
+    """El mapa real tiene su propio selector y también respeta los filtros."""
+    road_box = next(b for b in app.selectbox if b.label == "Carretera del mapa real")
+    assert road_box.options[0] == "Top 20 por volumen de accidentes"
+    n_antes = len(road_box.options)
+
+    app.sidebar.multiselect[0].set_value(["Alto"])
+    app.run()
+    assert not app.exception
+
+    road_box = next(b for b in app.selectbox if b.label == "Carretera del mapa real")
+    assert 1 < len(road_box.options) <= n_antes
+
+
+def test_datos_geo_del_mapa_real_versionados() -> None:
+    """data/geo/ versiona coordenadas de tramos y trazados de carretera (OSM)."""
+    coords = json.loads((REPO_ROOT / GEO_COORDS).read_text(encoding="utf-8"))
+    ways = json.loads((REPO_ROOT / GEO_WAYS).read_text(encoding="utf-8"))
+
+    gold = pd.read_csv(REPO_ROOT / GOLD)
+    top20 = (
+        gold.groupby("carretera")["total_accidentes"]
+        .sum()
+        .sort_values(ascending=False)
+        .head(20)
+        .index
+    )
+    tramos_top = gold[gold["carretera"].isin(top20)]
+
+    # Cobertura mínima: los hitos kilométricos de OpenStreetMap no cubren toda
+    # la red, así que se exige un tercio de los tramos de las principales
+    # carreteras (el resto se pinta en el mapa esquemático).
+    assert len(coords) >= int(0.3 * len(tramos_top))
+    assert all({"lat", "lon"} <= set(c) for c in coords.values())
+    # Las coordenadas apuntan a tramos reales del Gold y reparten en varias vías.
+    assert set(coords) <= set(gold["tramo_id"])
+    assert len({c["carretera"] for c in coords.values()}) >= 5
+
+    refs = {
+        (f.get("properties") or {}).get("ref")
+        for f in ways.get("features", [])
+        if f.get("geometry")
+    }
+    assert len(refs) >= 10
+    assert all(ref for ref in refs)
 
 
 def test_filtros_vacios_muestran_aviso(app: AppTest) -> None:

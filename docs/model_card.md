@@ -110,4 +110,4 @@ Métricas registradas por candidato (comparables entre ejecuciones):
 | Versión de datos | `data/manifest.sha256` + parámetro `dataset_sha256` |
 | Registro y promoción | `scripts/promote_model.py` (challenger → champion) |
 | Firma del modelo | `MLmodel` de cada versión (`signature` + `input_example`) |
-| Tests | `tests/` (62 pruebas, cobertura ~75 %) |
+| Tests | `tests/` (66 pruebas, cobertura ~75 %) |

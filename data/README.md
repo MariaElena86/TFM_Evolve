@@ -6,12 +6,15 @@
 | `bronze/` | CSV de ingesta inmutable, 1 fila = 1 accidente | `notebooks/00_ingesta_raw_a_bronze.ipynb` | No (solo hash) |
 | `silver/` | Datos validados, tipados y geolocalizados por tramo | `notebooks/02_transformacion_silver.ipynb` | No (solo hash) |
 | `gold/` | **Dataset de modelado**: 622 tramos × 15 columnas | `notebooks/03_features_gold.ipynb` | **Sí** (`accidentalidad_burgos_gold.csv`) |
+| `geo/` | Trazados e hitos km de OpenStreetMap del mapa real | `scripts/fetch_geo_data.py` (API Overpass) | **Sí** (GeoJSON/JSON) |
 | `processed/` | Salidas intermedias de scripts | scripts | No |
 
 Cada subcarpeta tiene su propio `README.md` con el detalle.
 
-**Integridad:** `manifest.sha256` cataloga el SHA-256 de todas las capas.
-El Gold es el único fichero versionado; los demás se regeneran desde la
+**Integridad:** `manifest.sha256` cataloga el SHA-256 de todas las capas
+tabulares. El Gold es el único fichero de datos versionado que entra en el
+catálogo; `geo/` también va en Git (GeoJSON/JSON, fuera del catálogo: su
+integridad la garantiza Git) y el resto se regeneran desde la
 fuente. Regenerar el catálogo:
 
 ```bash

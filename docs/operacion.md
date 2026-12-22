@@ -51,6 +51,33 @@ docker compose --profile jupyter up -d   # http://localhost:8888
 Ver `.env.example`. Todas son opcionales: los valores por defecto funcionan
 con `docker compose up`.
 
+### 1.4 Datos del mapa real (`data/geo/`)
+
+El mapa de OpenStreetMap de la app lee dos ficheros versionados:
+
+| Fichero | Contenido |
+| --- | --- |
+| `data/geo/coordenadas_tramos.json` | lat/lon de cada tramo situado entre hitos km de OSM |
+| `data/geo/carreteras.geojson` | trazado (`LineString`) de las carreteras principales |
+
+Se regeneran de forma idempotente (espejos de Overpass + reintentos):
+
+```bash
+python scripts/fetch_geo_data.py                      # hitos km + trazados
+python scripts/fetch_geo_data.py --solo-coordenadas   # sólo recalcula posiciones
+python scripts/fetch_geo_data.py --refs N-232 CL-629  # recompletar trazados
+```
+
+`docker-compose.yml` monta `./data/geo` en el servicio `app` en solo lectura:
+regenerados los ficheros basta con recargar el navegador. Sólo si cambian las
+dependencias (`folium`, `streamlit-folium`) hay que reconstruir la imagen:
+`docker compose up -d --build app`.
+
+**Limitación operativa:** no todas las carreteras tienen hitos kilométricos
+en OpenStreetMap; los tramos de las que no los tienen **no aparecen en el
+mapa real** (siguen visibles en el mapa esquemático y en el ranking). Detalle
+y licencia en [`data/geo/README.md`](../data/geo/README.md).
+
 ## 2. Monitorización
 
 ### 2.1 Logging estructurado
@@ -175,7 +202,7 @@ Verificado el 2026-12-14 sobre este repositorio (Docker Desktop 29.9.3):
 | `POST /predict` con payload de ejemplo | ✅ `{"vulnerability_class":"Alto", "probabilities":{...}}` |
 | `GET /metrics` | ✅ volumen, `error_rate` y latencia p50/p95 por endpoint |
 | `GET http://localhost:8501/_stcore/health` (Streamlit) | ✅ `ok` |
-| `pytest --cov=acciguard --cov-fail-under=50` | ✅ 62 tests, **74.67 %** cobertura |
+| `pytest --cov=acciguard --cov-fail-under=50` | ✅ 66 tests, **74.67 %** cobertura |
 | `ruff check src app scripts tests` | ✅ sin errores |
 | `pip-audit -r requirements.txt` | ✅ *No known vulnerabilities found* |
 | `detect-secrets` vs `.secrets.baseline` | ✅ sin hallazgos nuevos |

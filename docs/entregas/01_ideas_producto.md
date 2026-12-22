@@ -72,3 +72,9 @@ Aplicación web desarrollada en Streamlit que permita:
 - Consultar la clasificación de vulnerabilidad de cada tramo.
 - Mostrar un ranking de los tramos más vulnerables.
 - Interpretar qué variables tienen mayor influencia en la clasificación generada por el modelo.
+
+> **Estado del MVP:** entregados el mapa interactivo de las principales
+> carreteras (OpenStreetMap), la clasificación de vulnerabilidad por tramo,
+> el ranking y la consulta puntual con los agregados del tramo. Quedan como
+> mejora futura el filtro por condición meteorológica y un módulo específico
+> de interpretabilidad (la proporción nocturna ya aparece en el ranking).

@@ -64,6 +64,7 @@ El procesamiento de datos y modelado se organiza bajo la **Arquitectura Medallon
 ├── config/                  # YAML de configuracion (rutas, modelo, drift baseline)
 ├── data/                    # Capas Medallon [bronze/silver/raw/processed ignorados en Git]
 │   ├── gold/accidentalidad_burgos_gold.csv   # Snapshot versionado del dataset de modelado
+│   ├── geo/                                   # Trazados OSM e hitos km del mapa real (versionado)
 │   └── manifest.sha256                       # Catalogo de hashes de integridad
 ├── docs/
 │   ├── model_card.md        # Ficha del modelo (metricas, datos, limitaciones, uso previsto)
@@ -88,8 +89,8 @@ El procesamiento de datos y modelado se organiza bajo la **Arquitectura Medallon
 │   ├── cli.py               # Punto de entrada empaquetado (`acciguard ...`)
 │   └── utils/               # Logger estructurado y conectores
 ├── app/                     # Interfaces: FastAPI (api_fastapi.py) y Streamlit (main_streamlit.py)
-├── scripts/                 # Ejecuciones repetibles: train, predict, promote, ingesta, drift...
-├── tests/                   # 62 pruebas (Pytest) con cobertura ~75 %
+├── scripts/                 # Ejecuciones repetibles: train, predict, promote, ingesta, drift, geo...
+├── tests/                   # 66 pruebas (Pytest) con cobertura ~75 %
 ├── Dockerfile               # Imagen de servicios (FastAPI/Streamlit/scripts)
 ├── Dockerfile.notebooks     # Imagen ligera para Jupyter
 ├── docker-compose.yml       # Orquestacion (app, api, mlflow, train, jupyter, qdrant)
@@ -268,11 +269,19 @@ agregados de cualquier tramo del Gold versionado). El panel incluye:
   tramo/carretera. Los filtros afectan al ranking y al desplegable del
   evaluador, con contador de "N de M tramos" y aviso si el filtro vacia
   todo (se pasa a evaluacion manual).
-* **Mapa esquematico de la red** (A3): cada carretera es una linea
-  horizontal y cada tramo un segmento entre sus km (parseados del
-  `tramo_id`) coloreado por clase con tooltip. Vista por defecto "Top 20
-  por volumen" o carretera concreta; respeta los filtros. La cartografia
-  geografica real (trazados IGN) queda como mejora futura.
+* **Mapa real de la red** (A3): mapa sobre OpenStreetMap con un punto por
+  tramo coloreado por clase (tooltip con localizador, clase, score y
+  accidentes) y el trazado real de la via. Vista "Top 20 por volumen" o
+  carretera concreta; respeta los filtros. Los datos versionados en
+  `data/geo/` se generan con `scripts/fetch_geo_data.py`: hitos
+  kilometricos de OpenStreetMap (`highway=milestone`) para situar el pk de
+  cada tramo y trazados de las principales carreteras de Burgos. La
+  posicion de cada tramo es una interpolacion aproximada entre hitos.
+* **Mapa esquematico de la red** (A3): complemento en planta horizontal,
+  cada carretera es una linea y cada tramo un segmento entre sus km
+  (parseados del `tramo_id`) coloreado por clase con tooltip. Vista por
+  defecto "Top 20 por volumen" o carretera concreta; cubre las 348
+  carreteras del Gold, tambien las que no tienen trazado descargado.
 * **Evaluador puntual**: el formulario original (3 conteos + 6
   proporciones) que llama a `POST /predict`.
 
