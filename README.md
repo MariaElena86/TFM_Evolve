@@ -90,7 +90,7 @@ El procesamiento de datos y modelado se organiza bajo la **Arquitectura Medallon
 │   └── utils/               # Logger estructurado y conectores
 ├── app/                     # Interfaces: FastAPI (api_fastapi.py) y Streamlit (main_streamlit.py)
 ├── scripts/                 # Ejecuciones repetibles: train, predict, promote, ingesta, drift, geo...
-├── tests/                   # 66 pruebas (Pytest) con cobertura ~75 %
+├── tests/                   # 67 pruebas (Pytest) con cobertura ~75 %
 ├── Dockerfile               # Imagen de servicios (FastAPI/Streamlit/scripts)
 ├── Dockerfile.notebooks     # Imagen ligera para Jupyter
 ├── docker-compose.yml       # Orquestacion (app, api, mlflow, train, jupyter, qdrant)
@@ -260,9 +260,13 @@ curl -X POST http://localhost:8000/predict \
 
 Tambien desde el navegador: `http://localhost:8501` (Streamlit precarga los
 agregados de cualquier tramo del Gold versionado). El orden de la pagina, de
-arriba abajo, es **mapa real, ranking, mapa esquematico y evaluador**, con los
-filtros en la barra lateral:
+arriba abajo, es **KPIs de negocio, mapa real, ranking, mapa esquematico y
+evaluador**, con los filtros en la barra lateral:
 
+* **Indicadores de la red** (KPIs de negocio): seis cifras de la vista actual
+  (recalculadas con los filtros) — tramos, accidentes 2023-2025, victimas,
+  accidentes/ano, tramos criticos (Alto) y proporcion nocturna ponderada —
+  con formato numerico espanol y ayuda por indicador.
 * **Mapa real de la red** (A3): mapa sobre OpenStreetMap con un punto por
   tramo coloreado por clase (tooltip con localizador, clase, score y
   accidentes) y el trazado real de la via. Vista "Top 20 por volumen" o
@@ -270,7 +274,10 @@ filtros en la barra lateral:
   `data/geo/` se generan con `scripts/fetch_geo_data.py`: hitos
   kilometricos de OpenStreetMap (`highway=milestone`) para situar el pk de
   cada tramo y trazados de las principales carreteras de Burgos. La
-  posicion de cada tramo es una interpolacion aproximada entre hitos.
+  posicion de cada tramo es una interpolacion aproximada entre hitos. El
+  zoom y el desplazamiento no disparan recargas: `st_folium` se llama con
+  `returned_objects=[]` y las cargas de datos van cacheadas con
+  `st.cache_data`.
 * **Ranking de tramos criticos** (A1): tabla con el top-N ordenado por
   `score_vulnerabilidad`, con tres cifras de contexto (tramos en la vista,
   accidentes acumulados y score maximo), columnas etiquetadas en espanol

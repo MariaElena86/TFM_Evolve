@@ -62,11 +62,12 @@ def tramo_box(at: AppTest):
 
 
 def test_arranca_y_muestra_ranking_y_evaluador(app: AppTest) -> None:
-    """La app pinta el mapa real primero, luego el ranking y el evaluador."""
-    # Orden de la página: mapa real arriba, ranking debajo, esquemático al final.
-    assert app.subheader[0].value == "Mapa real de la red (OpenStreetMap)"
-    assert app.subheader[1].value == "Ranking de tramos críticos"
-    assert app.subheader[2].value == "Mapa esquemático de la red"
+    """La app pinta los KPIs, luego el mapa real, el ranking y el evaluador."""
+    # Orden de la página: KPIs arriba, mapa real, ranking y esquemático al final.
+    assert app.subheader[0].value == "Indicadores de la red"
+    assert app.subheader[1].value == "Mapa real de la red (OpenStreetMap)"
+    assert app.subheader[2].value == "Ranking de tramos críticos"
+    assert app.subheader[3].value == "Mapa esquemático de la red"
     assert len(app.dataframe) == 1  # la tabla del ranking
     # Selectboxes en el cuerpo: el mapa real, el top-N, el mapa y el evaluador.
     assert [box.label for box in app.selectbox] == [
@@ -81,14 +82,48 @@ def test_arranca_y_muestra_ranking_y_evaluador(app: AppTest) -> None:
     assert app.button[0].label == "Evaluar vulnerabilidad"
 
 
+def test_kpis_de_negocio_en_la_cima(app: AppTest) -> None:
+    """Los KPIs de negocio van primero y suman lo que toca del Gold filtrado."""
+    gold = pd.read_csv(REPO_ROOT / GOLD)
+    kpis = {m.label: m for m in app.metric}
+
+    # Las seis cifras de negocio, en el orden en que se pintan.
+    assert [m.label for m in app.metric[:6]] == [
+        "Tramos",
+        "Accidentes 2023-2025",
+        "Víctimas",
+        "Accidentes / año",
+        "Tramos críticos (Alto)",
+        "% accidentes nocturnos",
+    ]
+    # Sin filtros, los totales coinciden con el Gold completo.
+    assert kpis["Tramos"].value == "622"
+    assert kpis["Accidentes 2023-2025"].value == f"{gold['total_accidentes'].sum():,}".replace(
+        ",", "."
+    )
+    assert kpis["Víctimas"].value == f"{gold['total_victimas'].sum():,}".replace(",", ".")
+    assert kpis["Tramos críticos (Alto)"].value == str((gold["vulnerabilidad"] == "Alto").sum())
+    # El % nocturno es una ponderación por accidentes, siempre entre 0 y 100 %.
+    assert kpis["% accidentes nocturnos"].value.endswith("%")
+
+    # Con filtro sólo 'Alto', los KPIs se recalculan sobre esa vista.
+    app.sidebar.multiselect[0].set_value(["Alto"])
+    app.run()
+    assert not app.exception
+    kpis = {m.label: m for m in app.metric}
+    alto = gold[gold["vulnerabilidad"] == "Alto"]
+    assert kpis["Tramos"].value == str(len(alto))
+    assert kpis["Tramos críticos (Alto)"].value == str(len(alto))
+
+
 def test_ranking_ordenado_por_score_descendente(app: AppTest) -> None:
     """El top-N sale ordenado de mayor a menor score_vulnerabilidad."""
     ranking = app.dataframe[0].value
     scores = ranking["Score (0-1)"].tolist()
     assert scores == sorted(scores, reverse=True)
     assert len(ranking) == 10  # por defecto se muestran 10
-    # Las cifras de contexto del ranking: tramos, accidentes y score máximo.
-    assert [m.label for m in app.metric] == [
+    # Las cifras de contexto del ranking: van tras las 6 de negocio.
+    assert [m.label for m in app.metric[6:]] == [
         "Tramos en la vista",
         "Accidentes acumulados",
         "Score máximo",

@@ -50,12 +50,27 @@ RANKING_LABELS = {
 }
 
 
-def load_segments() -> pd.DataFrame | None:
-    """Carga el Gold versionado para precargar los agregados de cada tramo."""
-    if not gold_path.is_file():
+def fmt_es(value: float, decimals: int = 0) -> str:
+    """Número en formato español: miles con punto, decimal con coma.
+
+    `fmt_es(1234)` -> '1.234'; `fmt_es(1234.5, 1)` -> '1.234,5'. Se usa en
+    los KPIs para que las cifras se lean como en el resto de la interfaz.
+    """
+    text = f"{value:,.{decimals}f}"
+    return text.replace(",", "\u0001").replace(".", ",").replace("\u0001", ".")
+
+
+@st.cache_data
+def load_segments(path: Path = gold_path) -> pd.DataFrame | None:
+    """Carga el Gold versionado para precargar los agregados de cada tramo.
+
+    Cacheada (la ruta va como argumento para que entre en la clave de caché):
+    cada rerun reutiliza el CSV en vez de releerlo de disco.
+    """
+    if not path.is_file():
         return None
     try:
-        frame = pd.read_csv(gold_path)
+        frame = pd.read_csv(path)
     except (OSError, pd.errors.ParserError):
         return None
     required = {"tramo_id", *(field for field, _ in COUNT_FIELDS), *(f for f, _ in RATIO_FIELDS)}
@@ -87,8 +102,13 @@ GEO_DIR = Path(os.getenv("GEO_PATH", "data/geo"))
 CLASE_COLOR = {"Alto": "#c62828", "Medio": "#f9a825", "Bajo": "#2e7d32"}
 
 
-def load_geo() -> tuple[dict[str, dict], list[dict]]:
+@st.cache_data
+def load_geo(geo_dir: Path = GEO_DIR) -> tuple[dict[str, dict], list[dict]]:
     """Coordenadas de los tramos y trazados de carretera (OpenStreetMap).
+
+    Cacheada (el directorio va como argumento para que entre en la clave de
+    caché): el GeoJSON pesa varios MB y repasarlo en cada rerun alargaba de
+    forma notable cualquier interacción con la interfaz.
 
     `coordenadas_tramos.json` mapea tramo_id -> {lat, lon, carretera} y
     `carreteras.geojson` es una FeatureCollection de LineString con el trazado
@@ -96,8 +116,8 @@ def load_geo() -> tuple[dict[str, dict], list[dict]]:
     mapa real (se muestra un aviso en su lugar).
     """
     try:
-        coords = json.loads((GEO_DIR / "coordenadas_tramos.json").read_text(encoding="utf-8"))
-        ways = json.loads((GEO_DIR / "carreteras.geojson").read_text(encoding="utf-8"))
+        coords = json.loads((geo_dir / "coordenadas_tramos.json").read_text(encoding="utf-8"))
+        ways = json.loads((geo_dir / "carreteras.geojson").read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError):
         return {}, []
     if not isinstance(coords, dict) or not isinstance(ways, dict):
@@ -172,6 +192,66 @@ if segments is not None:
             "Ningún tramo cumple los filtros del panel lateral; se permite la evaluación manual."
         )
         filtered = None
+
+# --- KPIs de negocio (parte superior de la interfaz) -------------------------
+# Se recalculan con los filtros del panel lateral: describen siempre la vista
+# actual de la red sobre los agregados 2023-2025 del Gold versionado.
+if filtered is not None:
+    st.subheader("Indicadores de la red")
+    st.caption(
+        "Principales cifras de negocio de la vista actual (respeta los filtros "
+        "del panel lateral), calculadas sobre los agregados 2023-2025 del Gold "
+        "versionado."
+    )
+    total_acc = int(filtered["total_accidentes"].sum())
+    total_vic = int(filtered["total_victimas"].sum())
+    acc_anual = float(filtered["promedio_anual_acc"].sum())
+    # `vulnerabilidad` es opcional en el Gold (load_segments no la exige).
+    criticos = (
+        int((filtered["vulnerabilidad"] == "Alto").sum())
+        if "vulnerabilidad" in filtered.columns
+        else 0
+    )
+    nocturno = (
+        float((filtered["pct_nocturno"] * filtered["total_accidentes"]).sum() / total_acc)
+        if total_acc
+        else 0.0
+    )
+    k1, k2, k3, k4, k5, k6 = st.columns(6)
+    k1.metric(
+        "Tramos",
+        fmt_es(len(filtered)),
+        delta=f"{len(filtered) / len(segments):.0%} de la red",
+        delta_color="off",
+        help="Tramos que pasan los filtros del panel lateral, sobre el total de la red.",
+    )
+    k2.metric(
+        "Accidentes 2023-2025",
+        fmt_es(total_acc),
+        help="Accidentes acumulados de todos los tramos de la vista.",
+    )
+    k3.metric(
+        "Víctimas",
+        fmt_es(total_vic),
+        help="Víctimas (heridos + fallecidos) acumuladas en la vista.",
+    )
+    k4.metric(
+        "Accidentes / año",
+        fmt_es(acc_anual, decimals=1),
+        help="Media anual de accidentes de los tramos de la vista (2023-2025).",
+    )
+    k5.metric(
+        "Tramos críticos (Alto)",
+        fmt_es(criticos),
+        delta=f"{criticos / len(filtered):.0%} de la vista",
+        delta_color="off",
+        help="Tramos con clase de vulnerabilidad Alta en la vista actual.",
+    )
+    k6.metric(
+        "% accidentes nocturnos",
+        f"{nocturno:.0%}",
+        help="Proporción de accidentes nocturnos, ponderada por accidentes de cada tramo.",
+    )
 
 # --- Mapa real sobre OpenStreetMap (trazados OSM + hitos km interpolados) ----
 # Un punto por tramo coloreado por clase, sobre el trazado real de la vía.
@@ -276,7 +356,16 @@ if filtered is not None:
                     "&nbsp;&nbsp;·&nbsp;&nbsp;línea gris: trazado de la vía (OSM)",
                     unsafe_allow_html=True,
                 )
-                st_folium(mapa_real, height=520, use_container_width=True, key="mapa_real")
+                # returned_objects=[]: el zoom/pan NO devuelve estado a
+                # Streamlit, así que no se lanza un rerun completo (que
+                # reconstruía el mapa entero) en cada interacción.
+                st_folium(
+                    mapa_real,
+                    height=520,
+                    use_container_width=True,
+                    key="mapa_real",
+                    returned_objects=[],
+                )
                 st.caption(
                     f"{pintados} de "
                     f"{len(vista_todo[vista_todo['carretera'].isin(refs_visibles)])} "
