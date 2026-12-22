@@ -47,10 +47,11 @@ def fmt_labels(frame: pd.DataFrame) -> set[str]:
 def app() -> AppTest:
     """Ejecuta la app completa contra el Gold versionado.
 
-    El timeout es generoso: el mapa real (folium) hace que cada arranque tarde
-    varios segundos más que el resto de secciones.
+    El timeout es generoso (180 s): el mapa real (folium) hace que cada
+    arranque tarde unos segundos, y en contenedores con pocos cores libres
+    una ejecución puntual puede alargarse bastante más que la media (~10 s).
     """
-    at = AppTest.from_file(str(REPO_ROOT / APP), default_timeout=90)
+    at = AppTest.from_file(str(REPO_ROOT / APP), default_timeout=180)
     at.run()
     assert not at.exception, f"La app falló al arrancar: {at.exception}"
     return at
