@@ -13,6 +13,43 @@ st.set_page_config(page_title="AcciGuard Burgos", page_icon="🚧", layout="wide
 st.title("AcciGuard Burgos")
 st.caption("Apoyo a la priorización preventiva; no sustituye el criterio del Centro de Control.")
 
+# Estilo de las tarjetas KPI (widgets st.metric): fondo sutil, borde
+# redondeado, filete de acento superior y sombra suave. Afecta a los dos
+# únicos grupos de métricas de la página: los indicadores de la red y las
+# cifras de contexto del ranking.
+st.markdown(
+    """
+    <style>
+    [data-testid="stMetric"] {
+        background: #f8fafc;
+        border: 1px solid #e3e8ef;
+        border-top: 3px solid #3b82f6;
+        border-radius: 12px;
+        padding: 14px 16px;
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+        min-height: 118px;
+    }
+    [data-testid="stMetricLabel"] {
+        color: #5b6b82;
+        font-size: 0.78rem;
+        font-weight: 600;
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+    }
+    [data-testid="stMetricValue"] {
+        color: #10233f;
+        font-size: 1.8rem;
+        font-weight: 700;
+    }
+    [data-testid="stMetricDelta"] {
+        font-size: 0.8rem;
+        font-weight: 600;
+    }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
+
 # Por defecto, el host local: Streamlit lanzado fuera de Docker no resuelve el
 # nombre `api`. docker-compose.yml sobrescribe API_URL con `http://api:8000`
 # (el servicio `api` dentro de la red de compose).
@@ -150,6 +187,84 @@ def preparar_mapa(frame: pd.DataFrame) -> pd.DataFrame:
     return out
 
 
+# Límites de la provincia para acotar el mapa (min_lat, min_lon, max_lat,
+# max_lon): con `max_bounds` + `min_zoom=8` la vista no puede salirse de
+# Burgos, así que no se piden tiles de OpenStreetMap de otras zonas.
+PROVINCIA_BOUNDS = (41.5, -4.5, 43.5, -1.2)
+
+
+@st.cache_data
+def construir_mapa_real(
+    puntos: tuple[tuple, ...], refs_visibles: tuple[str, ...]
+) -> tuple[folium.Map, int]:
+    """Construye el mapa real de OpenStreetMap de los tramos visibles.
+
+    Cacheada: cada rerun (filtros, sliders del evaluador, selectboxes...) en
+    vez de rehacer el mapa reutiliza el ya construido. Los argumentos son
+    tuplas ligeras (id, clase, score, accidentes y etiqueta de cada punto), de
+    modo que la clave de caché es barata de calcular frente a reconstruir y
+    serializar el mapa completo.
+
+    Dos ajustes de carga: `prefer_canvas` dibuja los puntos en canvas (menos
+    DOM que SVG con cientos de marcadores) y la vista va acotada a la
+    provincia con `max_bounds` (viscosidad total) y `min_zoom=8`.
+
+    Devuelve el mapa y el número de tramos situados (los que tienen
+    coordenada en `data/geo/`).
+    """
+    coords, ways = load_geo()
+    situados = [punto for punto in puntos if punto[0] in coords]
+    lats = [coords[punto[0]]["lat"] for punto in situados]
+    lons = [coords[punto[0]]["lon"] for punto in situados]
+    mapa = folium.Map(
+        location=[sum(lats) / len(lats), sum(lons) / len(lons)],
+        zoom_start=9,
+        control_scale=True,
+        prefer_canvas=True,
+        min_zoom=8,
+        min_lat=PROVINCIA_BOUNDS[0],
+        min_lon=PROVINCIA_BOUNDS[1],
+        max_lat=PROVINCIA_BOUNDS[2],
+        max_lon=PROVINCIA_BOUNDS[3],
+        max_bounds=True,
+        maxBoundsViscosity=1.0,
+    )
+    # Trazado real de las carreteras visibles (línea gris de fondo)
+    for feature in ways:
+        ref = (feature.get("properties") or {}).get("ref")
+        if ref not in refs_visibles:
+            continue
+        coordinates = feature["geometry"].get("coordinates") or []
+        if len(coordinates) < 2:
+            continue
+        folium.PolyLine(
+            coordinates, color="#78909c", weight=4, opacity=0.6, tooltip=ref
+        ).add_to(mapa)
+    # Un punto por tramo, coloreado por clase y con tooltip legible
+    for tramo_id, clase, score, accidentes, etiqueta in situados:
+        punto = coords[tramo_id]
+        folium.CircleMarker(
+            location=[punto["lat"], punto["lon"]],
+            radius=6,
+            color=CLASE_COLOR.get(clase, "#455a64"),
+            fill=True,
+            fill_opacity=0.9,
+            weight=1,
+            tooltip=folium.Tooltip(
+                f"<b>{etiqueta}</b><br>"
+                f"Clase: {clase} · "
+                f"score {score:.3f}<br>"
+                f"Accidentes: {accidentes}"
+            ),
+        ).add_to(mapa)
+    mapa.fit_bounds(
+        [[min(lats), min(lons)], [max(lats), max(lons)]],
+        padding=(24, 24),
+        max_zoom=12,
+    )
+    return mapa, len(situados)
+
+
 def apply_filters(frame: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
     """Filtra el Gold con los widgets del panel lateral (A2).
 
@@ -257,7 +372,7 @@ if filtered is not None:
 # Un punto por tramo coloreado por clase, sobre el trazado real de la vía.
 # Los datos se generan con scripts/fetch_geo_data.py y viven en data/geo/.
 if filtered is not None:
-    geo_coords, geo_ways = load_geo()
+    geo_coords, _ = load_geo()
     if not geo_coords:
         st.info(
             "Mapa real no disponible: faltan los datos de `data/geo/`. "
@@ -300,54 +415,15 @@ if filtered is not None:
             vista_geo = vista_geo[vista_geo["carretera"].isin(refs_visibles)]
 
             puntos = [
-                geo_coords[tid] for tid in vista_geo["tramo_id"] if tid in geo_coords
+                (row.tramo_id, row.vulnerabilidad, row.score_vulnerabilidad,
+                 int(row.total_accidentes), row.Tramo)
+                for row in vista_geo.itertuples()
             ]
             if not puntos:
                 st.info("Ningún tramo de la vista actual tiene coordenadas en data/geo.")
             else:
-                lats = [p["lat"] for p in puntos]
-                lons = [p["lon"] for p in puntos]
-                mapa_real = folium.Map(
-                    location=[sum(lats) / len(lats), sum(lons) / len(lons)],
-                    zoom_start=9,
-                    control_scale=True,
-                )
-                # Trazado real de las carreteras visibles (línea gris de fondo)
-                for feature in geo_ways:
-                    ref = (feature.get("properties") or {}).get("ref")
-                    if ref not in refs_visibles:
-                        continue
-                    coordinates = feature["geometry"].get("coordinates") or []
-                    if len(coordinates) < 2:
-                        continue
-                    folium.PolyLine(
-                        coordinates, color="#78909c", weight=4, opacity=0.6, tooltip=ref
-                    ).add_to(mapa_real)
-                # Un punto por tramo, coloreado por clase y con tooltip legible
-                pintados = 0
-                for row in vista_geo.itertuples():
-                    punto = geo_coords.get(row.tramo_id)
-                    if not punto:
-                        continue
-                    folium.CircleMarker(
-                        location=[punto["lat"], punto["lon"]],
-                        radius=6,
-                        color=CLASE_COLOR.get(row.vulnerabilidad, "#455a64"),
-                        fill=True,
-                        fill_opacity=0.9,
-                        weight=1,
-                        tooltip=folium.Tooltip(
-                            f"<b>{row.Tramo}</b><br>"
-                            f"Clase: {row.vulnerabilidad} · "
-                            f"score {row.score_vulnerabilidad:.3f}<br>"
-                            f"Accidentes: {int(row.total_accidentes)}"
-                        ),
-                    ).add_to(mapa_real)
-                    pintados += 1
-                mapa_real.fit_bounds(
-                    [[min(lats), min(lons)], [max(lats), max(lons)]],
-                    padding=(24, 24),
-                    max_zoom=12,
+                mapa_real, pintados = construir_mapa_real(
+                    tuple(puntos), tuple(sorted(refs_visibles))
                 )
                 st.markdown(
                     f'<span style="color:{CLASE_COLOR["Alto"]}">●</span> Alto&nbsp;&nbsp;&nbsp;'
