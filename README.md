@@ -407,8 +407,8 @@ experimento `acciguard-burgos`).
 
 ## 13. CI/CD, calidad y promocion
 
-`.github/workflows/ci-cd.yml` ejecuta en cada PR y en cada push a `main` /
-`feature/**`:
+`.github/workflows/ci-cd.yml` ejecuta en cada PR y en cada push a `main`,
+`develop` o `feature/**`:
 
 1. `ruff check src app scripts tests` (lint).
 2. `pytest --cov=acciguard --cov-fail-under=50` (tests + **cobertura minima 50 %**).
@@ -434,7 +434,7 @@ el comportamiento esperado hasta que el propietario los defina.
 ```text
 main ──► feature/<nombre> ──► pull request ──► checks en verde ──► merge en main
                 │
-                └── develop (integration branch, opcional)
+                └── develop (rama de integración: recibe los pushes directos)
 ```
 
 **Promocion del modelo (manual y documentada):**
