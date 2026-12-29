@@ -47,26 +47,25 @@ interesado se haga la pregunta él también.)*
 
 ## 0:20 – 1:15 · Contexto (25 %)
 
-**Diapositiva:** el problema.
+**Diapositiva:** el problema · *0:20 – 0:45*
 
-> «La provincia tiene más de **seiscientos tramos** evaluados y recursos limitados:
-> no se puede intervenir en todos a la vez. Hoy la priorización se construye con
-> hojas de cálculo, experiencia de las cuadrillas y reuniones que se alargan.
-> Cada decisión es difícil de defender delante de un presupuesto.»
+> «Y aun así la decisión no es fácil: se sigue decidiendo con **hojas de cálculo**,
+> con la memoria de las cuadrillas y en reuniones que se alargan. Y cuando llega
+> el momento de defender una partida presupuestaria, faltan argumentos:
+> **¿por qué este tramo y no el de al lado?**»
 
-**Diapositiva:** la solución en una frase.
+**Diapositiva:** la solución en una frase · *0:45 – 1:00*
 
-> «AcciGuard toma los accidentes de los últimos tres años, los traduce en un
-> **mapa de riesgo tramo a tramo** y entrega una **lista ordenada** por dónde
-> conviene empezar. Nada más abrirlo en el navegador.»
+> «AcciGuard Burgos hace ese trabajo solo: toma tres años de accidentes, los
+> convierte en un **mapa de riesgo tramo a tramo** y te entrega la **lista
+> ordenada por dónde empezar**. Se abre en el navegador y ya está.»
 
-**Diapositiva:** para quién y qué gana.
+**Diapositiva:** para quién y qué gana · *1:00 – 1:15*
 
-> «Lo usa quien decide y quien ejecuta: el **Centro de Control de Burgos**, la
-> **Diputación** y los equipos de **mantenimiento de vía**. Tres beneficios
-> concretos: decisiones **objetivas y defendibles** ante el presupuesto; una
-> revisión que pasa de **horas a minutos**; y **sin instalar nada**, se abre en
-> el navegador de cualquier ordenador.»
+> «Lo usan quien decide y quien ejecuta: el **Centro de Control de Burgos**, la
+> **Diputación** y los equipos de **mantenimiento de vía**. **Qué gana cada uno:**
+> un criterio objetivo que se puede defender, decidir en **minutos en lugar de
+> horas**, y **sin instalar nada**.»
 
 ---
 
