@@ -34,11 +34,10 @@ y cierre. Capturas de respaldo en `docs/presentacion/img/`.
 
 **Diapositiva:** portada con el nombre del producto.
 
-> «**622 tramos de carretera vigilados. 7.660 accidentes en tres años.** Y
-> recursos para actuar solo en unos pocos. **¿Por dónde empezamos?** Por donde
-> más accidentes hay, diríamos… hasta que los datos demuestran que **a veces nos
-> equivocamos**. AcciGuard Burgos resuelve esa pregunta: **dónde intervenir
-> primero.**»
+> «**622 tramos vigilados. 7.660 accidentes en tres años.** Y recursos para
+> actuar solo en unos pocos. **¿Por dónde empezamos?** Por donde más accidentes
+> hay, diríamos… hasta que los datos demuestran que **a veces nos equivocamos**.
+> AcciGuard Burgos resuelve esa pregunta: **dónde intervenir primero.**»
 
 *(Pausa breve tras «¿Por dónde empezamos?»: es el momento de que el
 interesado se haga la pregunta él también.)*
@@ -50,22 +49,22 @@ interesado se haga la pregunta él también.)*
 **Diapositiva:** el problema · *0:20 – 0:45*
 
 > «Y aun así la decisión no es fácil: se sigue decidiendo con **hojas de cálculo**,
-> con la memoria de las cuadrillas y en reuniones que se alargan. Y cuando llega
-> el momento de defender una partida presupuestaria, faltan argumentos:
-> **¿por qué este tramo y no el de al lado?**»
+> la memoria de las cuadrillas y reuniones que se alargan. Y cuando hay que
+> defender una partida, faltan argumentos: **¿por qué este tramo y no el de
+> al lado?**»
 
 **Diapositiva:** la solución en una frase · *0:45 – 1:00*
 
 > «AcciGuard Burgos hace ese trabajo solo: toma tres años de accidentes, los
 > convierte en un **mapa de riesgo tramo a tramo** y te entrega la **lista
-> ordenada por dónde empezar**. Se abre en el navegador y ya está.»
+> ordenada por dónde empezar**.»
 
 **Diapositiva:** para quién y qué gana · *1:00 – 1:15*
 
-> «Lo usan quien decide y quien ejecuta: el **Centro de Control de Burgos**, la
-> **Diputación** y los equipos de **mantenimiento de vía**. **Qué gana cada uno:**
-> un criterio objetivo que se puede defender, decidir en **minutos en lugar de
-> horas**, y **sin instalar nada**.»
+> «Lo usan quien decide y quien ejecuta: **Centro de Control**, **Diputación** y
+> **mantenimiento de vía**. **Qué gana cada uno:** un criterio objetivo que se
+> puede defender, decidir en **minutos en lugar de horas** y **sin instalar
+> nada**.»
 
 ---
 
@@ -80,22 +79,22 @@ interesado se haga la pregunta él también.)*
 
 > «Esta es la pantalla de entrada. En un solo vistazo: **622 tramos** vigilados
 > —los mismos del principio—, **7.660 accidentes** en tres años, **42 personas
-> fallecidas** y **212 tramos en rojo**, el 34 % de la red. Y lo mejor: si aquí a
-> la izquierda filtro por tipo de vía o por titularidad —por ejemplo, solo
-> carreteras estatales—, **todas las cifras se recalculan al instante**. Nunca
-> más buscar en un Excel.»
+> fallecidas** y **212 tramos en rojo**: el 34 % de la red. Y lo mejor: si dejo
+> **solo las carreteras estatales** en el panel de la izquierda, todas las cifras
+> se recalculan al instante. **Nunca más buscar en un Excel.**»
 
-*(Acción: quitar un filtro de "Titularidad" y dejar que las tarjetas cambien.)*
+*(Acción: en «Titularidad» dejar solo «Estatal» y esperar a que se redibujen las
+tarjetas antes de seguir.)*
 
 ### Escena 2 — El mapa · 2:00 – 2:45 (45 s)
 
 **En pantalla:** sección «Mapa real de la red».
 
-> «El mapa es la parte que más gusta. Cada punto es un tramo **en su sitio
-> exacto**, sobre el trazado real de la carretera: **rojo** donde hay que
-> intervenir, **ámbar** donde conviene vigilar, **verde** donde no hay señales.
-> Elige una carretera concreta —mira, la N-234— y el mapa se queda solo con ella.
-> En cinco segundos ves el estado de una vía completa.»
+> «Esta es la parte más visual. Cada punto es un tramo **en su sitio exacto**,
+> sobre el trazado real de la carretera: **rojo** donde hay que intervenir,
+> **ámbar** donde conviene vigilar, **verde** donde todo está en orden. Mira,
+> elijo la N-234 y el mapa se queda solo con ella: en cinco segundos ves el
+> estado de una vía entera.»
 
 *(Acción: elegir "N-234" en el desplegable «Carretera del mapa real».)*
 
@@ -103,11 +102,11 @@ interesado se haga la pregunta él también.)*
 
 **En pantalla:** sección «Ranking de tramos críticos».
 
-> «Y esta es la lista de la que sale el plan de actuación: **los tramos más
-> críticos, ordenados**, con su carretera, su tipo de vía y cuántos accidentes
-> acumulan. El primero de la lista, el N-234 kilómetro 460 a 470, concentra 123
-> accidentes en tres años. Si mañana hay que justificar una partida, **esta
-> tabla es el argumento**. Y se descarga en un clic.»
+> «Y esta es la lista de la que sale el plan: **los tramos más críticos,
+> ordenados**, con su carretera y cuántos accidentes acumulan. El primero, el
+> N-234 kilómetro 460 a 470, concentra **123 accidentes** en tres años. Si hay
+> que justificar una partida presupuestaria, **esta es la respuesta**. Y se
+> descarga en un clic.»
 
 *(Acción: señalar la primera fila y el botón de descarga.)*
 
@@ -115,12 +114,10 @@ interesado se haga la pregunta él también.)*
 
 **En pantalla:** sección «Mapa esquemático de la red» con el evaluador.
 
-> «Por último, el que más diferencia al producto: **puedes simular antes de
-> invertir**. Eliges un tramo, mueves sus indicadores —por ejemplo, qué
-> pasaría si aumentan los accidentes nocturnos— y pulsas *Evaluar
-> vulnerabilidad*: el tramo cambia de clase al momento. Es la herramienta para
-> responder la pregunta *¿merece la pena este tramo?* **antes** de gastar un
-> euro.»
+> «Por último, **la función que más nos diferencia**: el **simulador**. Eliges
+> un tramo, subes la proporción de accidentes nocturnos y pulsas *Evaluar
+> vulnerabilidad*: el tramo **cambia de clase al momento**. La pregunta
+> *¿merece la pena este tramo?* se responde **antes de gastar un solo euro**.»
 
 *(Acción: subir «Proporción nocturna» y pulsar «Evaluar vulnerabilidad»,
 señalando el cambio de clase.)*
@@ -129,29 +126,28 @@ señalando el cambio de clase.)*
 
 ## 4:15 – 5:00 · Limitaciones, mejoras y próximos pasos
 
-**Diapositiva:** limitaciones (se dice en voz alta, con confianza).
+**Diapositiva:** limitaciones · *4:15 – 4:30*
 
-> «Siendo honestos: trabajamos con datos oficiales de la DGT de **2023 a 2025**
-> y sobre la provincia de **Burgos**. Es un **apoyo a la decisión**, no sustituye
-> el criterio del Centro de Control —por eso lo dice la propia pantalla desde el
-> primer segundo.»
+> «Siendo honestos: datos **oficiales de la DGT**, de **2023 a 2025**, y ámbito,
+> la provincia de **Burgos**. Y ojo: es un **apoyo a la decisión**, no sustituye
+> el criterio del Centro de Control.»
 
-**Diapositiva:** mejoras futuras.
+**Diapositiva:** mejoras futuras · *4:30 – 4:42*
 
-> «El siguiente salto está previsto: **meteorología y tráfico en vivo** para
-> explicar el porqué de cada tramo, **previsión de los próximos meses** y
-> **alertas automáticas** cuando un tramo empeora.»
+> «Lo que viene: **meteorología y tráfico en vivo**, **previsión de los próximos
+> meses** y **alertas automáticas** cuando un tramo empeora.»
 
-**Diapositiva:** próximos pasos.
+**Diapositiva:** próximos pasos · *4:42 – 4:52*
 
-> «Próximos pasos, en tres puntos: **piloto de un trimestre** con un equipo
-> real, **formación de media hora** para el Centro de Control e **integración**
-> con el sistema de la Diputación.»
+> «Próximos pasos en tres puntos: un **piloto de un trimestre**, **media hora de
+> formación** e **integración** con el sistema de la Diputación.»
 
-**Diapositiva:** cierre.
+**Diapositiva:** cierre · *4:52 – 5:00*
 
-> «La pregunta no es si los datos ya los tenéis. La pregunta es **por dónde
-> empezáis mañana**. ¿Probamos con una carretera vuestra?»
+> «La pregunta no es si ya tenéis los datos. Es **por dónde empezáis mañana**.
+> ¿Probamos con una carretera vuestra?»
+
+*(Mira a la cámara en la última frase y deja2 s de silencio antes de cortar.)*
 
 ---
 
