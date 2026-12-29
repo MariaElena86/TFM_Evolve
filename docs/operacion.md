@@ -213,7 +213,7 @@ Verificado el 2026-12-14 sobre este repositorio (Docker Desktop 29.9.3):
 | Síntoma | Causa | Acción |
 | --- | --- | --- |
 | `503` en `/predict` | Modelo no registrado en MLflow | `python scripts/train.py ...` + `promote_model.py` |
-| `422` en `/predict` | Entrada fuera del contrato (`extra="forbid"`, rangos) | Corregir el payload (ver README §8.3) |
+| `422` en `/predict` | Entrada fuera del contrato (`extra="forbid"`, rangos) | Corregir el payload (ver README §9.3) |
 | Docker falla en `pip install` | Falta `LICENSE` en el build context | El `Dockerfile` lo copia ya (`COPY ... LICENSE ...`) |
 | `pip-audit` en rojo | Dependencia vulnerable | Subir el pin en `requirements.txt` / `pyproject.toml` y reejecutar la suite |
 | Drift falso positivo tras regenerar el Gold | Baseline desactualizado | `python scripts/build_drift_baseline.py` |

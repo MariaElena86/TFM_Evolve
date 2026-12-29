@@ -2,7 +2,7 @@
 
 ## Formulación
 
-Clasificación multiclase de vulnerabilidad de un tramo bajo una combinación de condición meteorológica y temporal: **Alto**, **Medio** o **Bajo**. La unidad de evaluación es un tramo-periodo futuro, no un registro individual aleatorio.
+Clasificación multiclase de vulnerabilidad de un tramo de la red viaria de Burgos ante colisiones con animales: **Alto**, **Medio** o **Bajo**. La unidad de evaluación es el tramo (una fila por tramo en el Gold), no el accidente individual.
 
 ## Modelos y baseline
 
@@ -108,6 +108,6 @@ Un falso negativo de clase Alto puede dejar un tramo sin atención preventiva; u
 
 - MLflow registra checksum del dataset, configuración, split, features, modelos, métricas y artefactos de evaluación.
 - Solo un modelo revisado puede recibir el alias de producción en el Model Registry.
-- FastAPI expone la clase y probabilidades para un tramo/condición.
+- FastAPI expone la clase y probabilidades para un tramo.
 - Streamlit permite explorar la predicción como apoyo; muestra su carácter orientativo y evita recomendaciones automáticas de despliegue.
 - CI prueba código y contratos; el pipeline de modelo realiza smoke training reproducible sobre fixture sintético, no sobre datos reales.

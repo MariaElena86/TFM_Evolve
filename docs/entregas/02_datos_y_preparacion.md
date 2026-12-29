@@ -2,33 +2,37 @@
 
 **Asignatura:** Proyecto Final de Máster (TFM)  
 **Máster:** Máster en Ciencia de Datos e Inteligencia Artificial  
-**Proyecto:** AcciGuard Burgos — Clasificación de Vulnerabilidad Vial ante Condiciones Meteorológicas Adversas  
+**Proyecto:** AcciGuard Burgos — Clasificación de Vulnerabilidad Vial ante Colisiones con Animales  
 
 ---
 
 ## 1. Qué Datos Necesita el Producto
 
-El objetivo de **AcciGuard Burgos** es clasificar el nivel de vulnerabilidad vial (**`Alto`**, **`Medio`**, **`Bajo`**) en las carreteras principales de la provincia de Burgos (**A-1**, **AP-1**, **N-120**, **N-232**, **N-627**) ante condiciones meteorológicas y temporales específicas.
+El objetivo de **AcciGuard Burgos** es clasificar el nivel de vulnerabilidad vial (**`Alto`**, **`Medio`**, **`Bajo`**) en los tramos de la red viaria de la provincia de Burgos ante colisiones con animales (fauna silvestre/cinegética y animales domésticos).
 
 ### 📌 Unidad de Análisis
-La unidad fundamental de observación es el trinomio:  
-$$\text{Unidad de Análisis} = (\text{Tramo de Carretera}, \text{Condición Meteorológica}, \text{Franja Temporal})$$
+La unidad fundamental de observación es el **tramo de carretera**: segmentos de unos 10 km identificados por `tramo_id` (ej. *N234_KM460_470*). Cada observación acumula la siniestralidad histórica del tramo en el periodo de estudio junto con sus proporciones por condición (nocturnidad, especie, estacionalidad).
 
-Donde cada observación representa el comportamiento y siniestralidad histórica acumulada en un segmento de carretera (de aproximadamente 5 a 10 km) bajo un escenario ambiental concreto (ej. *Tramo A-1 PK 220-230, Nieve, Noche*).
+> **Nota de evolución:** el diseño inicial planteaba un trinomio (tramo,
+> condición meteorológica, franja temporal); la integración de meteorología
+> quedó fuera de esta versión (ver §5) y la franja temporal se modela como
+> proporción nocturna (`pct_nocturno`, 20:00-07:00).
 
 ### 📋 Inventario de Datos
 
 * **Imprescindibles (Must-Have):**
-  1. **Histórico de Siniestralidad Vial (DGT):** Registro de accidentes de tráfico con fecha, hora, carretera, punto kilométrico / tramo, gravedad y causa principal.
-  2. **Series Meteorológicas Históricas (Open-Meteo API):** Registros horarios de temperatura, precipitación acumulada (lluvia), precipitación en forma de nieve y visibilidad (niebla).
-  3. **Franja Temporal / Luz Solar:** Clasificación del registro en horario diurno o nocturno según la tabla orto/ocaso.
+  1. **Histórico de Siniestralidad Vial (DGT):** microdatos oficiales `ACC_ANIMALES` con fecha, hora, carretera, punto kilométrico, especie, gravedad y víctimas.
+  2. **Diccionario de variables de la DGT:** para tipar y codificar los microdatos de forma reproducible.
+  3. **Geometría de la red (OpenStreetMap):** hitos kilométricos (`highway=milestone`) y trazados de carretera para situar cada tramo en el mapa real.
+  4. **Franja Temporal:** clasificación nocturna/crepuscular (20:00-07:00) derivada de la hora del accidente.
 
-* **Deseables (Nice-to-Have):**
-  1. **Intensidad Media Diaria de Tráfico (IMD):** Volumen de vehículos diario por tramo proporcionado por el Ministerio de Transportes (MITMA) para normalizar la exposición al tráfico.
+* **Deseables (Nice-to-Have, no usados en esta versión):**
+  1. **Series Meteorológicas (Open-Meteo API):** temperatura, precipitación y visibilidad por tramo y fecha.
+  2. **Intensidad Media Diaria de Tráfico (IMD):** volumen de vehículos diario por tramo para normalizar la exposición al tráfico.
 
 ### ⏱️ Granularidad e Histórico Seleccionado
-* **Granularidad Temporal:** Horaria y diaria por tramo de carretera.
-* **Profundidad del Histórico:** **3 a 5 años (2021-2024)**. Siguiendo las directrices del máster, trabajar con más de 5 años introduce ruido debido a cambios en la infraestructura vial o variaciones en los modelos de predicción meteorológica. 3-5 años ofrece la ventana óptima de estabilidad para entrenar modelos robustos.
+* **Granularidad final:** agregación por tramo (1 fila por `tramo_id` en el Gold). El evento individual (fecha/hora) vive en las capas Bronze y Silver.
+* **Profundidad del Histórico:** **trienio 2023-2025** (7.660 accidentes): el periodo completo publicado por la DGT en microdatos de accidentes con animales.
 
 ---
 
@@ -38,12 +42,15 @@ Para garantizar la estabilidad y legalidad del producto sin depender de fuentes 
 
 | Fuente de Datos | Proveedor | Tipo de Acceso | Cobertura / Granularidad | Estabilidad y Calidad | Plan B / Contingencia |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Siniestralidad Vial** | DGT / Portal de Datos Abiertos del Gobierno | Descarga directa CSV / XLSX | Provincia de Burgos (2021-2024) / Evento | **Alta** (Fuente oficial del Estado) | Registros de la Junta de Castilla y León |
-| **Meteorología Histórica** | Open-Meteo Historical Weather API | API REST (JSON) sin API Key | Coordenadas de Burgos / Horario | **Muy Alta** (10.000 peticiones diarias gratis) | Datos históricos AEMET OpenData |
+| **Siniestralidad Vial** | DGT / Portal de Datos Abiertos del Gobierno | Descarga directa XLSX | Provincia de Burgos (2023-2025) / Evento | **Alta** (Fuente oficial del Estado) | Registros de la Junta de Castilla y León |
 | **Geometría de Red Viaria** | OpenStreetMap (colaboradores, API Overpass) | API pública JSON / GeoJSON sin clave | Trazado de las 20 carreteras con más accidentes de Burgos + hitos kilométricos (`highway=milestone`) | **Alta** (comunidad activa; licencia ODbL) | IGN / MITMA para trazado oficial; simplificación lineal por coordenadas |
 
-### 🛠️ Ingesta e Integración por API
-La ingesta de datos meteorológicos se realiza de forma automatizada mediante llamadas HTTP a la API de **Open-Meteo** especificando latitud/longitud de las estaciones y centroides de los tramos seleccionados en Burgos, obteniendo respuestas estruturadas en JSON.
+> La **meteorología (Open-Meteo API)** quedó como mejora futura: esta versión
+> no la integra; la nocturnidad y la estacionalidad se cubren con las propias
+> horas y fechas de los microdatos de la DGT.
+
+### 🛠️ Ingesta de microdatos DGT
+La ingesta parte de los Excel oficiales descargados en `data/raw/` (inmutables): la función `load_files()` de `src/acciguard/data/ingestion.py`, con la configuración de `config/files_config.yml`, los convierte a la capa Bronze de forma reproducible desde el notebook `00_ingesta_raw_a_bronze.ipynb`.
 
 ### 🗺️ Ingesta de geometría (OpenStreetMap)
 El trazado de la red y sus **hitos kilométricos** se descargan de la [API Overpass](https://overpass-api.de/) de OpenStreetMap con `scripts/fetch_geo_data.py` (sin clave, con reintentos sobre varios espejos). Se guardan en `data/geo/` y de ahí los lee el mapa de la app: cada tramo del Gold se sitúa interpolando su pk medio (`N234_KM460_470` → 465) entre los dos hitos que lo flanquean. Los tramos de carreteras sin hitos en OpenStreetMap no se representan en el mapa real (limitación documentada en `data/geo/README.md`).
@@ -54,8 +61,8 @@ El trazado de la red y sus **hitos kilométricos** se descargan de la [API Overp
 
 ### 📜 Licencias y Condiciones de Uso
 1. **DGT y Datos Abiertos del Gobierno:** Regulados por la **Ley 37/2007** de reutilización de la información del sector público. Licencia abierta que permite uso académico y comercial citando la fuente original.
-2. **Open-Meteo API:** Licencia **CC BY 4.0** (Attribution 4.0 International), libre para uso analítico con atribución.
-3. **OpenStreetMap:** © colaboradores de OpenStreetMap, licencia **ODbL** (Open Database License); exige atribución, que se hace en la app y en `scripts/fetch_geo_data.py`.
+2. **OpenStreetMap:** © colaboradores de OpenStreetMap, licencia **ODbL** (Open Database License); exige atribución, que se hace en la app y en `scripts/fetch_geo_data.py`.
+3. **Open-Meteo API (fuente prevista, no utilizada en esta versión):** licencia **CC BY 4.0** (Attribution 4.0 International), libre para uso analítico con atribución.
 4. **IGN / MITMA:** Licencia de datos abiertos geográficos con fines de representación e investigación (fuente alternativa de trazado oficial, no usada en esta versión).
 
 ### 🔒 Minimización y Anonimización (Cumplimiento RGPD)
@@ -70,71 +77,61 @@ Siguiendo el principio de **minimización de datos personales** exigido en el m�
 El flujo de procesamiento de datos se estructura en tres capas inmutables y de responsabilidad aislada:
 
 ```text
-[ Fuentes Externas ]
-   │  (DGT CSV + Open-Meteo JSON)
-   ▼
-┌─────────────────────────────────────────────────────────┐
-│ 🥉 CAPA BRONZE (Raw Data Inmutable)                      │
-│ - Copia fiel de los archivos descargados/APIs           │
-│ - Almacenamiento: data/bronze/                          │
-└────────────────────────────┬────────────────────────────┘
-                             │
-                             ▼
-┌─────────────────────────────────────────────────────────┐
-│ 🥈 CAPA SILVER (Limpieza y Conciliación)                │
-│ - Tipado estricto (Fechas ISO, floats, ints)            │
-│ - Imputación de nulos y corrección de duplicados        │
-│ - Generación de banderas: nieve, niebla, lluvia, noche  │
-│ - Join espacio-temporal (Tramo + Clima + Fecha)         │
-│ - Almacenamiento: data/silver/                          │
-└────────────────────────────┬────────────────────────────┘
-                             │
-                             ▼
-┌─────────────────────────────────────────────────────────┐
-│ 🥇 CAPA GOLD (Model-Ready Dataset)                      │
-│ - Consolidación del trinomio (Tramo, Clima, Noche)      │
-│ - Cálculo del Target: Vulnerabilidad (Alto, Medio, Bajo)│
-│ - Almacenamiento: data/gold/                            │
-└─────────────────────────────────────────────────────────┘
+[ Fuentes Externas: Excel DGT + OpenStreetMap ]
+                │
+                ▼
+      [ Bronze ]  ──► data/bronze/   CSV de ingesta inmutables (1 fila = 1 accidente)
+                │
+                ▼
+      [ Silver ]  ──► data/silver/   tipado ISO, especies, nocturnidad, tramo de 10 km
+                │
+                ▼
+      [ Gold ]    ──► data/gold/      agregación por tramo + target multiclase
 ```
 
 ### 📋 Descripción Detallada de Capas
 
 1. **🥉 Capa Bronze (Raw):**
    * **Objetivo:** Garantizar la trazabilidad y reproducibilidad del proyecto.
-   * **Contenido:** Contiene el fichero original de siniestros `data/bronze/dgt_burgos_raw.csv` y los JSON tal cual son devueltos por la API de Open-Meteo en `data/bronze/openmeteo_burgos_raw.json`. No se aplica ninguna modificación ni limpieza sobre esta capa.
+   * **Contenido:** `data/bronze/ACC_ANIMALES_burgos_2023_raw.csv` (y versiones 2024/2025) más `diccionario_datos_acc_animales.csv`, generados desde los Excel de `data/raw/`. Copia fiel e inmutable: no se aplica ninguna limpieza sobre esta capa.
 
 2. **🥈 Capa Silver (Clean & Enriched):**
-   * **Objetivo:** Unificar esquemas, tipar columnas y cruzar meteorología con la red viaria.
+   * **Objetivo:** Unificar esquemas, tipar columnas y agregar los accidentes al tramo.
    * **Transformaciones:**
      * Conversión de cadenas de texto a timestamps ISO 8601 (`YYYY-MM-DD HH:MM:SS`).
-     * Normalización de variables meteorológicas a indicadores booleanos de negocio:
-       * `lluvia_activa`: Precipitación $> 0.2$ mm/h.
-       * `nieve_activa`: Precipitación de nieve $> 0.0$ cm/h.
-       * `niebla_activa`: Visibilidad $< 1000$ metros.
-       * `es_nocturno`: Franja horaria fuera del rango de luz solar orto-ocaso.
-     * Cruzado espacio-temporal asignando a cada accidente el registro meteorológico exacto de su tramo y hora.
+     * Recodificación de especies (corzo, jabalí, resto de fauna cinegética y doméstica) y de la franja nocturna/crepuscular (20:00-07:00).
+     * Asignación del tramo de 10 km a partir de la carretera y el punto kilométrico del accidente.
+   * **Fichero:** `data/silver/ACC_ANIMALES_burgos_silver.csv`.
 
 3. **🥇 Capa Gold (Model-Ready):**
    * **Objetivo:** Servir como única fuente de verdad para la fase de Machine Learning y la UI de Streamlit.
-   * **Estructura de la Tabla Gold (`data/gold/vulnerabilidad_tramos_burgos.csv`):**
+   * **Estructura de la Tabla Gold (`data/gold/accidentalidad_burgos_gold.csv`, 622 filas × 15 columnas):**
 
 | Columna | Tipo de Dato | Descripción |
 | :--- | :--- | :--- |
-| `id_tramo` | `String` | Identificador único del tramo (ej. `A1_PK215_225`) |
-| `carretera` | `String` | Denominación de la vía (`A-1`, `AP-1`, `N-120`, `N-232`, `N-627`) |
-| `condicion_clima` | `String` | Categoría atmosférica (`Nieve`, `Niebla`, `Lluvia`, `Despejado`) |
-| `es_nocturno` | `Integer` | Indicador de franja nocturna (`1` = Noche, `0` = Día) |
-| `total_accidentes` | `Integer` | Número histórico de siniestros acumulados en el tramo |
-| `densidad_siniestros` | `Float` | Accidentes por kilómetro en esa condición |
-| **`nivel_vulnerabilidad`** | `String` | **Variable Target:** **`Alto`**, **`Medio`**, **`Bajo`** |
+| `tramo_id` | `String` | Identificador único del tramo de 10 km (ej. `N234_KM460_470`) |
+| `carretera` | `String` | Código de la vía (ej. `N-234`, `CL-629`) |
+| `tipo_via` | `String` | Tipo de vía |
+| `titularidad_via` | `String` | Titularidad de la vía |
+| `total_accidentes` | `Integer` | Accidentes acumulados en el tramo (2023-2025) |
+| `promedio_anual_acc` | `Float` | Accidentes por año |
+| `pct_nocturno` | `Float` | Proporción nocturna/crepuscular (20:00-07:00) |
+| `pct_cinegetico` | `Float` | Proporción de fauna cinegética |
+| `pct_corzo` | `Float` | Proporción de colisiones con corzo |
+| `pct_jabali` | `Float` | Proporción de colisiones con jabalí |
+| `pct_meses_criticos` | `Float` | Proporción en meses de celo/caza |
+| `total_victimas` | `Integer` | Víctimas acumuladas |
+| `pct_victimas` | `Float` | Proporción de accidentes con víctimas |
+| `score_vulnerabilidad` | `Float` | Índice de vulnerabilidad (suma ponderada). **No entra al modelo** (leakage: el target es su discretización) |
+| **`vulnerabilidad`** | `String` | **Variable Target:** **`Alto`**, **`Medio`**, **`Bajo`** (terciles del score) |
 
-> ⚠️ **Regla de Aislamiento MLOps:** Las transformaciones de modelado como *Split Train/Test*, *StandardScaler* u *One-Hot Encoding* se realizan exclusivamente en los scripts de entrenamiento (`src/features/` y `src/models/`), manteniendo la capa Gold limpia e independiente de algoritmos específicos.
+> ⚠️ **Regla de Aislamiento MLOps:** Las transformaciones de modelado como *Split Train/Test*, *StandardScaler* u *One-Hot Encoding* se realizan exclusivamente en los scripts de entrenamiento (`src/acciguard/features/` y `src/acciguard/models/`), manteniendo la capa Gold limpia e independiente de algoritmos específicos. La integridad del Gold está catalogada en `data/manifest.sha256` y verificada por `tests/test_data.py` y por CI.
 
 ---
 
 ## 5. Riesgos y Limitaciones del Conjunto de Datos
 
-1. **Desequilibrio de Clases:** La gran mayoría de franjas horarias y tramos no presentan siniestros o se clasifican con vulnerabilidad `Baja`. Este desequilibrio será abordado durante la fase de Machine Learning mediante técnicas de ponderación de clases (`class_weight='balanced'`) y métricas orientadas a negocio (Recall y F1-score por clase).
-2. **Resolución Espacial de la Meteorología:** La API de Open-Meteo proporciona datos basados en rejillas de interpolación meteorológica. Aunque la precisión es alta, microclimas muy localizados en desfiladeros o puertos de montaña pueden presentar pequeñas desviaciones respecto a la calzada.
-3. **Resiliencia y Autonomía del Proyecto:** Al descargar e inmutabilizar las respuestas de la API en la capa **Bronze**, el proyecto es 100% autónomo y reproducible localmente aunque la API de Open-Meteo experimentara caídas temporales de servicio.
+1. **Balance de clases por construcción:** el target son los terciles del score (212 `Alto` / 205 `Medio` / 205 `Bajo`), por lo que las clases quedan casi equilibradas; el entrenamiento usa `class_weight='balanced'` y se evalúa con Recall y F1 por clase. El target refleja el **ranking** del score, no una probabilidad absoluta de siniestralidad.
+2. **Cobertura temporal y geográfica:** sólo la provincia de Burgos y el trienio 2023-2025; el modelo no es extrapolable a otras provincias ni a periodos distintos sin reentrenar.
+3. **Cobertura del mapa real:** no todas las carreteras tienen hitos kilométricos en OpenStreetMap; esos tramos no aparecen en el mapa real (siguen visibles en el mapa esquemático y en el ranking). Detalle en `data/geo/README.md`.
+4. **Resiliencia y Reproducibilidad:** el Gold versionado y el manifiesto SHA-256 (`data/manifest.sha256`) hacen el proyecto autónomo y reproducible localmente: las capas se regeneran desde la fuente con los notebooks `00`→`03` y `data/geo/` se regenera de forma idempotente con `scripts/fetch_geo_data.py` (varios espejos y reintentos).

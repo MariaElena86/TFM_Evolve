@@ -53,6 +53,13 @@ El procesamiento de datos y modelado se organiza bajo la **Arquitectura Medallon
                 └──> [ Streamlit Interactive Dashboard ]
 ```
 
+**Ficheros clave del flujo:**
+
+* **Ingesta:** `src/acciguard/data/ingestion.py` (`load_files()`, `save_file()`) con `config/files_config.yml` (rutas y provincias).
+* **Contrato del Gold:** `src/acciguard/data/pipeline.py` (`GOLD_COLUMNS`, `validate_gold()`, `load_gold()`): esquema de 15 columnas, unicidad de `tramo_id`, clases y rangos.
+* **Features:** `src/acciguard/features/build_features.py` (`build_features()`, `FEATURE_COLUMNS`: las 9 features numericas).
+* **Integridad:** `scripts/build_data_manifest.py` genera `data/manifest.sha256`; lo verifican `tests/test_data.py` y el paso `--check` de CI.
+
 ---
 
 ## 5. Estructura del Repositorio
@@ -152,7 +159,9 @@ docker compose --profile jupyter up -d             # Jupyter Lab
 
 El `Dockerfile` define `HEALTHCHECK` contra `GET /health`, y `docker-compose.yml`
 lo repite para `api`, `app` (Streamlit `/_stcore/health`), `mlflow` y `jupyter`;
-el perfil `training` espera a que MLflow este sano antes de entrenar.
+el perfil `training` espera a que MLflow este sano antes de entrenar. Todo
+corre **localmente con Docker Compose**: no hay orquestador (Kubernetes) ni
+despliegue remoto.
 
 > **Nota MLflow 3.x:** el servidor valida el `Host` header (proteccion
 > anti DNS-rebinding). `docker-compose.yml` fija
@@ -213,26 +222,41 @@ docker compose --profile training run --rm train
   `plots/confusion_matrix.png`, `reports/run_summary.md`, `model/` (con
   **firma** e `input_example`) y, en el raiz, `reports/model_comparison.csv`.
 
-**Registro y promocion del modelo** (ver seccion 13):
-
-```bash
-# 1. Registrar la candidata y asignar el alias `challenger`
-python scripts/promote_model.py --run-id <RUN_ID>
-
-# 2. Tras revision humana, comparar con el champion y promover
-python scripts/promote_model.py --run-id <RUN_ID> --promote-to-champion --confirm-reviewed
-```
-
-La primera version registrada se marca ademas como **baseline**. La promocion
-**compara** `test_macro_f1` de la candidata contra la del `champion` actual y
-se niega si no la supera (usal `--force` para forzarla). La decision es
-**manual**: no hay despliegue automatico a produccion.
+**Registro y promocion del modelo:** ver la seccion 13 (alias
+`challenger`/`champion`, comparacion de `test_macro_f1` y revision humana
+obligatoria; no hay despliegue automatico).
 
 ---
 
-## 8. Obtener una prediccion
+## 8. Resultados del proyecto
 
-### 8.1 Inferencia online (API REST)
+Metricas sobre el conjunto de prueba (20 %, 125 tramos) del Gold versionado,
+registradas en MLflow (experimento `acciguard-burgos`):
+
+| Candidato | Macro F1 | Balanced Accuracy | Recall Alto | Recall Medio | Recall Bajo |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| **`arbol_decision`** *(mejor)* | **0.9364** | **0.9357** | 0.9535 | 0.9512 | 0.9024 |
+| `random_forest` | 0.9280 | 0.9276 | 0.9535 | 0.9024 | 0.9268 |
+| `regresion_logistica` | 0.9269 | 0.9276 | 0.9535 | 0.8293 | 1.0000 |
+| `baseline_mayoritario` | 0.1706 | 0.3333 | 1.0000 | 0.0000 | 0.0000 |
+
+**Validacion temporal** (notebook `08_validacion_temporal.ipynb`: train
+2023-2024 -> test 2025, 492 tramo-anos nunca vistos, umbrales estimados solo
+con el train, cero fuga): macro-F1 de **0.9980** (`regresion_logistica`)
+frente a 0.1628 del baseline y 0.4822 de la persistencia, es decir, **sin
+degradacion en un anio no visto**.
+
+> **Honestidad del resultado:** el target es una funcion determinista de las
+> features (indice del notebook 03), por lo que el valor relevante es la
+> ausencia de caida respecto al split aleatorio, no el absoluto; el modelo
+> clasifica el ranking historico de tramos, no predice siniestralidad futura.
+> Las metricas vigentes se consultan en MLflow (`http://localhost:5000`).
+
+---
+
+## 9. Obtener una prediccion
+
+### 9.1 Inferencia online (API REST)
 
 ```bash
 # Arrancar la API (o usar el contenedor `api` de docker compose)
@@ -296,7 +320,7 @@ evaluador**, con los filtros en la barra lateral:
 * **Evaluador puntual**: el formulario original (3 conteos + 6
   proporciones) que llama a `POST /predict`.
 
-### 8.2 Inferencia batch (script)
+### 9.2 Inferencia batch (script)
 
 ```bash
 # input.json puede contener un objeto o una lista de tramos
@@ -304,7 +328,7 @@ python scripts/predict.py --input input.json --model-uri models:/AcciGuardVulner
 acciguard predict --input input.json
 ```
 
-### 8.3 Contrato de la API
+### 9.3 Contrato de la API
 
 | Metodo | Ruta | Entrada | Salida | Errores |
 | --- | --- | --- | --- | --- |
@@ -337,7 +361,7 @@ Documentacion interactiva: `http://localhost:8000/docs` (Swagger).
 
 ---
 
-## 9. Tipo de inferencia
+## 10. Tipo de inferencia
 
 **Predominantemente online**, con una via batch de apoyo:
 
@@ -348,23 +372,6 @@ Documentacion interactiva: `http://localhost:8000/docs` (Swagger).
   con uno o varios tramos sin levantar el servidor.
 
 No hay inferencia programada ni streaming.
-
----
-
-## 10. Arquitectura desplegada
-
-| Servicio | Donde corre | Imagen | Puerto | Health check |
-| --- | --- | --- | --- | --- |
-| API FastAPI | Docker (`docker compose up`) | `acciguard:local` | 8000 | `GET /health` (Dockerfile + compose) |
-| Dashboard Streamlit | Docker | `acciguard:local` | 8501 | `GET /_stcore/health` (compose) |
-| MLflow tracking + registry | Docker | `ghcr.io/mlflow/mlflow:v3.18.1` | 5000 | `GET /health` |
-| Entrenamiento | Docker, perfil `training` (manual) | `acciguard:local` | — | — |
-| Jupyter Lab | Docker, perfil `jupyter` | `acciguard-notebooks:local` | 8888 | `GET /api` |
-| Qdrant | Docker, perfil `genai` | `qdrant/qdrant:v1.12.1` | 6333 | — |
-
-Todo corre **localmente con Docker Compose**: no hay orquestador (Kubernetes)
-ni despliegue remoto. El detalle operativo, la verificacion del despliegue y
-la estrategia de reentrenamiento estan en [`docs/operacion.md`](docs/operacion.md).
 
 ---
 
