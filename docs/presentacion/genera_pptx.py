@@ -121,14 +121,11 @@ def construir() -> Path:
     # 1 · Portada
     s = nueva(prs, NAVY)
     rect(s, 0, Inches(6.6), ANCHO, Inches(0.9), BLUE)
-    texto(s, Inches(1), Inches(2.2), Inches(11.3), Inches(1.4),
+    texto(s, Inches(1), Inches(2.3), Inches(11.3), Inches(1.4),
           "AcciGuard Burgos", size=54, color=WHITE, bold=True, align=PP_ALIGN.CENTER)
-    texto(s, Inches(1.5), Inches(3.5), Inches(10.3), Inches(1),
+    texto(s, Inches(1.5), Inches(3.6), Inches(10.3), Inches(1),
           "Priorizar dónde intervenir en la red de carreteras de la provincia",
           size=24, color=RGBColor(147, 197, 253), align=PP_ALIGN.CENTER)
-    texto(s, Inches(1.5), Inches(4.6), Inches(10.3), Inches(0.6),
-          "Del dato de accidentes a la lista de tramos por donde empezar",
-          size=16, color=RGBColor(203, 213, 225), align=PP_ALIGN.CENTER)
     texto(s, Inches(1), Inches(6.75), Inches(11.3), Inches(0.5),
           "Demo de producto · 5 minutos", size=14, color=WHITE,
           align=PP_ALIGN.CENTER)
@@ -139,12 +136,11 @@ def construir() -> Path:
     texto(s, Inches(0.9), Inches(2.1), Inches(4.2), Inches(2.2),
           [("622", 72, BLUE, True), ("tramos de carretera evaluados en la provincia", 16, GRAY, False)],
           align=PP_ALIGN.CENTER)
-    vinetas(s, Inches(5.5), Inches(2.2), Inches(7.2), [
-        "No se puede intervenir en todos a la vez: hay que elegir.",
-        "Hoy la priorización se arma con hojas de cálculo y reuniones que se alargan.",
-        "Cada decisión es difícil de defender delante de un presupuesto.",
-        "Y si el criterio cambia, hay que empezar de cero.",
-    ])
+    vinetas(s, Inches(5.5), Inches(2.4), Inches(7.2), [
+        "No se puede intervenir en todos a la vez.",
+        "Hoy se decide con hojas de cálculo y reuniones que se alargan.",
+        "Y cada decisión es difícil de defender ante un presupuesto.",
+    ], size=19)
     pie(s, 2)
 
     # 3 · La solución
@@ -157,18 +153,15 @@ def construir() -> Path:
     ]
     for i, (t1, t2, col) in enumerate(cajas):
         x = Inches(0.7 + i * 4.25)
-        caja = rect(s, x, Inches(2.5), Inches(3.7), Inches(2.4), WHITE)
+        caja = rect(s, x, Inches(2.9), Inches(3.7), Inches(2.4), WHITE)
         caja.line.color.rgb = RGBColor(226, 232, 240)
         caja.line.width = Pt(1.25)
-        rect(s, x, Inches(2.5), Inches(3.7), Inches(0.16), col)
-        texto(s, x + Inches(0.25), Inches(3.0), Inches(3.2), Inches(1.6),
+        rect(s, x, Inches(2.9), Inches(3.7), Inches(0.16), col)
+        texto(s, x + Inches(0.25), Inches(3.4), Inches(3.2), Inches(1.6),
               [(t1, 20, NAVY, True), (t2, 15, GRAY, False)], align=PP_ALIGN.CENTER)
         if i < 2:
-            texto(s, x + Inches(3.75), Inches(3.3), Inches(0.5), Inches(0.8),
+            texto(s, x + Inches(3.75), Inches(3.7), Inches(0.5), Inches(0.8),
                   "→", size=34, color=RGBColor(148, 163, 184), align=PP_ALIGN.CENTER)
-    texto(s, Inches(1), Inches(5.5), Inches(11.3), Inches(0.8),
-          "Se abre en el navegador: sin instalar nada y sin cambiar de herramienta.",
-          size=17, color=GRAY, align=PP_ALIGN.CENTER)
     pie(s, 3)
 
     # 4 · Para quién y qué gana
