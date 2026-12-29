@@ -34,10 +34,14 @@ y cierre. Capturas de respaldo en `docs/presentacion/img/`.
 
 **Diapositiva:** portada con el nombre del producto.
 
-> «Si hay que elegir por dónde empieza la carretera de una provincia, casi todos
-> responderíamos lo mismo: *por donde hay más accidentes*. Pero los datos de
-> Burgos dicen que eso no siempre es lo que más vidas salva. AcciGuard Burgos
-> resuelve exactamente esa pregunta: **dónde intervenir primero, con evidencia.**»
+> «**622 tramos de carretera vigilados. 7.660 accidentes en tres años.** Y
+> recursos para actuar solo en unos pocos. **¿Por dónde empezamos?** Por donde
+> más accidentes hay, diríamos… hasta que los datos demuestran que **a veces nos
+> equivocamos**. AcciGuard Burgos resuelve esa pregunta: **dónde intervenir
+> primero.**»
+
+*(Pausa breve tras «¿Por dónde empezamos?»: es el momento de que el
+interesado se haga la pregunta él también.)*
 
 ---
 
@@ -75,11 +79,12 @@ y cierre. Capturas de respaldo en `docs/presentacion/img/`.
 
 **En pantalla:** panel principal con las tarjetas KPI y el panel lateral de filtros.
 
-> «Esta es la pantalla de entrada. En un solo vistazo: **622 tramos** vigilados,
-> **7.660 accidentes** en tres años, **42 personas fallecidas** y **212 tramos en
-> rojo**, el 34 % de la red. Y lo mejor: si aquí a la izquierda filtro por tipo de
-> vía o por titularidad —por ejemplo, solo carreteras estatales—, **todas las
-> cifras se recalculan al instante**. Nunca más buscar en un Excel.»
+> «Esta es la pantalla de entrada. En un solo vistazo: **622 tramos** vigilados
+> —los mismos del principio—, **7.660 accidentes** en tres años, **42 personas
+> fallecidas** y **212 tramos en rojo**, el 34 % de la red. Y lo mejor: si aquí a
+> la izquierda filtro por tipo de vía o por titularidad —por ejemplo, solo
+> carreteras estatales—, **todas las cifras se recalculan al instante**. Nunca
+> más buscar en un Excel.»
 
 *(Acción: quitar un filtro de "Titularidad" y dejar que las tarjetas cambien.)*
 
