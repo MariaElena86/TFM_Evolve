@@ -1,8 +1,20 @@
 # Guion del vídeo (5 minutos) — AcciGuard Burgos
 
-**Objetivo:** vender la utilidad del producto a un posible interesado.
-**Reglas:** no se enseña código, ni bases de datos, ni tablas de datos, ni la memoria
-escrita. Solo lo que ve el usuario. Todo el peso está en la demo (75 %).
+> ### 📋 Ficha del encargo — NO se dice en vídeo
+>
+> Este bloque es la pauta para **quien graba**, no texto hablado. En el vídeo no se
+> nombra el objetivo ni se hablan las reglas: la venta se hace **mostrando la
+> aplicación y explicando qué hace y para qué sirve**, nunca anunciándola.
+>
+> - **Objetivo:** que el interesado salga sabiendo qué problema resuelve la
+>   aplicación, quién la usa y qué gana con ella.
+> - **Reglas:** nada de código, bases de datos, tablas de datos ni memoria escrita.
+>   Solo lo que ve el usuario. Todo el peso está en la demo (75 %).
+>
+> **Cómo leer este guion:** lo único que se pronuncia está entre «...». Dentro de
+> las comillas, lo que está en **negrita** es énfasis al hablar. Fuera de las
+> comillas, *(cursiva entre paréntesis)* es una acción que hacer y lo demás
+> (títulos, **Diapositiva:**, **En pantalla:**) son indicaciones tuyas o del editor.
 
 | Bloque | Tiempo | % |
 | :--- | :--- | --- |
@@ -12,8 +24,9 @@ escrita. Solo lo que ve el usuario. Todo el peso está en la demo (75 %).
 
 *Demostración + cierre = 75 % del tiempo, tal como pide el enunciado.*
 
-**Material:** app levantada (`docker compose up app`) y `docs/presentacion/AcciGuard_Burgos_presentacion.pptx`
-para las diapositivas de apertura y cierre. Capturas de respaldo en `docs/presentacion/img/`.
+**Material (tuyo, no se menciona en el vídeo):** app levantada (`docker compose up app`) y
+`docs/presentacion/AcciGuard_Burgos_presentacion.pptx` para las diapositivas de apertura
+y cierre. Capturas de respaldo en `docs/presentacion/img/`.
 
 ---
 
@@ -53,10 +66,10 @@ para las diapositivas de apertura y cierre. Capturas de respaldo en `docs/presen
 
 ---
 
-## 1:15 – 4:15 · Demostración (75 %)
+## 1:15 – 4:15 · Demostración (60 %; con el cierre suma el 75 %)
 
-> *Señal de guion: a partir de aquí se comparte pantalla con la app en vivo.
-> Las diapositivas del PPT con capturas sirven de apoyo si algo falla.*
+> *Indicación técnica (no se dice): aquí cambias a compartir pantalla con la app en
+> vivo. Las diapositivas del PPT con capturas sirven de apoyo si algo falla.*
 
 ### Escena 1 — El panel · 1:15 – 2:00 (45 s)
 
