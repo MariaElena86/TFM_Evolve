@@ -11,13 +11,14 @@
 > - **Reglas:** nada de código, bases de datos, tablas de datos ni memoria escrita.
 >   Solo lo que ve el usuario. Todo el peso está en la demo (75 %).
 >
-> **Cómo leer este guion:** lo único que se pronuncia está entre «...». Dentro de
-> las comillas, lo que está en **negrita** es énfasis al hablar. Fuera de las
-> comillas, *(cursiva entre paréntesis)* es una acción que hacer y lo demás
-> (títulos, **Diapositiva:**, **En pantalla:**) son indicaciones tuyas o del editor.
+> **Cómo leer este guion:** lo único que se pronuncia está entre «...»: es la
+> **locución**, léela en voz alta tal cual, con naturalidad, como si se lo
+> contaras a alguien delante de ti. Lo marcado **En pantalla:** es lo que haces
+> mientras hablas (clic, espera, cambio de diapositiva). Los títulos y las marcas
+> de tiempo son tuyos, no se dicen.
 
 | Bloque | Tiempo | % |
-| :--- | :--- | --- |
+| :--- | :--- | :--- |
 | Gancho + contexto (problema, solución, quién lo usa, beneficio) | 0:00 – 1:15 | 25 % |
 | Demostración en la app (4 escenas) | 1:15 – 4:15 | 60 % |
 | Limitaciones, mejoras, próximos pasos y cierre | 4:15 – 5:00 | 15 % |
@@ -32,120 +33,115 @@ y cierre. Capturas de respaldo en `docs/presentacion/img/`.
 
 ## 0:00 – 0:20 · Gancho (portada)
 
-**Diapositiva:** portada con el nombre del producto.
+**En pantalla:** PPT en pantalla completa, diapositiva 1.
 
-> «**622 tramos vigilados. 7.660 accidentes en tres años.** Y recursos para
-> actuar solo en unos pocos. **¿Por dónde empezamos?** Por donde más accidentes
-> hay, diríamos… hasta que los datos demuestran que **a veces nos equivocamos**.
-> AcciGuard Burgos resuelve esa pregunta: **dónde intervenir primero.**»
+> «¿Por dónde empezáis si solo podéis intervenir en unos pocos de los **622
+> tramos de carretera de Burgos**? La respuesta de siempre es *“por donde hay
+> más accidentes”*… y a veces nos equivocamos. Os enseño **AcciGuard Burgos**:
+> la aplicación que resuelve esa pregunta con datos.»
 
-*(Pausa breve tras «¿Por dónde empezamos?»: es el momento de que el
-interesado se haga la pregunta él también.)*
+*(Pausa breve tras «y a veces nos equivocamos»: deja que se lo pregunte.)*
 
 ---
 
 ## 0:20 – 1:15 · Contexto (25 %)
 
-**Diapositiva:** el problema · *0:20 – 0:45*
+### Diapositiva: el problema · *0:20 – 0:45*
 
-> «Y aun así la decisión no es fácil: se sigue decidiendo con **hojas de cálculo**,
-> la memoria de las cuadrillas y reuniones que se alargan. Y cuando hay que
-> defender una partida, faltan argumentos: **¿por qué este tramo y no el de
-> al lado?**»
+> «Y ojo, que la decisión no es fácil. Ahora mismo se sigue decidiendo con
+> **hojas de cálculo**, con la memoria de las cuadrillas y en reuniones que se
+> alargan. Y llega el momento de defender una partida en el presupuesto… y
+> faltan argumentos: **¿por qué este tramo y no el de al lado?**»
 
-**Diapositiva:** la solución en una frase · *0:45 – 1:00*
+### Diapositiva: la solución · *0:45 – 1:00*
 
-> «AcciGuard Burgos hace ese trabajo solo: toma tres años de accidentes, los
-> convierte en un **mapa de riesgo tramo a tramo** y te entrega la **lista
-> ordenada por dónde empezar**.»
+> «Por eso construimos **AcciGuard Burgos**. Coge los accidentes de los últimos
+> tres años, los convierte en un **mapa de riesgo de cada tramo** y os devuelve
+> la **lista ordenada por dónde empezar**.»
 
-**Diapositiva:** para quién y qué gana · *1:00 – 1:15*
+### Diapositiva: para quién y qué gana · *1:00 – 1:15*
 
-> «Lo usan quien decide y quien ejecuta: **Centro de Control**, **Diputación** y
-> **mantenimiento de vía**. **Qué gana cada uno:** un criterio objetivo que se
-> puede defender, decidir en **minutos en lugar de horas** y **sin instalar
-> nada**.»
+> «¿Y quién lo usa? Quien decide y quien ejecuta: **Centro de Control**,
+> **Diputación** y **mantenimiento de vía**. ¿Qué gana cada uno? Un criterio
+> objetivo que se puede defender, decidir en **minutos lo que antes costaba
+> horas**… y todo **sin instalar nada**.»
 
 ---
 
 ## 1:15 – 4:15 · Demostración (60 %; con el cierre suma el 75 %)
 
-> *Indicación técnica (no se dice): aquí cambias a compartir pantalla con la app en
-> vivo. Las diapositivas del PPT con capturas sirven de apoyo si algo falla.*
+> *En pantalla (no se dice): aquí cambias a compartir la aplicación en vivo. El PPT
+> con capturas sirve de respaldo si algo falla.*
 
-### Escena 1 — El panel · 1:15 – 2:00 (45 s)
+### Escena 1 — El panel · *1:15 – 2:00*
 
-**En pantalla:** panel principal con las tarjetas KPI y el panel lateral de filtros.
+**En pantalla:** panel principal. Di el primer párrafo y, en «…dejo en el panel solo
+las carreteras estatales», deja **solo «Estatal»** en *Titularidad* y espera a que se
+redibujen las tarjetas.
 
-> «Esta es la pantalla de entrada. En un solo vistazo: **622 tramos** vigilados
-> —los mismos del principio—, **7.660 accidentes** en tres años, **42 personas
-> fallecidas** y **212 tramos en rojo**: el 34 % de la red. Y lo mejor: si dejo
-> **solo las carreteras estatales** en el panel de la izquierda, todas las cifras
-> se recalculan al instante. **Nunca más buscar en un Excel.**»
+> «Vamos a verlo en marcha. Esta es la pantalla de entrada y en un solo vistazo
+> tenéis todo: los **622 tramos** —los mismos del principio—, **7.660
+> accidentes** en tres años, **42 personas fallecidas** y **212 tramos en rojo**:
+> el 34 % de la red. Y ahora fijaos: si dejo en el panel solo las carreteras
+> estatales… **mirad cómo se recalcula todo al instante**. Se acabó buscar en un
+> Excel.»
 
-*(Acción: en «Titularidad» dejar solo «Estatal» y esperar a que se redibujen las
-tarjetas antes de seguir.)*
+### Escena 2 — El mapa · *2:00 – 2:45*
 
-### Escena 2 — El mapa · 2:00 – 2:45 (45 s)
+**En pantalla:** sección del mapa. En «Os enseño: elijo la N-234», elige **N-234** en
+*Carretera del mapa real* y deja que se centre.
 
-**En pantalla:** sección «Mapa real de la red».
+> «Ahora, la parte más visual: el mapa. Cada punto es un tramo **en su sitio
+> exacto**, sobre el trazado real de la carretera: **rojo** donde hay que
+> intervenir, **ámbar** donde conviene vigilar, **verde** donde todo está en
+> orden. Os enseño: elijo la N-234 y el mapa se queda solo con ella. En cinco
+> segundos veis el estado de una vía entera.»
 
-> «Esta es la parte más visual. Cada punto es un tramo **en su sitio exacto**,
-> sobre el trazado real de la carretera: **rojo** donde hay que intervenir,
-> **ámbar** donde conviene vigilar, **verde** donde todo está en orden. Mira,
-> elijo la N-234 y el mapa se queda solo con ella: en cinco segundos ves el
-> estado de una vía entera.»
+### Escena 3 — El ranking · *2:45 – 3:30*
 
-*(Acción: elegir "N-234" en el desplegable «Carretera del mapa real».)*
-
-### Escena 3 — El ranking · 2:45 – 3:30 (45 s)
-
-**En pantalla:** sección «Ranking de tramos críticos».
+**En pantalla:** sección del ranking. Señala con el ratón la primera fila y, al final,
+el botón de descarga.
 
 > «Y esta es la lista de la que sale el plan: **los tramos más críticos,
-> ordenados**, con su carretera y cuántos accidentes acumulan. El primero, el
-> N-234 kilómetro 460 a 470, concentra **123 accidentes** en tres años. Si hay
+> ordenados**, con su carretera y con los accidentes de cada uno. Mirad el
+> primero: N-234, kilómetro 460 a 470… **123 accidentes** en tres años. Si hay
 > que justificar una partida presupuestaria, **esta es la respuesta**. Y se
 > descarga en un clic.»
 
-*(Acción: señalar la primera fila y el botón de descarga.)*
+### Escena 4 — El simulador · *3:30 – 4:15*
 
-### Escena 4 — El simulador · 3:30 – 4:15 (45 s)
+**En pantalla:** evaluador. Sube *Proporción nocturna* al pulsar «subís la proporción»
+y pulsa **Evaluar vulnerabilidad** al decir «pulsáis»; señala el cambio de clase.
 
-**En pantalla:** sección «Mapa esquemático de la red» con el evaluador.
-
-> «Por último, **la función que más nos diferencia**: el **simulador**. Eliges
-> un tramo, subes la proporción de accidentes nocturnos y pulsas *Evaluar
-> vulnerabilidad*: el tramo **cambia de clase al momento**. La pregunta
-> *¿merece la pena este tramo?* se responde **antes de gastar un solo euro**.»
-
-*(Acción: subir «Proporción nocturna» y pulsar «Evaluar vulnerabilidad»,
-señalando el cambio de clase.)*
+> «Y ahora, **la función que más nos diferencia**: el simulador. Elegís un tramo,
+> subís la proporción de accidentes nocturnos y pulsáis *Evaluar vulnerabilidad*…
+> y fijaos: **el tramo cambia de clase al momento**. Así se responde *¿merece la
+> pena este tramo?* **antes de gastar un solo euro**.»
 
 ---
 
 ## 4:15 – 5:00 · Limitaciones, mejoras y próximos pasos
 
-**Diapositiva:** limitaciones · *4:15 – 4:30*
+### Diapositiva: limitaciones · *4:15 – 4:30*
 
-> «Siendo honestos: datos **oficiales de la DGT**, de **2023 a 2025**, y ámbito,
-> la provincia de **Burgos**. Y ojo: es un **apoyo a la decisión**, no sustituye
-> el criterio del Centro de Control.»
+> «Antes de acabar, siendo honestos: los datos son **oficiales, de la DGT**, y van
+> de **2023 a 2025**; el ámbito es la provincia de **Burgos**. Y ojo: esto es un
+> **apoyo a la decisión**, no sustituye el criterio del Centro de Control.»
 
-**Diapositiva:** mejoras futuras · *4:30 – 4:42*
+### Diapositiva: mejoras futuras · *4:30 – 4:42*
 
 > «Lo que viene: **meteorología y tráfico en vivo**, **previsión de los próximos
-> meses** y **alertas automáticas** cuando un tramo empeora.»
+> meses**… y **alertas automáticas** cuando un tramo empeora.»
 
-**Diapositiva:** próximos pasos · *4:42 – 4:52*
+### Diapositiva: próximos pasos · *4:42 – 4:52*
 
-> «Próximos pasos en tres puntos: un **piloto de un trimestre**, **media hora de
-> formación** e **integración** con el sistema de la Diputación.»
+> «Y los próximos pasos, en tres puntos: un **piloto de un trimestre**, **media
+> hora de formación**… e **integración** con el sistema de la Diputación.»
 
-**Diapositiva:** cierre · *4:52 – 5:00*
+### Diapositiva: cierre · *4:52 – 5:00*
 
-> «La pregunta no es si ya tenéis los datos. Es **por dónde empezáis mañana**.
-> ¿Probamos con una carretera vuestra?»
+> «Así que la pregunta no es si ya tenéis los datos: es **por dónde empezáis
+> mañana**. ¿Probamos con una carretera vuestra?»
 
 *(Mira a la cámara en la última frase y deja2 s de silencio antes de cortar.)*
 
@@ -158,3 +154,4 @@ señalando el cambio de clase.)*
 - [ ] Capturas de respaldo en `docs/presentacion/img/` por si la app falla en directo.
 - [ ] Ningún dato personal ni credencial en pantalla (la app solo muestra agregados).
 - [ ] Cronómetro a la vista: contexto termina a **1:15**, demo a **4:15**.
+- [ ] Locución leída en voz alta al menos una vez antes de grabar (mide el tiempo real).
