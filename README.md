@@ -105,7 +105,6 @@ El procesamiento de datos y modelado se organiza bajo la **Arquitectura Medallon
 ├── docker-compose.yml       # Orquestacion (app, api, mlflow, train, jupyter, qdrant)
 ├── pyproject.toml           # Paquete, entry points, cobertura y lint
 ├── requirements.txt         # Dependencias con rangos verificados
-├── requirements.lock.txt    # Versiones exactas usadas en la imagen (entorno reproducible)
 └── README.md                # Documentacion principal
 ```
 
@@ -393,7 +392,6 @@ Ademas del propio modelo, cada ejecucion deja:
 | Logs estructurados | stdout (JSON por linea) | `timestamp`, `level`, `logger`, `message` + campos extra (`endpoint`, `latency_ms`, `tramo_id`...) |
 | Metricas de inferencia | `GET /metrics` | Volumen, errores y latencia p50/p95 por endpoint |
 | Baseline de drift | `config/drift_baseline.json` | Distribucion de referencia de las 9 features |
-| Lockfile | `requirements.lock.txt` | Versiones exactas congeladas desde la imagen Docker |
 | Paquete distribuible | `python -m build` → `dist/*.whl` | Wheel del paquete `acciguard` |
 
 ---
