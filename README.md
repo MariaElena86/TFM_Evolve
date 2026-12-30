@@ -1,5 +1,7 @@
 # AcciGuard Burgos: Clasificacion de Vulnerabilidad Vial ante Colisiones con Animales
 
+> **▶ Vídeo demostrativo (5 min):** [ver en Google Drive](https://drive.google.com/file/d/1Bz-5-ZyO0QXUkhAhXLw3ofbq0wggi_BI/view?usp=drive_link)
+
 ## 1. Vision General del Proyecto
 
 **AcciGuard Burgos** es un sistema analitico y de Machine Learning supervisado desarrollado para clasificar de manera sistematica el nivel de **vulnerabilidad vial** (**Alto**, **Medio**, **Bajo**) en los tramos de carretera de la provincia de Burgos ante colisiones con animales (fauna silvestre/cinegetica y animales domesticos).

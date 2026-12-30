@@ -93,6 +93,11 @@ def pie(slide, n):
           str(n), size=10, color=RGBColor(148, 163, 184), align=PP_ALIGN.RIGHT)
 
 
+def notas(slide, texto_notas):
+    """Escribe en el recuadro 'Click to add notes' (notas del orador)."""
+    slide.notes_slide.notes_text_frame.text = texto_notas
+
+
 def foto(slide, nombre, x, y, max_w, max_h, borde=True):
     """Coloca la imagen conservando su proporción, centrada en la caja."""
     ruta = IMG / nombre
@@ -129,12 +134,19 @@ def construir() -> Path:
     texto(s, Inches(1), Inches(6.75), Inches(11.3), Inches(0.5),
           "Demo de producto · 5 minutos", size=14, color=WHITE,
           align=PP_ALIGN.CENTER)
+    notas(s, "0:00-0:20 · GANCHO\n"
+             "«¿Por dónde empezáis si solo podéis intervenir en unos pocos de los "
+             "622 tramos de carretera de Burgos? La respuesta de siempre es "
+             "'por donde hay más accidentes'… y a veces nos equivocamos. Os enseño "
+             "AcciGuard Burgos: la aplicación que resuelve esa pregunta con datos.»\n"
+             "(Pausa breve tras 'y a veces nos equivocamos': deja que se lo pregunte.)")
 
     # 2 · El problema
     s = nueva(prs)
     titulo(s, "El problema", "Mucha carretera, recursos limitados y pocas horas para decidir")
     texto(s, Inches(0.9), Inches(2.1), Inches(4.2), Inches(2.2),
-          [("622", 72, BLUE, True), ("tramos de carretera evaluados en la provincia", 16, GRAY, False)],
+          [("622", 72, BLUE, True),
+           ("tramos de carretera evaluados en la provincia", 16, GRAY, False)],
           align=PP_ALIGN.CENTER)
     vinetas(s, Inches(5.5), Inches(2.4), Inches(7.2), [
         "No se puede intervenir en todos a la vez.",
@@ -142,6 +154,11 @@ def construir() -> Path:
         "Y cada decisión es difícil de defender ante un presupuesto.",
     ], size=19)
     pie(s, 2)
+    notas(s, "0:20-0:45 · EL PROBLEMA\n"
+             "«Y ojo, que la decisión no es fácil. Ahora mismo se sigue decidiendo "
+             "con hojas de cálculo, con la memoria de las cuadrillas y en reuniones "
+             "que se alargan. Y llega el momento de defender una partida en el "
+             "presupuesto… y faltan argumentos: ¿por qué este tramo y no el de al lado?»")
 
     # 3 · La solución
     s = nueva(prs)
@@ -163,6 +180,10 @@ def construir() -> Path:
             texto(s, x + Inches(3.75), Inches(3.7), Inches(0.5), Inches(0.8),
                   "→", size=34, color=RGBColor(148, 163, 184), align=PP_ALIGN.CENTER)
     pie(s, 3)
+    notas(s, "0:45-1:00 · LA SOLUCIÓN\n"
+             "«Por eso construimos AcciGuard Burgos. Coge los accidentes de los "
+             "últimos tres años, los convierte en un mapa de riesgo de cada tramo y "
+             "os devuelve la lista ordenada por dónde empezar.»")
 
     # 4 · Para quién y qué gana
     s = nueva(prs)
@@ -189,6 +210,12 @@ def construir() -> Path:
               cab, size=15, color=WHITE, bold=True)
         vinetas(s, x + Inches(0.35), Inches(3.1), Inches(5.1), items, size=17)
     pie(s, 4)
+    notas(s, "1:00-1:15 · PARA QUIÉN Y QUÉ GANA\n"
+             "«¿Y quién lo usa? Quien decide y quien ejecuta: Centro de Control, "
+             "Diputación y mantenimiento de vía. ¿Qué gana cada uno? Un criterio "
+             "objetivo que se puede defender, decidir en minutos lo que antes costaba "
+             "horas… y todo sin instalar nada.»\n"
+             "(Fin del contexto: a 1:15 cambias a compartir la aplicación en vivo.)")
 
     # 5-8 · Demostración
     demo = [
@@ -213,6 +240,44 @@ def construir() -> Path:
           "Pulsas «Evaluar vulnerabilidad» y el tramo cambia de clase al momento.",
           "Responde a «¿merece la pena?» antes de gastar un euro."]),
     ]
+    notas_demo = [
+        # 5 · Panel (1:15-2:00)
+        "1:15-2:00 · ESCENA 1: EL PANEL (en vivo, no en esta diapositiva)\n"
+        "«Vamos a verlo en marcha. Esta es la pantalla de entrada y en un solo "
+        "vistazo tenéis todo: los 622 tramos —los mismos del principio—, 7.660 "
+        "accidentes en tres años, 42 personas fallecidas y 212 tramos en rojo: el "
+        "34 % de la red. Y ahora fijaos: si dejo en el panel solo las carreteras "
+        "estatales… mirad cómo se recalcula todo al instante. Se acabó buscar en un "
+        "Excel.»\n"
+        "(Acción: dejar solo «Estatal» en Titularidad y esperar a que se redibujen "
+        "las tarjetas antes de seguir.)",
+        # 6 · Mapa (2:00-2:45)
+        "2:00-2:45 · ESCENA 2: EL MAPA (en vivo, no en esta diapositiva)\n"
+        "«Ahora, la parte más visual: el mapa. Cada punto es un tramo en su sitio "
+        "exacto, sobre el trazado real de la carretera: rojo donde hay que "
+        "intervenir, ámbar donde conviene vigilar, verde donde todo está en orden. "
+        "Os enseño: elijo la N-234 y el mapa se queda solo con ella. En cinco "
+        "segundos veis el estado de una vía entera.»\n"
+        "(Acción: elegir «N-234» en Carretera del mapa real y dejar que se centre.)",
+        # 7 · Ranking (2:45-3:30)
+        "2:45-3:30 · ESCENA 3: EL RANKING (en vivo, no en esta diapositiva)\n"
+        "«Y esta es la lista de la que sale el plan: los tramos más críticos, "
+        "ordenados, con su carretera y con los accidentes de cada uno. Mirad el "
+        "primero: N-234, kilómetro 460 a 470… 123 accidentes en tres años. Si hay "
+        "que justificar una partida presupuestaria, esta es la respuesta. Y se "
+        "descarga en un clic.»\n"
+        "(Acción: señalar la primera fila con el ratón y, al final, el botón de "
+        "descarga. No abrir el desplegable de columnas.)",
+        # 8 · Simulador (3:30-4:15)
+        "3:30-4:15 · ESCENA 4: EL SIMULADOR (en vivo, no en esta diapositiva)\n"
+        "«Y ahora, la función que más nos diferencia: el simulador. Elegís un "
+        "tramo, subís la proporción de accidentes nocturnos y pulsáis Evaluar "
+        "vulnerabilidad… y fijaos: el tramo cambia de clase al momento. Así se "
+        "responde ¿merece la pena este tramo? antes de gastar un solo euro.»\n"
+        "(Acción: subir «Proporción nocturna» y pulsar «Evaluar vulnerabilidad»; "
+        "señalar el cambio de clase antes de continuar. Si la API tarda, repetir "
+        "la escena entera.)",
+    ]
     for i, (img, t, sub, items) in enumerate(demo, start=5):
         s = nueva(prs)
         titulo(s, t, sub)
@@ -224,6 +289,7 @@ def construir() -> Path:
             vinetas(s, Inches(0.9), Inches(2.3), Inches(5.0), items, size=17)
             foto(s, img, Inches(6.3), Inches(1.9), Inches(6.5), alto_caja)
         pie(s, i)
+        notas(s, notas_demo[i - 5])
 
     # 9 · Limitaciones
     s = nueva(prs)
@@ -235,13 +301,20 @@ def construir() -> Path:
         "No sustituye el conocimiento de las cuadrillas sobre el terreno.",
     ], size=19)
     pie(s, 9)
+    notas(s, "4:15-4:30 · LIMITACIONES (se dice en voz alta, con confianza)\n"
+             "«Antes de acabar, siendo honestos: los datos son oficiales, de la "
+             "DGT, y van de 2023 a 2025; el ámbito es la provincia de Burgos. Y "
+             "ojo: esto es un apoyo a la decisión, no sustituye el criterio del "
+             "Centro de Control.»")
 
     # 10 · Mejoras futuras
     s = nueva(prs)
     titulo(s, "El siguiente salto", "Mejoras ya previstas")
     tarjetas = [
-        ("Meteorología y tráfico en vivo", "Explicar el porqué de cada tramo, no solo el cuándo.", BLUE),
-        ("Previsión de los próximos meses", "Anticiparse a la temporada de riesgo en lugar de reaccionar.", NAVY),
+        ("Meteorología y tráfico en vivo",
+         "Explicar el porqué de cada tramo, no solo el cuándo.", BLUE),
+        ("Previsión de los próximos meses",
+         "Anticiparse a la temporada de riesgo en lugar de reaccionar.", NAVY),
         ("Alertas automáticas", "Aviso cuando un tramo empeora, sin mirar la pantalla.", GREEN),
     ]
     for i, (t1, t2, col) in enumerate(tarjetas):
@@ -253,6 +326,9 @@ def construir() -> Path:
         texto(s, x + Inches(0.4), Inches(2.9), Inches(3.1), Inches(1.9),
               [(t1, 19, NAVY, True), (t2, 15, GRAY, False)])
     pie(s, 10)
+    notas(s, "4:30-4:42 · MEJORAS FUTURAS\n"
+             "«Lo que viene: meteorología y tráfico en vivo, previsión de los "
+             "próximos meses… y alertas automáticas cuando un tramo empeora.»")
 
     # 11 · Próximos pasos
     s = nueva(prs)
@@ -279,6 +355,10 @@ def construir() -> Path:
         texto(s, Inches(2.3), y - Inches(0.05), Inches(9.5), Inches(1.2),
               [(t1, 22, NAVY, True), (t2, 16, GRAY, False)])
     pie(s, 11)
+    notas(s, "4:42-4:52 · PRÓXIMOS PASOS\n"
+             "«Y los próximos pasos, en tres puntos: un piloto de un trimestre, "
+             "media hora de formación… e integración con el sistema de la "
+             "Diputación.»")
 
     # 12 · Cierre
     s = nueva(prs, NAVY)
@@ -295,6 +375,11 @@ def construir() -> Path:
     texto(s, Inches(1), Inches(6.75), Inches(11.3), Inches(0.5),
           "AcciGuard Burgos · demo de producto", size=14, color=WHITE,
           align=PP_ALIGN.CENTER)
+    notas(s, "4:52-5:00 · CIERRE\n"
+             "«Así que la pregunta no es si ya tenéis los datos: es por dónde "
+             "empezáis mañana. ¿Probamos con una carretera vuestra?»\n"
+             "(Mira a la cámara en la última frase y deja 2 s de silencio antes "
+             "de cortar.)")
 
     prs.save(SALIDA)
     return SALIDA
