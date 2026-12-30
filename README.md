@@ -1,6 +1,6 @@
 # AcciGuard Burgos: Clasificacion de Vulnerabilidad Vial ante Colisiones con Animales
 
-# Video Demostrativo: https://drive.google.com/file/d/1Bz-5-ZyO0QXUkhAhXLw3ofbq0wggi_BI/view?usp=drive_link
+> **▶ Vídeo demostrativo (5 min):** [ver en Google Drive](https://drive.google.com/file/d/1Bz-5-ZyO0QXUkhAhXLw3ofbq0wggi_BI/view?usp=drive_link)
 
 ## 1. Vision General del Proyecto
 
@@ -55,6 +55,13 @@ El procesamiento de datos y modelado se organiza bajo la **Arquitectura Medallon
                 └──> [ Streamlit Interactive Dashboard ]
 ```
 
+**Ficheros clave del flujo:**
+
+* **Ingesta:** `src/acciguard/data/ingestion.py` (`load_files()`, `save_file()`) con `config/files_config.yml` (rutas y provincias).
+* **Contrato del Gold:** `src/acciguard/data/pipeline.py` (`GOLD_COLUMNS`, `validate_gold()`, `load_gold()`): esquema de 15 columnas, unicidad de `tramo_id`, clases y rangos.
+* **Features:** `src/acciguard/features/build_features.py` (`build_features()`, `FEATURE_COLUMNS`: las 9 features numericas).
+* **Integridad:** `scripts/build_data_manifest.py` genera `data/manifest.sha256`; lo verifican `tests/test_data.py` y el paso `--check` de CI.
+
 ---
 
 ## 5. Estructura del Repositorio
@@ -66,6 +73,7 @@ El procesamiento de datos y modelado se organiza bajo la **Arquitectura Medallon
 ├── config/                  # YAML de configuracion (rutas, modelo, drift baseline)
 ├── data/                    # Capas Medallon [bronze/silver/raw/processed ignorados en Git]
 │   ├── gold/accidentalidad_burgos_gold.csv   # Snapshot versionado del dataset de modelado
+│   ├── geo/                                   # Trazados OSM e hitos km del mapa real (versionado)
 │   └── manifest.sha256                       # Catalogo de hashes de integridad
 ├── docs/
 │   ├── model_card.md        # Ficha del modelo (metricas, datos, limitaciones, uso previsto)
@@ -79,7 +87,8 @@ El procesamiento de datos y modelado se organiza bajo la **Arquitectura Medallon
 │   ├── 04_modelado_ml.ipynb
 │   ├── 05_modelado_regresion_logistica.ipynb
 │   ├── 06_arbol_decision.ipynb
-│   └── 07_random_forest.ipynb
+│   ├── 07_random_forest.ipynb
+│   └── 08_validacion_temporal.ipynb
 ├── src/acciguard/           # Codigo reutilizable (src layout)
 │   ├── data/                # Ingesta y ETL Medallon
 │   ├── features/            # Feature engineering y target
@@ -89,8 +98,8 @@ El procesamiento de datos y modelado se organiza bajo la **Arquitectura Medallon
 │   ├── cli.py               # Punto de entrada empaquetado (`acciguard ...`)
 │   └── utils/               # Logger estructurado y conectores
 ├── app/                     # Interfaces: FastAPI (api_fastapi.py) y Streamlit (main_streamlit.py)
-├── scripts/                 # Ejecuciones repetibles: train, predict, promote, ingesta, drift...
-├── tests/                   # 57 pruebas (Pytest) con cobertura ~75 %
+├── scripts/                 # Ejecuciones repetibles: train, predict, promote, ingesta, drift, geo...
+├── tests/                   # 67 pruebas (Pytest) con cobertura ~75 %
 ├── Dockerfile               # Imagen de servicios (FastAPI/Streamlit/scripts)
 ├── Dockerfile.notebooks     # Imagen ligera para Jupyter
 ├── docker-compose.yml       # Orquestacion (app, api, mlflow, train, jupyter, qdrant)
@@ -152,7 +161,9 @@ docker compose --profile jupyter up -d             # Jupyter Lab
 
 El `Dockerfile` define `HEALTHCHECK` contra `GET /health`, y `docker-compose.yml`
 lo repite para `api`, `app` (Streamlit `/_stcore/health`), `mlflow` y `jupyter`;
-el perfil `training` espera a que MLflow este sano antes de entrenar.
+el perfil `training` espera a que MLflow este sano antes de entrenar. Todo
+corre **localmente con Docker Compose**: no hay orquestador (Kubernetes) ni
+despliegue remoto.
 
 > **Nota MLflow 3.x:** el servidor valida el `Host` header (proteccion
 > anti DNS-rebinding). `docker-compose.yml` fija
@@ -213,26 +224,41 @@ docker compose --profile training run --rm train
   `plots/confusion_matrix.png`, `reports/run_summary.md`, `model/` (con
   **firma** e `input_example`) y, en el raiz, `reports/model_comparison.csv`.
 
-**Registro y promocion del modelo** (ver seccion 13):
-
-```bash
-# 1. Registrar la candidata y asignar el alias `challenger`
-python scripts/promote_model.py --run-id <RUN_ID>
-
-# 2. Tras revision humana, comparar con el champion y promover
-python scripts/promote_model.py --run-id <RUN_ID> --promote-to-champion --confirm-reviewed
-```
-
-La primera version registrada se marca ademas como **baseline**. La promocion
-**compara** `test_macro_f1` de la candidata contra la del `champion` actual y
-se niega si no la supera (usal `--force` para forzarla). La decision es
-**manual**: no hay despliegue automatico a produccion.
+**Registro y promocion del modelo:** ver la seccion 13 (alias
+`challenger`/`champion`, comparacion de `test_macro_f1` y revision humana
+obligatoria; no hay despliegue automatico).
 
 ---
 
-## 8. Obtener una prediccion
+## 8. Resultados del proyecto
 
-### 8.1 Inferencia online (API REST)
+Metricas sobre el conjunto de prueba (20 %, 125 tramos) del Gold versionado,
+registradas en MLflow (experimento `acciguard-burgos`):
+
+| Candidato | Macro F1 | Balanced Accuracy | Recall Alto | Recall Medio | Recall Bajo |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| **`arbol_decision`** *(mejor)* | **0.9364** | **0.9357** | 0.9535 | 0.9512 | 0.9024 |
+| `random_forest` | 0.9280 | 0.9276 | 0.9535 | 0.9024 | 0.9268 |
+| `regresion_logistica` | 0.9269 | 0.9276 | 0.9535 | 0.8293 | 1.0000 |
+| `baseline_mayoritario` | 0.1706 | 0.3333 | 1.0000 | 0.0000 | 0.0000 |
+
+**Validacion temporal** (notebook `08_validacion_temporal.ipynb`: train
+2023-2024 -> test 2025, 492 tramo-anos nunca vistos, umbrales estimados solo
+con el train, cero fuga): macro-F1 de **0.9980** (`regresion_logistica`)
+frente a 0.1628 del baseline y 0.4822 de la persistencia, es decir, **sin
+degradacion en un anio no visto**.
+
+> **Honestidad del resultado:** el target es una funcion determinista de las
+> features (indice del notebook 03), por lo que el valor relevante es la
+> ausencia de caida respecto al split aleatorio, no el absoluto; el modelo
+> clasifica el ranking historico de tramos, no predice siniestralidad futura.
+> Las metricas vigentes se consultan en MLflow (`http://localhost:5000`).
+
+---
+
+## 9. Obtener una prediccion
+
+### 9.1 Inferencia online (API REST)
 
 ```bash
 # Arrancar la API (o usar el contenedor `api` de docker compose)
@@ -259,9 +285,44 @@ curl -X POST http://localhost:8000/predict \
 ```
 
 Tambien desde el navegador: `http://localhost:8501` (Streamlit precarga los
-agregados de cualquier tramo del Gold versionado).
+agregados de cualquier tramo del Gold versionado). El orden de la pagina, de
+arriba abajo, es **KPIs de negocio, mapa real, ranking, mapa esquematico y
+evaluador**, con los filtros en la barra lateral:
 
-### 8.2 Inferencia batch (script)
+* **Indicadores de la red** (KPIs de negocio): seis cifras de la vista actual
+  (recalculadas con los filtros) — tramos, accidentes 2023-2025, victimas,
+  accidentes/ano, tramos criticos (Alto) y proporcion nocturna ponderada —
+  con formato numerico espanol y ayuda por indicador.
+* **Mapa real de la red** (A3): mapa sobre OpenStreetMap con un punto por
+  tramo coloreado por clase (tooltip con localizador, clase, score y
+  accidentes) y el trazado real de la via. Vista "Top 20 por volumen" o
+  carretera concreta; respeta los filtros. Los datos versionados en
+  `data/geo/` se generan con `scripts/fetch_geo_data.py`: hitos
+  kilometricos de OpenStreetMap (`highway=milestone`) para situar el pk de
+  cada tramo y trazados de las principales carreteras de Burgos. La
+  posicion de cada tramo es una interpolacion aproximada entre hitos. El
+  zoom y el desplazamiento no disparan recargas: `st_folium` se llama con
+  `returned_objects=[]` y las cargas de datos van cacheadas con
+  `st.cache_data`.
+* **Ranking de tramos criticos** (A1): tabla con el top-N ordenado por
+  `score_vulnerabilidad`, con tres cifras de contexto (tramos en la vista,
+  accidentes acumulados y score maximo), columnas etiquetadas en espanol
+  (clase, score a 3 decimales y proporcion nocturna como porcentaje) y
+  grafica de barras coloreada por clase en un desplegable.
+* **Filtros de la red** (A2): panel lateral con seleccion multiple de
+  vulnerabilidad, tipo de via y titularidad, mas buscador parcial de
+  tramo/carretera. Los filtros afectan al ranking y al desplegable del
+  evaluador, con contador de "N de M tramos" y aviso si el filtro vacia
+  todo (se pasa a evaluacion manual).
+* **Mapa esquematico de la red** (A3): complemento en planta horizontal,
+  cada carretera es una linea y cada tramo un segmento entre sus km
+  (parseados del `tramo_id`) coloreado por clase con tooltip. Vista por
+  defecto "Top 20 por volumen" o carretera concreta; cubre las 348
+  carreteras del Gold, tambien las que no tienen trazado descargado.
+* **Evaluador puntual**: el formulario original (3 conteos + 6
+  proporciones) que llama a `POST /predict`.
+
+### 9.2 Inferencia batch (script)
 
 ```bash
 # input.json puede contener un objeto o una lista de tramos
@@ -269,7 +330,7 @@ python scripts/predict.py --input input.json --model-uri models:/AcciGuardVulner
 acciguard predict --input input.json
 ```
 
-### 8.3 Contrato de la API
+### 9.3 Contrato de la API
 
 | Metodo | Ruta | Entrada | Salida | Errores |
 | --- | --- | --- | --- | --- |
@@ -302,7 +363,7 @@ Documentacion interactiva: `http://localhost:8000/docs` (Swagger).
 
 ---
 
-## 9. Tipo de inferencia
+## 10. Tipo de inferencia
 
 **Predominantemente online**, con una via batch de apoyo:
 
@@ -313,23 +374,6 @@ Documentacion interactiva: `http://localhost:8000/docs` (Swagger).
   con uno o varios tramos sin levantar el servidor.
 
 No hay inferencia programada ni streaming.
-
----
-
-## 10. Arquitectura desplegada
-
-| Servicio | Donde corre | Imagen | Puerto | Health check |
-| --- | --- | --- | --- | --- |
-| API FastAPI | Docker (`docker compose up`) | `acciguard:local` | 8000 | `GET /health` (Dockerfile + compose) |
-| Dashboard Streamlit | Docker | `acciguard:local` | 8501 | `GET /_stcore/health` (compose) |
-| MLflow tracking + registry | Docker | `ghcr.io/mlflow/mlflow:v3.18.1` | 5000 | `GET /health` |
-| Entrenamiento | Docker, perfil `training` (manual) | `acciguard:local` | — | — |
-| Jupyter Lab | Docker, perfil `jupyter` | `acciguard-notebooks:local` | 8888 | `GET /api` |
-| Qdrant | Docker, perfil `genai` | `qdrant/qdrant:v1.12.1` | 6333 | — |
-
-Todo corre **localmente con Docker Compose**: no hay orquestador (Kubernetes)
-ni despliegue remoto. El detalle operativo, la verificacion del despliegue y
-la estrategia de reentrenamiento estan en [`docs/operacion.md`](docs/operacion.md).
 
 ---
 
@@ -365,8 +409,8 @@ experimento `acciguard-burgos`).
 
 ## 13. CI/CD, calidad y promocion
 
-`.github/workflows/ci-cd.yml` ejecuta en cada PR y en cada push a `main` /
-`feature/**`:
+`.github/workflows/ci-cd.yml` ejecuta en cada PR y en cada push a `main`,
+`develop` o `feature/**`:
 
 1. `ruff check src app scripts tests` (lint).
 2. `pytest --cov=acciguard --cov-fail-under=50` (tests + **cobertura minima 50 %**).
@@ -392,7 +436,7 @@ el comportamiento esperado hasta que el propietario los defina.
 ```text
 main ──► feature/<nombre> ──► pull request ──► checks en verde ──► merge en main
                 │
-                └── develop (integration branch, opcional)
+                └── develop (rama de integración: recibe los pushes directos)
 ```
 
 **Promocion del modelo (manual y documentada):**

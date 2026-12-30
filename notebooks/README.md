@@ -12,3 +12,4 @@ Notebooks exclusivos para EDA y prototipado. Convención aplicada: `<orden>_<des
 | `05_modelado_regresion_logistica.ipynb` | ML | Regresión logística multinomial (StandardScaler + class_weight balanceado), métricas vs baseline, matriz de confusión y coeficientes |
 | `06_arbol_decision.ipynb` | ML | Árbol de decisión (`max_depth` del YAML), comparativa vs baseline/logística, matriz de confusión, diagrama del árbol e importancia Gini |
 | `07_random_forest.ipynb` | ML | Random Forest (300 árboles, `max_depth` del YAML), comparativa vs baseline/logística/árbol, matriz de confusión e importancia promediada |
+| `08_validacion_temporal.ipynb` | ML | **Holdout temporal real**: train 2023-2024 → test 2025 con umbrales del train (cero fuga), comparación vs split aleatorio, baseline de persistencia y referencias Gold 05-07 |
